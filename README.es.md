@@ -1,0 +1,122 @@
+# Breaksy
+
+🌐 [English](README.md) | **Español**
+
+Aplicación de escritorio para Windows que te obliga a hacer descansos visuales periódicos mientras trabajas frente al ordenador. Un personaje vive en una esquina de la pantalla, cuenta el tiempo de trabajo y, cuando toca descansar, te avisa, se impacienta y, si lo ignoras, bloquea el teclado hasta que descansas.
+
+## Índice
+
+- [El problema](#el-problema)
+- [La idea](#la-idea)
+- [La regla 20-20-20 y por qué 40 segundos](#la-regla-20-20-20-y-por-qué-40-segundos)
+- [Funcionalidades](#funcionalidades)
+- [Descarga](#descarga)
+- [Primeros pasos](#primeros-pasos)
+- [Compilar desde el código fuente](#compilar-desde-el-código-fuente)
+- [Stack técnico](#stack-técnico)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Documentación técnica](#documentación-técnica)
+
+## El problema
+
+Es fácil perder la noción del tiempo mientras se trabaja y encadenar varias horas seguidas frente a la pantalla sin descansar la vista. Los temporizadores manuales (móvil, alarmas sueltas) fallan porque dependen de la disciplina del usuario para volver a activarlos tras cada descanso, y ese hábito se abandona con facilidad.
+
+## La idea
+
+Un personaje (mascota) anclado en la esquina inferior derecha de la pantalla, siempre visible por encima del resto de ventanas. Mientras el temporizador corre, puedes ver su estado de un vistazo. Cuando se acaba el tiempo de trabajo, el personaje empieza a mostrar señales de impaciencia y, si lo ignoras, termina bloqueando el teclado hasta que decides conscientemente descansar o pedir una prórroga de 5 minutos.
+
+Al elegir descansar, el personaje duerme durante 40 segundos con el teclado bloqueado. Al terminar, suena una alarma y el personaje espera a que hagas clic para empezar un nuevo ciclo, de modo que no se consume tiempo de trabajo si no estás delante del ordenador.
+
+## La regla 20-20-20 y por qué 40 segundos
+
+Breaksy se inspira en la regla **20-20-20**: cada 20 minutos de trabajo, mirar algo situado a 20 pies (unos 6 metros) durante 20 segundos.
+
+Breaksy mantiene los 20 minutos de trabajo, pero el descanso por defecto es de **40 segundos**. En la práctica, los primeros segundos del descanso se pierden en apartar la vista de la pantalla, levantarse o buscar un punto lejano en el que fijarse; duplicar el tiempo garantiza que la vista descanse de verdad al menos los 20 segundos que recomienda la regla.
+
+Las tres duraciones (trabajo, avisos y descanso) se pueden cambiar en **Configuración → Aplicación**.
+
+## Funcionalidades
+
+- **Personaje siempre visible** con su estado y el tiempo restante.
+- **Avisos progresivos**: cambios de imagen y líneas de voz que suben de tono a medida que se acerca el bloqueo.
+- **Tres niveles de interrupción**: *Ligero* (solo avisos), *Intermedio* (bloquea el teclado) y *Estricto* (bloquea el teclado y muestra una advertencia en el centro de la pantalla).
+- **Una prórroga por ciclo** ("+5 minutos").
+- **Personalización completa** de imágenes, voces y sonidos, desde un editor integrado o copiando archivos en una carpeta.
+- **Interfaz en inglés y español**.
+- **Icono en la bandeja del sistema** con acceso rápido a las acciones principales.
+- **Inicio con Windows** opcional.
+- **Actualizaciones automáticas** desde GitHub Releases.
+
+## Descarga
+
+**[⬇ Descargar Breaksy para Windows](https://github.com/DavidForero22/Breaksy/releases/latest/download/Breaksy-win-Setup.zip)** (última versión)
+
+Descomprime el `.zip` y ejecuta `Breaksy-win-Setup.exe`. La aplicación se actualiza sola cuando se publica una versión nueva.
+
+¿Prefieres no instalar nada? Descarga la [versión portable](https://github.com/DavidForero22/Breaksy/releases/latest/download/Breaksy-win-Portable.zip) (también se actualiza automáticamente).
+
+> Windows puede mostrar *"Windows protegió su PC"* porque el instalador no está firmado: pulsa **Más información → Ejecutar de todas formas**.
+
+## Primeros pasos
+
+1. Abre Breaksy: el personaje aparece en la esquina inferior derecha.
+2. Haz **clic izquierdo** sobre él para empezar a contar el tiempo de trabajo.
+3. Haz **clic derecho** para pausar, desactivar, abrir la configuración o cerrar la aplicación.
+
+Para aprender a usarla con detalle, consulta la [Guía de usuario](docs/es/user-guide.md). Para cambiar las imágenes y las voces del personaje, consulta la [Guía de personalización](docs/es/customization-guide.md).
+
+## Compilar desde el código fuente
+
+Requisitos: Windows 10 u 11 y el [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+```powershell
+dotnet run --project src/Breaksy.csproj
+```
+
+La guía de [Desarrollo local](docs/es/local-development.md) explica todos los comandos: compilar, depurar, generar el instalador y publicar una versión.
+
+## Stack técnico
+
+- **Lenguaje y framework**: C# sobre .NET 8 (LTS), interfaz con WPF. WinForms se usa únicamente para el icono de la bandeja del sistema.
+- **Bloqueo de teclado**: hook global de bajo nivel de Windows (`WH_KEYBOARD_LL`) mediante P/Invoke; no requiere permisos de administrador.
+- **Audio**: `MediaPlayer` de WPF (archivos `.mp3` y `.wav`).
+- **Instalador y actualizaciones**: [Velopack](https://velopack.io), publicado en GitHub Releases.
+- **Plataforma**: solo Windows.
+
+## Estructura del proyecto
+
+```
+Breaksy/
+├── .config/dotnet-tools.json   # Herramienta local vpk (Velopack)
+├── assets/                     # Archivos de serie que se copian junto al ejecutable
+│   ├── audio/                  # Voces y sonidos, por estado y evento
+│   ├── character/fallback/     # Imagen por defecto de cada estado
+│   ├── icon/                   # Icono de la aplicación
+│   └── lang/                   # Textos de la interfaz (en.json, es.json)
+├── docs/
+│   ├── es/                     # Documentación en español
+│   └── en/                     # Documentación en inglés
+├── scripts/
+│   ├── release.ps1             # Genera el instalador y publica versiones
+│   └── release-notes.md        # Plantilla de notas de cada release
+├── src/                        # Código fuente (Breaksy.csproj)
+│   ├── Models/                 # Enumeraciones: estados, niveles, tipos de audio
+│   ├── Native/                 # Interop con la API de Windows
+│   ├── Services/               # Máquina de estados, audio, teclado, ajustes...
+│   ├── Themes/                 # Estilos de la interfaz
+│   ├── ViewModels/             # Lógica de presentación (MVVM)
+│   └── Views/                  # Ventanas y controles XAML
+├── Breaksy.sln
+└── version.json                # Historial de versiones para la web pública
+```
+
+El detalle de cada pieza está en [Arquitectura](docs/es/architecture.md).
+
+## Documentación técnica
+
+| Documento | Contenido |
+|---|---|
+| [Desarrollo local](docs/es/local-development.md) | Requisitos, compilar, ejecutar, depurar, generar el instalador y publicar versiones. |
+| [Arquitectura](docs/es/architecture.md) | Componentes, flujo de eventos, archivos de datos y resolución de assets. |
+| [Máquina de estados](docs/es/state-machine.md) | Estados del personaje, transiciones, temporizadores, imágenes y sonidos de cada estado. |
+| [Niveles de interrupción](docs/es/interruption-levels.md) | Qué hacen los niveles Ligero, Intermedio y Estricto y cómo se implementan. |

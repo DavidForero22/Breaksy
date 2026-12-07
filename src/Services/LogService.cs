@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Servicio centralizado de registro con marca de tiempo.
-/// Guarda un historial en memoria para que la consola de depuración lo muestre al abrirse.
+/// Centralized logging service with timestamps.
+/// Keeps an in-memory history so the debug console can show it when opened.
 /// </summary>
 public static class LogService
 {
@@ -13,7 +13,7 @@ public static class LogService
     private static readonly Queue<string> _entries = new();
     private static readonly object _lock = new();
 
-    /// <summary>Se dispara con cada nueva línea (puede llegar desde cualquier hilo).</summary>
+    /// <summary>Raised for every new line (may arrive from any thread).</summary>
     public static event Action<string>? EntryAdded;
 
     public static void Log(string message)

@@ -6,10 +6,10 @@ using Breaksy.Models;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Gestiona la reproducción de audios en la carpeta assets/audio.
-/// Las voces (carpeta audio/ de cada estado) se silencian con "Reproducir voces"; los sonidos
-/// (alarma, pausa, reanudar, desactivar, vuelta desde desactivado) con "Reproducir sonidos".
-/// Reacciona a los eventos de la máquina de estados y a los ticks de tiempo.
+/// Plays the audio files in the assets/audio folder.
+/// Voices (each state's audio/ folder) are muted with "Play voices"; sounds
+/// (alarm, pause, resume, deactivate, return from deactivated) with "Play sounds".
+/// Reacts to the state machine's events and to the time ticks.
 /// </summary>
 public class VoiceService : IDisposable
 {
@@ -34,7 +34,7 @@ public class VoiceService : IDisposable
         _alarmPlayer = new MediaPlayer();
         _alarmPlayer.MediaEnded += OnAlarmEnded;
 
-        // Temporizador secundario exclusivo para contar el tiempo DENTRO de los bloqueos
+        // Secondary timer used only to count the time spent INSIDE blocks
         _blockedTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _blockedTimer.Tick += OnBlockedTimerTick;
 
@@ -45,11 +45,11 @@ public class VoiceService : IDisposable
 
     private void OnStateChanged(object? sender, BreaksyStateChangedEventArgs e)
     {
-        // La alarma suena mientras el personaje está en espera
+        // The alarm rings while the character is waiting
         if (e.OldState == BreaksyState.Waiting) StopWakeupAlarm();
         if (e.NewState == BreaksyState.Waiting) StartWakeupAlarm();
 
-        // Manejar temporizador de bloqueos
+        // Handle the block timer
         if (e.NewState is BreaksyState.Blocked1 or BreaksyState.Blocked2)
         {
             _blockedSeconds = 0;
@@ -60,14 +60,14 @@ public class VoiceService : IDisposable
             _blockedTimer.Stop();
         }
 
-        // Sonidos de pausa, reanudación y desactivación
+        // Pause, resume and deactivate sounds
         if (e.NewState == BreaksyState.Paused) PlayAudio(@"paused\pause");
         if (e.OldState == BreaksyState.Paused
             && e.NewState is BreaksyState.Awaken or BreaksyState.Warning or BreaksyState.SeriousWarning)
             PlayAudio(@"paused\resume");
         if (e.NewState == BreaksyState.Disabled) PlayAudio(@"disabled\disable");
 
-        // Disparar audios de transición
+        // Trigger transition audio
         switch (e.NewState)
         {
             case BreaksyState.Awaken:
@@ -101,8 +101,8 @@ public class VoiceService : IDisposable
 
     private void OnStateMachineTick(object? sender, TimeSpan remaining)
     {
-        // Warning y SeriousWarning duran 1 minuto (60s).
-        // El tiempo remaining cuenta hacia atrás.
+        // Warning and SeriousWarning last 1 minute (60 s).
+        // The remaining time counts down.
         double secondsRemaining = remaining.TotalSeconds;
 
         if (_stateMachine.CurrentState == BreaksyState.Warning)
@@ -133,7 +133,7 @@ public class VoiceService : IDisposable
         }
     }
 
-    // Si se silencian los sonidos con la alarma sonando, se pausa; al reactivarlos continúa
+    // If sounds are muted while the alarm is ringing, it pauses; when they are turned back on it continues
     private void OnSettingsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(SettingsService.IsSoundMuted) || !_alarmActive) return;
@@ -169,7 +169,7 @@ public class VoiceService : IDisposable
         _alarmPlayer.Close();
     }
 
-    // La alarma se repite hasta que el usuario reinicie el ciclo (sale de Waiting)
+    // The alarm repeats until the user restarts the cycle (leaves Waiting)
     private void OnAlarmEnded(object? sender, EventArgs e)
     {
         if (!_alarmActive || _settings.IsSoundMuted) return;
@@ -177,7 +177,7 @@ public class VoiceService : IDisposable
         _alarmPlayer.Play();
     }
 
-    // Reproduce un evento según el tipo que tenga (el de serie o el que haya elegido el usuario) y su silencio individual
+    // Plays an event according to its type (built-in or chosen by the user) and its individual mute
     private void PlayAudio(string key)
     {
         if (_settings.IsAudioMuted(key)) return;
@@ -186,7 +186,7 @@ public class VoiceService : IDisposable
         else PlayRandomSound(key);
     }
 
-    // Sonido (no es una voz): respeta "Reproducir sonidos" y, si no hay archivos, no suena nada
+    // Sound (not a voice): honors "Play sounds" and, if there are no files, nothing plays
     private void PlayRandomSound(string subCategoryPath)
     {
         if (_settings.IsSoundMuted) return;
@@ -203,18 +203,18 @@ public class VoiceService : IDisposable
         _soundPlayer.Play();
     }
 
-    // Voz: respeta "Reproducir voces". Si la carpeta está vacía suena el fallback, salvo en los eventos
-    // que de serie no son voces (un sonido de pausa vacío no debe sustituirse por una frase genérica).
+    // Voice: honors "Play voices". If the folder is empty the fallback plays, except for events
+    // that are not built-in voices (an empty pause sound must not be replaced by a generic line).
     private void PlayRandomVoice(string subCategoryPath)
     {
         if (_settings.IsMuted) return;
 
-        // Intentar buscar en la carpeta específica del estado (primero la del usuario, luego la de serie)
+        // Try the state's specific folder (the user's first, then the built-in one)
         var files = AssetPaths.FindFiles(Path.Combine("audio", subCategoryPath), "*.*",
             f => f.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase) ||
                  f.EndsWith(".wav", StringComparison.OrdinalIgnoreCase));
 
-        // Lógica de Fallback si la carpeta no existe o está vacía
+        // Fallback logic if the folder doesn't exist or is empty
         if (files.Length == 0 && AudioCatalog.DefaultType(subCategoryPath) != AudioType.Voice)
         {
             LogService.Log($"[VoiceService] OMITIDO: no hay audios en {subCategoryPath} y no usa fallback.");
@@ -229,14 +229,14 @@ public class VoiceService : IDisposable
                 f => f.EndsWith("fallback.mp3", StringComparison.OrdinalIgnoreCase) ||
                      f.EndsWith("fallback.wav", StringComparison.OrdinalIgnoreCase));
 
-            // Si no se encuentra el archivo de fallback específico, abortar
+            // If the specific fallback file isn't found, give up
             if (files.Length == 0)
             {
                 LogService.Log("[VoiceService] OMITIDO: No se encontró 'fallback.mp3' en assets/audio/system/."); return;
             }
         }
 
-        // Reproducir el archivo (ya sea el específico o el de fallback)
+        // Play the file (either the specific one or the fallback)
         var targetFile = files.Length == 1 ? files[0] : files[_random.Next(files.Length)];
         LogService.Log($"[VoiceService] REPRODUCIENDO -> {Path.GetFileName(targetFile)}");
 

@@ -15,8 +15,8 @@ internal struct KbdLlHookStruct
 }
 
 /// <summary>
-/// Bindings crudos de user32/kernel32 para instalar un hook global de teclado de bajo nivel.
-/// No contiene lógica de negocio, eso vive en Services/KeyboardHookService.
+/// Raw user32/kernel32 bindings to install a low-level global keyboard hook.
+/// Contains no business logic; that lives in Services/KeyboardHookService.
 /// </summary>
 internal static class KeyboardHookNative
 {

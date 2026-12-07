@@ -5,8 +5,8 @@ using Breaksy.ViewModels;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Icono en la bandeja del sistema con acceso rápido a las acciones del personaje,
-/// útil cuando la ventana está minimizada o fuera de alcance.
+/// System tray icon with quick access to the character's actions,
+/// useful when the window is minimized or out of reach.
 /// </summary>
 public class TrayIconService : IDisposable
 {
@@ -49,7 +49,7 @@ public class TrayIconService : IDisposable
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(_closeItem);
 
-        // Refrescar textos y disponibilidad justo antes de mostrar el menú
+        // Refresh texts and availability right before showing the menu
         menu.Opening += (_, _) => UpdateMenuItems();
 
         _notifyIcon = new NotifyIcon
@@ -66,7 +66,7 @@ public class TrayIconService : IDisposable
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         _updates.UpdateFound += OnUpdateFound;
-        // Al pulsar la notificación de actualización se abre la configuración (sección General)
+        // Clicking the update notification opens the settings (General section)
         _notifyIcon.BalloonTipClicked += (_, _) =>
         {
             if (_updates.IsUpdateAvailable) _viewModel.OpenSettingsCommand.Execute(null);
@@ -84,7 +84,7 @@ public class TrayIconService : IDisposable
 
     private void UpdateMenuItems()
     {
-        // Durante bloqueos y descanso no se puede desactivar (CanStart y CanDisable son falsos)
+        // During blocks and the break it can't be deactivated (CanStart and CanDisable are false)
         _showItem.Text = LocalizationService.Get("menu.show_character");
         _settingsItem.Text = LocalizationService.Get("menu.settings");
         _closeItem.Text = LocalizationService.Get("menu.close");
@@ -107,7 +107,7 @@ public class TrayIconService : IDisposable
 
     private void UpdateTooltip()
     {
-        // NotifyIcon.Text admite como máximo 63 caracteres
+        // NotifyIcon.Text allows at most 63 characters
         var text = $"Breaksy - {_viewModel.StateText}";
         _notifyIcon.Text = text.Length > 63 ? text[..63] : text;
     }

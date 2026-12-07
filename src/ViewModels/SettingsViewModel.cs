@@ -14,7 +14,7 @@ public class SettingsViewModel : INotifyPropertyChanged
 {
     private readonly SettingsService _settings;
 
-    // Se vuelve a crear al cambiar de idioma para que los nombres y descripciones se traduzcan
+    // Rebuilt when the language changes so names and descriptions are translated
     public IReadOnlyList<InterruptionLevelOption> InterruptionLevels { get; private set; } = BuildInterruptionLevels();
 
     private static InterruptionLevelOption[] BuildInterruptionLevels() =>
@@ -45,7 +45,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         set => _settings.InterruptionLevel = value.Level;
     }
 
-    // La interfaz expresa "reproducir"; SettingsService guarda lo contrario (silenciado)
+    // The UI says "play"; SettingsService stores the opposite (muted)
     public bool PlayVoices
     {
         get => !_settings.IsMuted;
@@ -58,14 +58,14 @@ public class SettingsViewModel : INotifyPropertyChanged
         set => _settings.IsSoundMuted = !value;
     }
 
-    // Se guarda en el registro de Windows, no en SettingsService, para que el instalador pueda activarlo
+    // Stored in the Windows registry, not in SettingsService, so the installer can turn it on
     public bool StartWithWindows
     {
         get => StartupService.IsEnabled;
         set
         {
             StartupService.SetEnabled(value);
-            // Relee el valor real por si no se pudo cambiar
+            // Read the real value again in case it could not be changed
             OnPropertyChanged();
         }
     }
@@ -144,7 +144,7 @@ public class SettingsViewModel : INotifyPropertyChanged
     {
         try
         {
-            // Abre la página de releases de GitHub en el navegador predeterminado
+            // Opens the GitHub releases page in the default browser
             Process.Start(new ProcessStartInfo(UpdateService.ReleasesUrl) { UseShellExecute = true });
         }
         catch (Exception ex)
@@ -159,7 +159,7 @@ public class SettingsViewModel : INotifyPropertyChanged
     {
         try
         {
-            // Se crea con todas las subcarpetas para que el usuario vea dónde va cada archivo
+            // Created with all its subfolders so the user can see where each file goes
             AssetPaths.EnsureUserFolders();
             Process.Start(new ProcessStartInfo(AssetPaths.UserRoot) { UseShellExecute = true });
         }
@@ -184,7 +184,7 @@ public class SettingsViewModel : INotifyPropertyChanged
 
         try
         {
-            // Abre el PDF con el visor predeterminado del sistema
+            // Opens the PDF with the system's default viewer
             Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         }
         catch (Exception ex)

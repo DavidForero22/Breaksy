@@ -1,11 +1,11 @@
 <!--
-    Tema "Nocturno": tonos oscuros con acento violeta.
-    Todos los estilos tienen clave (x:Key) para no alterar las ventanas que no los usan.
+    Nocturne theme: dark tones with a violet accent.
+    Every style has a key (x:Key) so windows that don't use them are not affected.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Paleta -->
+    <!-- Palette -->
     <SolidColorBrush x:Key="SidebarBrush" Color="#1E1F22"/>
     <SolidColorBrush x:Key="ContentBrush" Color="#2B2D31"/>
     <SolidColorBrush x:Key="SurfaceBrush" Color="#313338"/>
@@ -22,7 +22,7 @@
     <FontFamily x:Key="UiFont">Segoe UI</FontFamily>
     <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
 
-    <!-- Tipografía -->
+    <!-- Typography -->
     <Style x:Key="PageTitle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="20"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
@@ -63,7 +63,7 @@
         <Setter Property="Margin" Value="0,16"/>
     </Style>
 
-    <!-- Interruptor tipo toggle -->
+    <!-- Toggle switch -->
     <Style x:Key="ToggleSwitch" TargetType="CheckBox">
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Focusable" Value="True"/>
@@ -94,7 +94,7 @@
         </Setter>
     </Style>
 
-    <!-- Selector segmentado (ListBox horizontal) -->
+    <!-- Segmented selector (horizontal ListBox) -->
     <Style x:Key="SegmentedItem" TargetType="ListBoxItem">
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}"/>
@@ -148,7 +148,7 @@
         </Setter>
     </Style>
 
-    <!-- Botones -->
+    <!-- Buttons -->
     <Style x:Key="AccentButton" TargetType="Button">
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Foreground" Value="White"/>
@@ -226,7 +226,7 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <!-- Botón de minimizar: igual que TitleBarButton pero con hover gris -->
+    <!-- Minimize button: same as TitleBarButton but with a grey hover -->
     <Style x:Key="MinimizeButton" TargetType="Button" BasedOn="{StaticResource TitleBarButton}">
         <Setter Property="Template">
             <Setter.Value>
@@ -246,7 +246,7 @@
     </Style>
 
 
-    <!-- Campo numérico -->
+    <!-- Numeric field -->
     <Style x:Key="DarkTextBox" TargetType="TextBox">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
         <Setter Property="CaretBrush" Value="{StaticResource TextBrush}"/>
@@ -275,14 +275,14 @@
         </Setter>
     </Style>
 
-    <!-- Navegación lateral (TabControl con pestañas a la izquierda) -->
+    <!-- Side navigation (TabControl with tabs on the left) -->
     <Style x:Key="SidebarTabItem" TargetType="TabItem">
         <Setter Property="Foreground" Value="{StaticResource SubtleTextBrush}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
-                    <!-- Cursor solo en la cabecera: en el TabItem se heredaría a todo el contenido de la página -->
+                    <!-- Cursor only on the header: on the TabItem it would be inherited by the whole page content -->
                     <Border x:Name="Bg"
                             Cursor="Hand"
                             CornerRadius="6"

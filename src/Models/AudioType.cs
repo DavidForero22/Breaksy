@@ -1,10 +1,10 @@
 namespace Breaksy.Models;
 
-/// <summary>Tipo de un audio: decide qué interruptor de Aplicación lo controla.</summary>
+/// <summary>Type of an audio event: decides which Application toggle controls it.</summary>
 public enum AudioType
 {
-    /// <summary>Línea que dice el personaje ("Reproducir voces").</summary>
+    /// <summary>A line spoken by the character ("Play voices").</summary>
     Voice,
-    /// <summary>Efecto que no es una voz ("Reproducir sonidos").</summary>
+    /// <summary>An effect that is not a voice ("Play sounds").</summary>
     Sound
 }

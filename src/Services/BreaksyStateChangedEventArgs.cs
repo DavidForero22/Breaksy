@@ -3,7 +3,7 @@ using Breaksy.Models;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Datos de una transición de estado emitida por BreaksyStateMachine.
+/// Data for a state transition raised by BreaksyStateMachine.
 /// </summary>
 public class BreaksyStateChangedEventArgs : EventArgs
 {

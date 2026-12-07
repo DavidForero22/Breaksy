@@ -1,19 +1,19 @@
 <#
 .SYNOPSIS
-    Genera el instalador de Breaksy con Velopack y, opcionalmente, lo publica en GitHub Releases.
+    Builds the Breaksy installer with Velopack and, optionally, publishes it on GitHub Releases.
 
 .EXAMPLE
     ./scripts/release.ps1
-    Genera el instalador con la versión definida en src/Breaksy.csproj (solo local).
+    Builds the installer with the version defined in src/Breaksy.csproj (local only).
 
 .EXAMPLE
     ./scripts/release.ps1 -Version 0.2.0 -Upload
-    Genera la versión 0.2.0 y la publica en GitHub Releases, donde la verán las instalaciones existentes.
+    Builds version 0.2.0 and publishes it on GitHub Releases, where existing installations will see it.
 #>
 param(
-    # Versión SemVer (p. ej. 0.2.0). Por defecto, la de <Version> en src/Breaksy.csproj.
+    # SemVer version (e.g. 0.2.0). Defaults to <Version> in src/Breaksy.csproj.
     [string]$Version,
-    # Publicar en GitHub Releases. Usa la sesión de GitHub CLI (gh auth login).
+    # Publish on GitHub Releases. Uses the GitHub CLI session (gh auth login).
     [switch]$Upload
 )
 
@@ -31,8 +31,8 @@ if (-not $Version) {
 }
 if (-not $Version) { throw 'No se ha indicado -Version y no hay <Version> en src/Breaksy.csproj.' }
 
-# El token solo hace falta para subir la release; se toma de la sesión de GitHub CLI
-# (o de GITHUB_TOKEN si está definida, p. ej. en CI).
+# The token is only needed to upload the release; it is taken from the GitHub CLI session
+# (or from GITHUB_TOKEN if defined, e.g. in CI).
 if ($Upload -and -not (Get-Command gh -ErrorAction SilentlyContinue)) {
     throw 'Para -Upload hace falta GitHub CLI (gh): https://cli.github.com'
 }
@@ -53,11 +53,11 @@ try {
     dotnet publish $project -c Release -r win-x64 --self-contained true -p:Version=$Version -o $publishDir
     if ($LASTEXITCODE) { throw 'dotnet publish falló.' }
 
-    # Se parte de una carpeta limpia: restos de ejecuciones anteriores harían fallar vpk pack
+    # Start from a clean folder: leftovers from previous runs would make vpk pack fail
     if (Test-Path $releasesDir) { Remove-Item $releasesDir -Recurse -Force }
 
-    # Descarga la última versión publicada para poder generar actualizaciones delta (más pequeñas).
-    # Si todavía no hay ninguna release, se continúa sin deltas.
+    # Download the latest published version to generate delta (smaller) updates.
+    # If there is no release yet, continue without deltas.
     Write-Host "==> Descargando la última release (para deltas)" -ForegroundColor Cyan
     dotnet vpk download github --repoUrl $repoUrl -o $releasesDir
     if ($LASTEXITCODE) { Write-Warning 'No se pudo descargar la release anterior; se generará sin deltas.' }
@@ -74,7 +74,7 @@ try {
         --outputDir $releasesDir
     if ($LASTEXITCODE) { throw 'vpk pack falló.' }
 
-    # Instalador comprimido, para distinguirlo claramente del .zip portable en la página de la release
+    # Zipped installer, to clearly tell it apart from the portable .zip on the release page
     $setupExe = Join-Path $releasesDir 'Breaksy-win-Setup.exe'
     $setupZip = Join-Path $releasesDir 'Breaksy-win-Setup.zip'
     Write-Host "==> Comprimiendo instalador en Breaksy-win-Setup.zip" -ForegroundColor Cyan
@@ -91,18 +91,18 @@ try {
             --outputDir $releasesDir
         if ($LASTEXITCODE) { throw 'vpk upload falló.' }
 
-        # vpk solo sube sus propios archivos; el .zip del instalador se añade con GitHub CLI
+        # vpk only uploads its own files; the installer .zip is added with GitHub CLI
         Write-Host "==> Añadiendo Breaksy-win-Setup.zip a la release" -ForegroundColor Cyan
         $env:GH_TOKEN = $token
         gh release upload "v$Version" $setupZip --repo $repoUrl --clobber
         if ($LASTEXITCODE) { throw 'No se pudo subir Breaksy-win-Setup.zip a la release.' }
 
-        # El .exe suelto duplica al .zip y confunde en la página de la release
+        # The loose .exe duplicates the .zip and is confusing on the release page
         Write-Host "==> Quitando Breaksy-win-Setup.exe suelto de la release" -ForegroundColor Cyan
         gh release delete-asset "v$Version" 'Breaksy-win-Setup.exe' --repo $repoUrl --yes
         if ($LASTEXITCODE) { Write-Warning 'No se pudo quitar Breaksy-win-Setup.exe de la release.' }
 
-        # Notas con los enlaces de descarga, a partir de la plantilla scripts/release-notes.md
+        # Notes with the download links, built from the scripts/release-notes.md template
         Write-Host "==> Añadiendo notas de descarga a la release" -ForegroundColor Cyan
         $notes = (Get-Content (Join-Path $PSScriptRoot 'release-notes.md') -Raw -Encoding UTF8).Replace('{{VERSION}}', $Version)
         $notesFile = Join-Path $releasesDir 'release-notes.md'

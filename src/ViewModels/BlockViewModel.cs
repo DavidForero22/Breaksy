@@ -20,11 +20,11 @@ public class BlockViewModel : INotifyPropertyChanged, IDisposable
     {
         _stateMachine = stateMachine;
 
-        // Comandos de los botones de bloqueo
+        // Block button commands
         RestCommand = new RelayCommand(_ => _stateMachine.RequestRest());
         ExtendCommand = new RelayCommand(_ => _stateMachine.RequestExtension());
 
-        // El botón "+5 min" solo es visible en Blocked1
+        // The "+5 min" button is only visible in Blocked1
         CanExtend = _stateMachine.CurrentState == BreaksyState.Blocked1;
 
         _stateMachine.StateChanged += OnStateChanged;

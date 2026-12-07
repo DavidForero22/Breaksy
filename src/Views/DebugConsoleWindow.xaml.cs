@@ -4,7 +4,7 @@ using Breaksy.Services;
 namespace Breaksy.Views;
 
 /// <summary>
-/// Muestra el registro de LogService. Cerrarla no cierra la aplicación.
+/// Shows the LogService log. Closing it doesn't close the application.
 /// </summary>
 public partial class DebugConsoleWindow : Window
 {
@@ -39,7 +39,7 @@ public partial class DebugConsoleWindow : Window
         }
         catch (Exception ex)
         {
-            // El portapapeles puede estar bloqueado momentáneamente por otra aplicación
+            // The clipboard may be briefly locked by another application
             LogService.Log($"[DebugConsole] ERROR al copiar al portapapeles: {ex.Message}");
             CopyButton.Content = LocalizationService.Get("debug.copy_error");
         }

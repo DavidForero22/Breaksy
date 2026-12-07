@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
-    <!-- WinForms solo se usa para el icono de la bandeja del sistema (NotifyIcon) -->
+    <!-- WinForms is only used for the system tray icon (NotifyIcon) -->
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -17,7 +17,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Evitar ambigüedades entre tipos de WPF y WinForms (Application, MessageBox, Color...) -->
+    <!-- Avoid ambiguities between WPF and WinForms types (Application, MessageBox, Color...) -->
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
   </ItemGroup>
@@ -26,7 +26,7 @@
     <Content Include="..\assets\**\*.*" Link="assets\%(RecursiveDir)%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <!-- Guía para el usuario: se distribuye junto al ejecutable (instalador y portable) -->
+    <!-- User guide: shipped next to the executable (installer and portable) -->
     <Content Include="..\docs\Guía de Personalización Breaksy.pdf" Link="Guía de Personalización Breaksy.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

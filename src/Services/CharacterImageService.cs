@@ -7,7 +7,7 @@ using Breaksy.Models;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Gestiona la resolución de imágenes del personaje basadas en el estado actual.
+/// Resolves the character's images based on the current state.
 /// </summary>
 public class CharacterImageService
 {
@@ -22,7 +22,7 @@ public class CharacterImageService
     private static bool IsSupportedImage(string file) =>
         SupportedExtensions.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Nombre de la carpeta de imágenes de un estado (character\{clave}).</summary>
+    /// <summary>Name of a state's image folder (character\{key}).</summary>
     public static string GetStateKey(BreaksyState state) => state switch
     {
         BreaksyState.Disabled => "disabled",
@@ -39,14 +39,14 @@ public class CharacterImageService
     };
 
     /// <summary>
-    /// Devuelve la ruta de una imagen al azar de la carpeta del estado.
-    /// Si no hay, busca la plantilla específica en fallback/{estado}.*
+    /// Returns the path of a random image from the state's folder.
+    /// If there is none, looks for the specific template in fallback/{state}.*
     /// </summary>
     public string GetImagePathForState(BreaksyState state)
     {
         string stateKey = GetStateKey(state);
 
-        // Buscar imágenes en la carpeta del estado (primero las del usuario, luego las de serie)
+        // Look for images in the state's folder (the user's first, then the built-in ones)
         var files = AssetPaths.FindFiles(Path.Combine("character", stateKey), "*.*", IsSupportedImage);
 
         string chosenImagePath = string.Empty;
@@ -57,14 +57,14 @@ public class CharacterImageService
         }
         else
         {
-            // Buscar la plantilla con el nombre exacto del estado en fallback/ (independientemente de la extensión)
+            // Look for the template named exactly like the state in fallback/ (whatever its extension)
             LogService.Log($"[CharacterImageService] No hay imágenes en '{stateKey}'. Buscando plantilla en fallback/{stateKey}...");
 
             chosenImagePath = AssetPaths.FindFiles(Path.Combine("character", "fallback"), $"{stateKey}.*", IsSupportedImage)
                                         .FirstOrDefault() ?? string.Empty;
         }
 
-        // Si no se encontró absolutamente ninguna imagen
+        // No image was found at all
         if (string.IsNullOrEmpty(chosenImagePath))
         {
             LogService.Log($"[CharacterImageService] AVISO: No hay ninguna imagen ni plantilla para el estado '{stateKey}'. Se mostrará recuadro blanco.");

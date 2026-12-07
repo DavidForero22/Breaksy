@@ -5,11 +5,11 @@ using Breaksy.Native;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Registra el hook global WH_KEYBOARD_LL y expone cada pulsación como evento.
+/// Registers the global WH_KEYBOARD_LL hook and exposes each keystroke as an event.
 /// </summary>
 public class KeyboardHookService : IDisposable
 {
-    // Propiedad dinámica que reemplaza al antiguo 'const bool HideKeys'
+    // Dynamic property that replaces the old 'const bool HideKeys'
     public bool SuppressKeys { get; set; } = false;
 
     private readonly LowLevelKeyboardProc _proc;
@@ -19,11 +19,11 @@ public class KeyboardHookService : IDisposable
 
     public KeyboardHookService()
     {
-        // Se guarda la referencia al delegado para que el GC no lo recoja mientras el hook está activo.
+        // Keep a reference to the delegate so the GC doesn't collect it while the hook is active.
         _proc = HookCallback;
     }
     
-    // Instala el hook en el proceso actual. Lanza si Windows lo rechaza.
+    // Installs the hook in the current process. Throws if Windows rejects it.
     public void Start()
     {
         if (_hookId != IntPtr.Zero) return;
@@ -45,7 +45,7 @@ public class KeyboardHookService : IDisposable
         }
     }
 
-    // Igual que Start, pero sin lanzar: devuelve false y guarda el motivo en LastError.
+    // Same as Start, but without throwing: returns false and stores the reason in LastError.
     public bool TryStart()
     {
         try
@@ -62,10 +62,10 @@ public class KeyboardHookService : IDisposable
         }
     }
 
-    /// <summary>Motivo del último fallo de TryStart, o null si el último intento funcionó.</summary>
+    /// <summary>Reason for the last TryStart failure, or null if the last attempt succeeded.</summary>
     public string? LastError { get; private set; }
 
-    // Comprueba que Windows permite registrar el hook, sin dejarlo instalado.
+    // Checks that Windows allows registering the hook, without leaving it installed.
     public bool CheckAvailability()
     {
         if (_hookId != IntPtr.Zero) return true;
@@ -74,7 +74,7 @@ public class KeyboardHookService : IDisposable
         return true;
     }
 
-    // Libera el hook. Llamarlo varias veces no da error.
+    // Releases the hook. Calling it several times is safe.
     public void Stop()
     {
         if (_hookId == IntPtr.Zero) return;
@@ -97,11 +97,11 @@ public class KeyboardHookService : IDisposable
                 var key = KeyInterop.KeyFromVirtualKey((int)hookStruct.VkCode);
                 KeyPressed?.Invoke(this, new KeyboardKeyEventArgs(key, isKeyDown));
 
-                // Si la supresión está activa, consumir la pulsación
+                // If suppression is on, swallow the keystroke
                 if (SuppressKeys)
                 {
-                    // Un valor != 0 le indica a Windows que la pulsación queda "consumida".
-                    // IMPORTANTE: no llamar a CallNextHookEx en este camino, o la tecla igualmente pasaría.
+                    // A non-zero value tells Windows the keystroke has been "consumed".
+                    // IMPORTANT: don't call CallNextHookEx on this path, or the key would get through anyway.
                     return (IntPtr)1;
                 }
             }

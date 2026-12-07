@@ -3,7 +3,7 @@ using System.Windows.Input;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Datos de una pulsación detectada por KeyboardHookService.
+/// Data for a keystroke detected by KeyboardHookService.
 /// </summary>
 public class KeyboardKeyEventArgs : EventArgs
 {

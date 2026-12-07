@@ -4,15 +4,15 @@ using Breaksy.Models;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Máquina de estados. No toca la UI: expone el estado actual, el tiempo restante, y eventos para que la ventana reaccione.
-/// El temporizador usa DispatcherTimer por simplicidad; toda la lógica de negocio vive aquí, no en MainWindow.
+/// State machine. It doesn't touch the UI: it exposes the current state, the remaining time, and events for the window to react to.
+/// The timer uses DispatcherTimer for simplicity; all business logic lives here, not in MainWindow.
 /// </summary>
 public class BreaksyStateMachine : IDisposable
 {
 public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
     public TimeSpan ExtensionDuration { get; set; } = TimeSpan.FromMinutes(5);
     public TimeSpan WarningDuration { get; set; } = TimeSpan.FromMinutes(1);
-    public TimeSpan SleepDuration { get; set; } = TimeSpan.FromSeconds(35);
+    public TimeSpan SleepDuration { get; set; } = TimeSpan.FromSeconds(40);
     private readonly DispatcherTimer _timer;
     private BreaksyState _stateBeforePause;
 
@@ -29,9 +29,9 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         _timer.Tick += OnTimerTick;
     }
 
-    // === Acciones disparadas por el usuario ===
+    // === User-triggered actions ===
 
-    /// <summary>Arranca un nuevo ciclo. Válido desde Idle, Disabled o Waiting.</summary>
+    /// <summary>Starts a new cycle. Valid from Idle, Disabled or Waiting.</summary>
     public void Start()
     {
         if (CurrentState is not (BreaksyState.Idle or BreaksyState.Disabled or BreaksyState.Waiting)) return;
@@ -39,7 +39,7 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         EnterCountdown(BreaksyState.Awaken, NormalDuration);
     }
 
-    /// <summary>Pausa el ciclo actual. Válido solo durante Awaken, Warning o SeriousWarning.</summary>
+    /// <summary>Pauses the current cycle. Only valid during Awaken, Warning or SeriousWarning.</summary>
     public void Pause()
     {
         if (CurrentState is not (BreaksyState.Awaken or BreaksyState.Warning or BreaksyState.SeriousWarning)) return;
@@ -48,7 +48,7 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         ChangeState(BreaksyState.Paused);
     }
 
-    /// <summary>Reanuda tras una pausa, retomando el tiempo restante exacto.</summary>
+    /// <summary>Resumes after a pause, keeping the exact remaining time.</summary>
     public void Resume()
     {
         if (CurrentState != BreaksyState.Paused) return;
@@ -56,7 +56,7 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         _timer.Start();
     }
 
-    /// <summary>Desactiva la app. No permitido durante Blocked1, Blocked2 o Sleeping.</summary>
+    /// <summary>Disables the app. Not allowed during Blocked1, Blocked2 or Sleeping.</summary>
     public void Disable()
     {
         if (CurrentState is BreaksyState.Blocked1 or BreaksyState.Blocked2 or BreaksyState.Sleeping) return;
@@ -66,7 +66,7 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         ChangeState(BreaksyState.Disabled);
     }
 
-    /// <summary>Botón "¡5 minutos más!". Solo disponible en Blocked1.</summary>
+    /// <summary>"5 more minutes!" button. Only available in Blocked1.</summary>
     public void RequestExtension()
     {
         if (CurrentState != BreaksyState.Blocked1) return;
@@ -74,7 +74,7 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         EnterCountdown(BreaksyState.Awaken, ExtensionDuration);
     }
 
-    /// <summary>Botón "Descansar". Disponible en Warning, SeriousWarning, Blocked1 y Blocked2.</summary>
+    /// <summary>"Rest" button. Available in Warning, SeriousWarning, Blocked1 and Blocked2.</summary>
     public void RequestRest()
     {
         if (CurrentState is not (BreaksyState.Warning or BreaksyState.SeriousWarning
@@ -82,9 +82,9 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         EnterCountdown(BreaksyState.Sleeping, SleepDuration);
     }
 
-    // === ACCIONES DE DEPURACIÓN ===
+    // === DEBUG ACTIONS ===
 
-    /// <summary>Fuerza un cambio de estado ignorando las reglas normales.</summary>
+    /// <summary>Forces a state change, ignoring the normal rules.</summary>
     public void ForceState(BreaksyState newState)
     {
         _timer.Stop();
@@ -102,7 +102,7 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         if (duration > TimeSpan.Zero) _timer.Start();
     }
 
-    // === Temporizador interno ===
+    // === Internal timer ===
 
     private void OnTimerTick(object? sender, EventArgs e)
     {

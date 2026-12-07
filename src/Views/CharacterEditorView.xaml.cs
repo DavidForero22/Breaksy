@@ -6,7 +6,7 @@ using Breaksy.ViewModels;
 
 namespace Breaksy.Views;
 
-/// <summary>Editor de imágenes y sonidos del personaje, dentro de la pestaña Personalización.</summary>
+/// <summary>Editor for the character's images and sounds, inside the Customization tab.</summary>
 public partial class CharacterEditorView : UserControl
 {
     public CharacterEditorView()
@@ -14,14 +14,14 @@ public partial class CharacterEditorView : UserControl
         InitializeComponent();
     }
 
-    // Clic en un hueco vacío: abre el explorador. En uno lleno no hace nada (se quita con su X)
+    // Click on an empty slot: opens the file picker. On a filled one it does nothing (removed with its X)
     private void OnSlotClick(object sender, MouseButtonEventArgs e)
     {
         if (((FrameworkElement)sender).DataContext is AssetSlotViewModel { IsEmpty: true } slot)
             slot.BrowseCommand.Execute(null);
     }
 
-    // Mientras se arrastra un archivo encima, el borde se resalta (el IsMouseOver no se activa durante un arrastre)
+    // While a file is dragged over it, the border is highlighted (IsMouseOver doesn't fire during a drag)
     private void OnSlotDragEnter(object sender, DragEventArgs e) => Highlight(sender, e.Data.GetDataPresent(DataFormats.FileDrop));
 
     private void OnSlotDragOver(object sender, DragEventArgs e)

@@ -23,7 +23,7 @@
                         <local:CharacterContextMenu/>
                 </Grid.ContextMenu>
 
-                <!-- Contenedor de la Mascota -->
+                <!-- Mascot container -->
                 <Border Margin="10,10,10,45"
                         CornerRadius="15"
                         Cursor="Hand"
@@ -35,7 +35,7 @@
                                         <Setter Property="Background"
                                                         Value="Transparent"/>
                                         <Style.Triggers>
-                                                <!-- Si el servicio devuelve vacío, pinta un cuadrado blanco sólido  -->
+                                                <!-- If the service returns an empty path, draw a solid white square -->
                                                 <DataTrigger Binding="{Binding ImagePath}"
                                                                 Value="">
                                                         <Setter Property="Background"
@@ -61,12 +61,12 @@
                                                 Opacity="0.6"/>
                         </Border.Effect>
 
-                        <!-- La imagen se pintará encima del borde -->
+                        <!-- The image is drawn on top of the border -->
                         <Image Source="{Binding ImagePath, Converter={StaticResource PathToImage}}"
                                         Stretch="Uniform"/>
                 </Border>
 
-                <!-- Textos informativos  -->
+                <!-- Information texts -->
                 <StackPanel VerticalAlignment="Bottom"
                                 Margin="0,0,0,5">
                         <TextBlock Text="{Binding StateText}"
@@ -86,7 +86,7 @@
                                    FontSize="16"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Center">
-                                <!-- Hidden (no Collapsed) para que el estado no cambie de sitio al ocultar el temporizador -->
+                                <!-- Hidden (not Collapsed) so the status doesn't move when the timer is hidden -->
                                 <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                                 <Style.Triggers>

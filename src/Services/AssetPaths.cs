@@ -3,20 +3,20 @@ using System.IO;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Resuelve dónde buscar imágenes y voces.
-/// Primero se mira en la carpeta de personalización del usuario (%AppData%\Breaksy\assets), que las
-/// actualizaciones no tocan, y si ahí no hay nada se usan los archivos de serie junto al ejecutable.
+/// Resolves where to look for images and voices.
+/// The user's customization folder (%AppData%\Breaksy\assets), which updates never touch, is checked
+/// first; if nothing is found there, the built-in files next to the executable are used.
 /// </summary>
 public static class AssetPaths
 {
-    /// <summary>Carpeta de personalización del usuario.</summary>
+    /// <summary>User customization folder.</summary>
     public static string UserRoot { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Breaksy", "assets");
 
-    /// <summary>Archivos de serie, junto al ejecutable (se sustituyen en cada actualización).</summary>
+    /// <summary>Built-in files next to the executable (replaced on every update).</summary>
     public static string BundledRoot { get; } = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets");
 
-    // Estructura que se crea en la carpeta de personalización para que el usuario vea dónde va cada archivo
+    // Structure created in the customization folder so the user can see where each file goes
     private static readonly string[] CustomizableFolders =
     [
         @"character\disabled", @"character\idle", @"character\awaken", @"character\paused",
@@ -32,9 +32,9 @@ public static class AssetPaths
     ];
 
     /// <summary>
-    /// Devuelve los archivos de <paramref name="relativeDir"/> que cumplen el filtro: los del usuario si
-    /// hay alguno; si no, los de serie. Nunca mezcla ambos, para que personalizar un estado sustituya
-    /// por completo a las imágenes o voces originales.
+    /// Returns the files in <paramref name="relativeDir"/> that match the filter: the user's if there
+    /// are any; otherwise, the built-in ones. It never mixes both, so customizing a state fully replaces
+    /// the original images or voices.
     /// </summary>
     public static string[] FindFiles(string relativeDir, string searchPattern, Func<string, bool> filter)
     {
@@ -57,7 +57,7 @@ public static class AssetPaths
         return [];
     }
 
-    /// <summary>Crea la carpeta de personalización con todas sus subcarpetas (vacías) si no existen.</summary>
+    /// <summary>Creates the customization folder with all its (empty) subfolders if they don't exist.</summary>
     public static void EnsureUserFolders()
     {
         foreach (var folder in CustomizableFolders)

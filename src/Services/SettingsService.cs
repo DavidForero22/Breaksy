@@ -7,8 +7,8 @@ using Breaksy.Models;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Contiene la configuración global de la aplicación y la guarda en %AppData%\Breaksy\settings.json.
-/// El arranque con Windows no se guarda aquí: vive en el registro (ver <see cref="StartupService"/>).
+/// Holds the application's global settings and saves them to %AppData%\Breaksy\settings.json.
+/// Start with Windows is not stored here: it lives in the registry (see <see cref="StartupService"/>).
 /// </summary>
 public class SettingsService : INotifyPropertyChanged
 {
@@ -17,7 +17,7 @@ public class SettingsService : INotifyPropertyChanged
 
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
-    // Lo que se guarda en disco; los nombres no deben cambiar para no perder la configuración
+    // What gets saved to disk; names must not change or users would lose their settings
     private class PersistedSettings
     {
         public string Language { get; set; } = LocalizationService.DefaultLanguage;
@@ -29,8 +29,8 @@ public class SettingsService : INotifyPropertyChanged
         public bool IsDebugConsoleEnabled { get; set; }
         public int AwakenMinutes { get; set; } = 20;
         public int WarningMinutes { get; set; } = 1;
-        public int SleepSeconds { get; set; } = 35;
-        // Solo los eventos cuyo tipo difiere del de serie, y los silenciados uno a uno
+        public int SleepSeconds { get; set; } = 40;
+        // Only the events whose type differs from the built-in one, and those muted individually
         public Dictionary<string, AudioType> AudioTypes { get; set; } = [];
         public List<string> MutedAudio { get; set; } = [];
     }
@@ -42,7 +42,7 @@ public class SettingsService : INotifyPropertyChanged
         Load();
         PropertyChanged += (_, e) =>
         {
-            // IsKeyboardBlockAvailable depende del equipo, no es una preferencia
+            // IsKeyboardBlockAvailable depends on the machine; it is not a preference
             if (!_loading && e.PropertyName != nameof(IsKeyboardBlockAvailable)) Save();
         };
     }
@@ -75,7 +75,7 @@ public class SettingsService : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            // Archivo corrupto o ilegible: se usan los valores por defecto y se sobrescribirá al guardar
+            // Corrupt or unreadable file: defaults are used and it will be overwritten on save
             LogService.Log($"[SettingsService] ERROR al leer la configuración: {ex.Message}");
         }
         finally
@@ -112,13 +112,13 @@ public class SettingsService : INotifyPropertyChanged
         }
     }
 
-    // === Audio por evento ===
-    // La clave es la carpeta dentro de audio\ (por ejemplo "warning\step_1")
+    // === Per-event audio ===
+    // The key is the folder inside audio\ (for example "warning\step_1")
 
     private readonly Dictionary<string, AudioType> _audioTypes = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _mutedAudio = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Tipo con el que se trata un evento: el que eligió el usuario o, si no, el de serie.</summary>
+    /// <summary>Type an event is treated as: the one chosen by the user or, if none, the built-in one.</summary>
     public AudioType GetAudioType(string key) =>
         _audioTypes.TryGetValue(key, out var type) ? type : AudioCatalog.DefaultType(key);
 
@@ -139,7 +139,7 @@ public class SettingsService : INotifyPropertyChanged
         OnPropertyChanged(AudioSettingsProperty);
     }
 
-    /// <summary>Vuelve todos los eventos a su tipo de serie y quita los silencios individuales.</summary>
+    /// <summary>Resets every event to its built-in type and removes individual mutes.</summary>
     public void ResetAudioSettings()
     {
         if (_audioTypes.Count == 0 && _mutedAudio.Count == 0) return;
@@ -148,10 +148,10 @@ public class SettingsService : INotifyPropertyChanged
         OnPropertyChanged(AudioSettingsProperty);
     }
 
-    /// <summary>Nombre de la notificación que se lanza al cambiar el tipo o el silencio de algún evento.</summary>
+    /// <summary>Name of the notification raised when any event's type or mute changes.</summary>
     public const string AudioSettingsProperty = "AudioSettings";
 
-    // Duraciones (se editan en Configuración → Aplicación)
+    // Durations (edited in Settings → Application)
     private int _awakenMinutes = 20;
     public int AwakenMinutes
     {
@@ -166,7 +166,7 @@ public class SettingsService : INotifyPropertyChanged
         set { if (_warningMinutes != value) { _warningMinutes = value; OnPropertyChanged(); } }
     }
 
-    private int _sleepSeconds = 35;
+    private int _sleepSeconds = 40;
     public int SleepSeconds
     {
         get => _sleepSeconds;
@@ -174,7 +174,7 @@ public class SettingsService : INotifyPropertyChanged
     }
 
     private string _language = LocalizationService.DefaultLanguage;
-    /// <summary>Idioma de la interfaz (código, p. ej. "en" o "es").</summary>
+    /// <summary>Interface language (code, e.g. "en" or "es").</summary>
     public string Language
     {
         get => _language;
@@ -203,7 +203,7 @@ public class SettingsService : INotifyPropertyChanged
     }
 
     private bool _isSoundMuted = false;
-    /// <summary>Silencia los sonidos que no son voces (por ejemplo, la alarma al terminar el descanso).</summary>
+    /// <summary>Mutes the sounds that are not voices (for example, the alarm when the break ends).</summary>
     public bool IsSoundMuted
     {
         get => _isSoundMuted;
@@ -259,8 +259,8 @@ public class SettingsService : INotifyPropertyChanged
         }
     }
 
-    // No es una preferencia del usuario: indica si el bloqueo de teclado funciona en este equipo.
-    // Se expone aquí para que la configuración pueda avisar cuando no está disponible.
+    // Not a user preference: tells whether the keyboard lock works on this machine.
+    // Exposed here so the settings can warn when it is not available.
     private bool _isKeyboardBlockAvailable = true;
     public bool IsKeyboardBlockAvailable
     {

@@ -4,14 +4,14 @@
         xmlns:local="clr-namespace:Breaksy.Views">
 
     <UserControl.Resources>
-        <!-- Botón pequeño Imagen / Sonido; se resalta el modo abierto -->
+        <!-- Small Image / Sound button; the open mode is highlighted -->
         <Style x:Key="ModeButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
             <Setter Property="Padding" Value="12,4"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Margin" Value="0,0,6,0"/>
         </Style>
 
-        <!-- Hueco de un archivo: vacío (clic o arrastrar) o con el nombre del archivo y una X -->
+        <!-- File slot: empty (click or drag) or with the file name and an X -->
         <DataTemplate x:Key="SlotTemplate">
             <Border x:Name="Slot"
                     Width="88"
@@ -39,7 +39,7 @@
                                HorizontalAlignment="Center"
                                Cursor="Hand"/>
                     <Grid x:Name="Filled" Visibility="Collapsed">
-                        <!-- Imagen: miniatura; sonido: nombre del archivo -->
+                        <!-- Image: thumbnail; sound: file name -->
                         <Image Source="{Binding Thumbnail}"
                                ToolTip="{Binding FileName}"
                                Stretch="Uniform"
@@ -99,7 +99,7 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <!-- Estados en horizontal; el elegido muestra debajo su editor -->
+        <!-- States laid out horizontally; the selected one shows its editor below -->
         <ListBox ItemsSource="{Binding States}"
                  SelectedItem="{Binding SelectedState}"
                  DisplayMemberPath="Name"
@@ -122,7 +122,7 @@
                                 IsEnabled="{Binding HasSounds}"/>
                     </StackPanel>
 
-                    <!-- Imágenes -->
+                    <!-- Images -->
                     <StackPanel x:Name="ImagePanel" Visibility="Collapsed">
                         <TextBlock Style="{StaticResource OptionDescription}" Margin="0,0,0,8">
                             <Run Text="{local:Loc editor.formats}"/><Run Text="{Binding Images.FormatsText, Mode=OneWay}"/>
@@ -131,14 +131,14 @@
                                       Style="{StaticResource SlotList}"/>
                     </StackPanel>
 
-                    <!-- Sonidos: primero el evento y luego su lista -->
+                    <!-- Sounds: first the event and then its list -->
                     <StackPanel x:Name="SoundPanel" Visibility="Collapsed">
                         <ListBox ItemsSource="{Binding SoundEvents}"
                                  SelectedItem="{Binding SelectedSoundEvent}"
                                  DisplayMemberPath="Label"
                                  Style="{StaticResource SegmentedControl}"
                                  Margin="0,0,0,8"/>
-                        <!-- Tipo (voz o sonido) y silencio propios de este evento -->
+                        <!-- This event's own type (voice or sound) and mute -->
                         <WrapPanel DataContext="{Binding SelectedSoundEvent}" Margin="0,0,0,10">
                             <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
                                 <TextBlock Text="{local:Loc editor.type}"
@@ -185,7 +185,7 @@
             </ContentControl.ContentTemplate>
         </ContentControl>
 
-        <!-- Restablecer lo personalizado -->
+        <!-- Restore customized content -->
         <Border Style="{StaticResource OptionDivider}"/>
         <TextBlock Text="{local:Loc editor.defaults}" Style="{StaticResource SectionLabel}"/>
 

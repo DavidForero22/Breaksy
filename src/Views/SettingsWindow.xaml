@@ -13,7 +13,7 @@
         FontFamily="{StaticResource UiFont}"
         Foreground="{StaticResource TextBrush}">
 
-    <!-- Barra de título propia: se puede arrastrar desde la franja superior y redimensionar por los bordes -->
+    <!-- Custom title bar: can be dragged from the top strip and resized from the edges -->
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="32"
                       ResizeBorderThickness="6"
@@ -105,7 +105,7 @@
                 </StackPanel>
             </TabItem>
 
-            <!-- Aplicación -->
+            <!-- Application -->
             <TabItem Header="{local:Loc tab.app}">
                 <StackPanel>
                     <TextBlock Text="{local:Loc tab.app}" Style="{StaticResource PageTitle}"/>
@@ -198,7 +198,7 @@
                                Style="{StaticResource OptionDescription}"
                                Margin="0,8,0,0"/>
 
-                    <!-- Aviso si Windows no permitió registrar el hook de teclado -->
+                    <!-- Warning if Windows didn't allow the keyboard hook to be registered -->
                     <Border Background="#33F23F43"
                             BorderBrush="{StaticResource DangerBrush}"
                             BorderThickness="1"
@@ -223,7 +223,7 @@
 
                     <Border Style="{StaticResource OptionDivider}"/>
 
-                    <!-- Duraciones -->
+                    <!-- Durations -->
                     <StackPanel DataContext="{Binding TestMenu}">
                         <TextBlock Text="{local:Loc app.durations}" Style="{StaticResource SectionLabel}"/>
                         <Grid>
@@ -252,14 +252,14 @@
                 </StackPanel>
             </TabItem>
 
-            <!-- Personalización -->
+            <!-- Customization -->
             <TabItem Header="{local:Loc tab.custom}">
                 <StackPanel>
                     <TextBlock Text="{local:Loc tab.custom}" Style="{StaticResource PageTitle}"/>
                     <TextBlock Text="{local:Loc custom.subtitle}"
                                Style="{StaticResource PageSubtitle}"/>
 
-                    <!-- Editor de personaje (interfaz y lógica en CharacterEditorView) -->
+                    <!-- Character editor (UI and logic in CharacterEditorView) -->
                     <TextBlock Text="{local:Loc custom.editor}" Style="{StaticResource SectionLabel}"/>
                     <TextBlock Text="{local:Loc custom.editor_desc}"
                                Style="{StaticResource OptionDescription}"
@@ -268,7 +268,7 @@
 
                     <Border Style="{StaticResource OptionDivider}"/>
 
-                    <!-- Editor manual -->
+                    <!-- Manual editor -->
                     <TextBlock Text="{local:Loc custom.manual}" Style="{StaticResource SectionLabel}"/>
 
                     <TextBlock Text="{local:Loc custom.guide}" Style="{StaticResource OptionTitle}"/>
@@ -299,7 +299,7 @@
                 </StackPanel>
             </TabItem>
 
-            <!-- Desarrollador -->
+            <!-- Developer -->
             <TabItem Header="{local:Loc tab.dev}">
                 <StackPanel>
                     <TextBlock Text="{local:Loc tab.dev}" Style="{StaticResource PageTitle}"/>
@@ -325,7 +325,7 @@
 
                     <Border Style="{StaticResource OptionDivider}"/>
 
-                    <!-- Menú de pruebas -->
+                    <!-- Test menu -->
                     <StackPanel DataContext="{Binding TestMenu}">
                         <TextBlock Text="{local:Loc dev.force_state}" Style="{StaticResource SectionLabel}"/>
                         <ListBox Style="{StaticResource SegmentedControl}"
@@ -341,7 +341,7 @@
             </TabItem>
         </TabControl>
 
-        <!-- Botón de minimizar -->
+        <!-- Minimize button -->
         <Button Content="&#xE921;"
                 Style="{StaticResource MinimizeButton}"
                 Click="OnMinimizeClick"
@@ -351,7 +351,7 @@
                 Margin="0,0,46,0"
                 WindowChrome.IsHitTestVisibleInChrome="True"/>
 
-        <!-- Botón de cerrar -->
+        <!-- Close button -->
         <Button Content="&#xE8BB;"
                 Style="{StaticResource TitleBarButton}"
                 Click="OnCloseClick"

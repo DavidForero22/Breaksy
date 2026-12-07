@@ -24,7 +24,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        // Duraciones guardadas de la sesión anterior
+        // Durations saved from the previous session
         _stateMachine.NormalDuration = TimeSpan.FromMinutes(_settingsService.AwakenMinutes);
         _stateMachine.WarningDuration = TimeSpan.FromMinutes(_settingsService.WarningMinutes);
         _stateMachine.SleepDuration = TimeSpan.FromSeconds(_settingsService.SleepSeconds);
@@ -50,7 +50,7 @@ public partial class MainWindow : Window
         Closed += OnClosed;
     }
 
-    // Comprueba al arrancar que el hook de teclado se puede registrar, para avisar antes del primer bloqueo
+    // Checks at startup that the keyboard hook can be registered, to warn before the first block
     private void CheckKeyboardHook()
     {
         if (_keyboardHook.CheckAvailability()) return;
@@ -93,7 +93,7 @@ public partial class MainWindow : Window
         var level = _settingsService.InterruptionLevel;
         bool isBlocked = e.NewState is BreaksyState.Blocked1 or BreaksyState.Blocked2;
 
-        // Bloqueo de teclado: solo en nivel Intermedio o superior
+        // Keyboard lock: only at the Intermediate level or higher
         bool requiresKeyboardBlock = level >= InterruptionLevel.Intermediate
             && (isBlocked || e.NewState == BreaksyState.Sleeping);
         if (requiresKeyboardBlock && _settingsService.IsKeyboardBlockAvailable)
@@ -101,7 +101,7 @@ public partial class MainWindow : Window
             _keyboardHook.SuppressKeys = true;
             if (!_keyboardHook.TryStart())
             {
-                // El resto del ciclo (voces, ventanas de bloqueo) sigue funcionando sin teclado bloqueado
+                // The rest of the cycle (voices, block windows) keeps working without the keyboard locked
                 _keyboardHook.SuppressKeys = false;
                 _settingsService.IsKeyboardBlockAvailable = false;
                 _trayIcon.ShowWarning(LocalizationService.Get("tray.keyboard_title"),
@@ -114,9 +114,9 @@ public partial class MainWindow : Window
             _keyboardHook.Stop();
         }
 
-        // Gestión de la Ventana Modal (Pantalla de Bloqueo)
-        // Ventana de advertencia centrada: solo en nivel Estricto.
-        // Se muestra antes que la de opciones para que esta quede por encima.
+        // Block windows management
+        // Centered warning window: Strict level only.
+        // It is shown before the options window so the latter stays on top.
         bool requiresTimeUpWindow = level == InterruptionLevel.Strict && isBlocked;
 
         if (requiresTimeUpWindow && _timeUpWindow == null)
@@ -130,7 +130,7 @@ public partial class MainWindow : Window
             _timeUpWindow = null;
         }
 
-        // La ventana de opciones también aparece en los avisos, para poder descansar antes del bloqueo
+        // The options window also appears during warnings, so the user can rest before the block
         bool requiresBlockWindow = isBlocked || e.NewState is BreaksyState.Warning or BreaksyState.SeriousWarning;
 
         if (requiresBlockWindow && _blockWindow == null)
@@ -148,7 +148,7 @@ public partial class MainWindow : Window
 
     private void OpenSettingsWindow()
     {
-        // No modal y de instancia única, para poder usar la consola de depuración a la vez
+        // Modeless and single-instance, so the debug console can be used at the same time
         if (_settingsWindow != null)
         {
             if (_settingsWindow.WindowState == WindowState.Minimized)
@@ -157,7 +157,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Sin propietario: una ventana con Owner se queda siempre por encima de la del personaje (Topmost)
+        // No owner: a window with an Owner always stays above the character's window (Topmost)
         var settingsViewModel = new SettingsViewModel(_settingsService, _stateMachine, _updateService);
         _settingsWindow = new SettingsWindow(settingsViewModel);
         _settingsWindow.Closed += (_, _) => _settingsWindow = null;
@@ -169,7 +169,7 @@ public partial class MainWindow : Window
         if (_settingsService.IsDebugConsoleEnabled && _debugConsoleWindow == null)
         {
             _debugConsoleWindow = new DebugConsoleWindow();
-            // Cerrar la consola desde su propia X desactiva la opción en lugar de cerrar la app
+            // Closing the console with its own X turns the option off instead of closing the app
             _debugConsoleWindow.Closed += (_, _) =>
             {
                 _debugConsoleWindow = null;

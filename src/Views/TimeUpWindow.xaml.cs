@@ -3,8 +3,8 @@ using System.Windows;
 namespace Breaksy.Views;
 
 /// <summary>
-/// Ventana de advertencia centrada en pantalla (nivel de interrupción Estricto).
-/// Se cierra automáticamente al salir del estado de bloqueo.
+/// Warning window centered on screen (Strict interruption level).
+/// Closes automatically when the block state ends.
 /// </summary>
 public partial class TimeUpWindow : Window
 {

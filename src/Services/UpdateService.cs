@@ -6,8 +6,8 @@ using Velopack.Sources;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Comprueba, descarga e instala actualizaciones publicadas en GitHub Releases mediante Velopack.
-/// Solo funciona cuando la app se ha instalado con el instalador (no al ejecutar desde Visual Studio).
+/// Checks, downloads and installs updates published on GitHub Releases through Velopack.
+/// Only works when the app was installed with the installer (not when running from Visual Studio).
 /// </summary>
 public class UpdateService : INotifyPropertyChanged, IDisposable
 {
@@ -19,7 +19,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
     private readonly System.Windows.Threading.DispatcherTimer _timer;
     private UpdateInfo? _pendingUpdate;
 
-    /// <summary>Se dispara (una vez por versión) al encontrar una actualización nueva.</summary>
+    /// <summary>Raised (once per version) when a new update is found.</summary>
     public event Action<string>? UpdateFound;
 
     public bool IsInstalled => _manager.IsInstalled;
@@ -37,7 +37,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
     private string _status = string.Empty;
     public string Status { get => _status; private set => SetProperty(ref _status, value); }
 
-    // Se guarda la clave del mensaje para poder traducirlo de nuevo al cambiar de idioma
+    // The message key is kept so it can be translated again when the language changes
     private string _statusKey = string.Empty;
     private object[] _statusArgs = [];
 
@@ -65,7 +65,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         _timer.Tick += async (_, _) => await CheckAsync();
     }
 
-    /// <summary>Comprueba ahora y luego periódicamente.</summary>
+    /// <summary>Checks now and then periodically.</summary>
     public async void StartPeriodicChecks()
     {
         if (!IsInstalled) return;
@@ -102,7 +102,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         }
         catch (Exception ex)
         {
-            // Sin conexión, límite de peticiones de GitHub, etc. No es crítico: se reintenta en la próxima comprobación.
+            // No connection, GitHub rate limit, etc. Not critical: it is retried on the next check.
             SetStatus("update.check_failed");
             LogService.Log($"[UpdateService] ERROR al buscar actualizaciones: {ex.Message}");
         }
@@ -112,7 +112,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         }
     }
 
-    /// <summary>Descarga la actualización pendiente, la aplica y reinicia la aplicación.</summary>
+    /// <summary>Downloads the pending update, applies it and restarts the application.</summary>
     public async Task DownloadAndRestartAsync()
     {
         if (_pendingUpdate == null || IsBusy) return;

@@ -6,7 +6,7 @@ using Breaksy.Services;
 
 namespace Breaksy.Views;
 
-/// <summary>Fuente de textos para XAML: avisa a los enlaces cuando cambia el idioma.</summary>
+/// <summary>Text source for XAML: notifies bindings when the language changes.</summary>
 public class LocalizationSource : INotifyPropertyChanged
 {
     public static LocalizationSource Instance { get; } = new();
@@ -21,12 +21,12 @@ public class LocalizationSource : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    /// <summary>Enlaza una propiedad al texto de una clave (para volver a enlazarla tras asignarle un texto fijo).</summary>
+    /// <summary>Binds a property to a key's text (to bind it again after assigning a fixed text).</summary>
     public static void Bind(FrameworkElement element, DependencyProperty property, string key) =>
         element.SetBinding(property, new Binding($"[{key}]") { Source = Instance, Mode = BindingMode.OneWay });
 }
 
-/// <summary>Uso en XAML: <c>Text="{local:Loc settings.general}"</c>. Se actualiza al cambiar de idioma.</summary>
+/// <summary>Usage in XAML: <c>Text="{local:Loc settings.general}"</c>. Updates when the language changes.</summary>
 [MarkupExtensionReturnType(typeof(object))]
 public class LocExtension : MarkupExtension
 {

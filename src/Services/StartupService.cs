@@ -4,8 +4,8 @@ using Microsoft.Win32;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Gestiona el arranque automático con Windows mediante la clave Run del usuario actual.
-/// El instalador usa la misma clave y el mismo nombre de valor, así que ambos se mantienen sincronizados.
+/// Manages starting with Windows through the current user's Run key.
+/// The installer uses the same key and value name, so both stay in sync.
 /// </summary>
 public static class StartupService
 {
@@ -29,7 +29,7 @@ public static class StartupService
         }
     }
 
-    /// <summary>Activa o desactiva el arranque automático. Devuelve false si no se pudo cambiar.</summary>
+    /// <summary>Turns autostart on or off. Returns false if it could not be changed.</summary>
     public static bool SetEnabled(bool enabled)
     {
         try
@@ -51,8 +51,8 @@ public static class StartupService
     }
 
     /// <summary>
-    /// En la versión instalada, el ejecutable real vive en "current\" y junto a esa carpeta hay un
-    /// lanzador (Breaksy.exe) que no cambia con las actualizaciones: es el que debe arrancar Windows.
+    /// In the installed version, the real executable lives in "current\" and next to that folder there is a
+    /// launcher (Breaksy.exe) that doesn't change with updates: that is the one Windows must start.
     /// </summary>
     private static string GetLauncherPath()
     {

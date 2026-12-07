@@ -3,8 +3,8 @@ using Breaksy.Models;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Tipo que tiene de serie cada evento de audio. Las claves son la carpeta dentro de audio\ (por ejemplo
-/// "warning\step_1"). El usuario puede cambiar el tipo de cada evento en el editor de personaje.
+/// Built-in type of each audio event. Keys are the folder inside audio\ (for example
+/// "warning\step_1"). The user can change the type of each event in the character editor.
 /// </summary>
 public static class AudioCatalog
 {

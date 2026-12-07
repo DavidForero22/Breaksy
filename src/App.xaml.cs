@@ -14,7 +14,7 @@ public partial class App : Application
         base.OnStartup(e);
     }
 
-    // Errores en el hilo de la interfaz: se registran y se avisa, sin cerrar la aplicación
+    // Errors on the UI thread: they are logged and reported without closing the application
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         LogService.Log($"[App] ERROR no controlado: {e.Exception}");
@@ -29,7 +29,7 @@ public partial class App : Application
         e.Handled = true;
     }
 
-    // Errores en otros hilos: no se pueden recuperar, solo registrarlos antes de que el proceso termine
+    // Errors on other threads: they can't be recovered, only logged before the process ends
     private void OnDomainUnhandledException(object sender, UnhandledExceptionEventArgs e)
     {
         LogService.Log($"[App] ERROR fatal: {e.ExceptionObject}");

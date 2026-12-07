@@ -7,8 +7,8 @@ using Breaksy.Services;
 namespace Breaksy.Views;
 
 /// <summary>
-/// Convierte la ruta de una imagen en un <see cref="BitmapImage"/> cargado en memoria, para no dejar el
-/// archivo bloqueado y que el editor de personaje pueda borrarlo o sustituirlo mientras se muestra.
+/// Converts an image path into a <see cref="BitmapImage"/> loaded into memory, so the file is not
+/// left locked and the character editor can delete or replace it while it is displayed.
 /// </summary>
 public class PathToImageConverter : IValueConverter
 {

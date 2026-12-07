@@ -39,7 +39,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     private bool _canDisable = false;
     public bool CanDisable { get => _canDisable; set => SetProperty(ref _canDisable, value); }
 
-    // Opción Activar/Desactivar del menú del personaje
+    // Activate/Deactivate option in the character menu
     private string _activationMenuHeader = string.Empty;
     public string ActivationMenuHeader { get => _activationMenuHeader; set => SetProperty(ref _activationMenuHeader, value); }
 
@@ -68,8 +68,8 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         _imageService = new CharacterImageService();
 
         StartCommand = new RelayCommand(_ => { if (CanStart) _stateMachine.Start(); });
-        // Clic en el personaje: inicia desde Idle o Waiting, pausa durante el conteo, reanuda desde Pausado
-        // y no hace nada en Desactivado
+        // Clicking the character: starts from Idle or Waiting, pauses during the countdown, resumes from Paused
+        // and does nothing in Disabled
         CharacterClickCommand = new RelayCommand(_ =>
         {
             switch (_stateMachine.CurrentState)
@@ -97,7 +97,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         LocalizationService.Subscribe(this, vm => vm.UpdateTexts(vm._stateMachine.CurrentState));
     }
 
-    // Si cambian los sprites del estado actual (desde el editor o a mano) se vuelve a elegir la imagen
+    // If the current state's sprites change (from the editor or by hand) the image is picked again
     private void WatchCharacterFolder()
     {
         try
@@ -134,7 +134,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         var relative = Path.GetRelativePath(Path.Combine(AssetPaths.UserRoot, "character"), e.FullPath);
         if (!relative.StartsWith(stateKey + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return;
 
-        // Los eventos llegan en otro hilo; el temporizador espera a que termine la copia y agrupa los avisos
+        // Events arrive on another thread; the timer waits for the copy to finish and groups the notifications
         Application.Current?.Dispatcher.BeginInvoke(() =>
         {
             _refreshTimer?.Stop();
@@ -186,7 +186,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         ImagePath = _imageService.GetImagePathForState(state);
     }
 
-    // Textos que dependen del estado y del idioma
+    // Texts that depend on the state and the language
     private void UpdateTexts(BreaksyState state)
     {
         PauseMenuHeader = LocalizationService.Get(state == BreaksyState.Paused ? "menu.resume" : "menu.pause");

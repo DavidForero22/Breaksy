@@ -19,7 +19,7 @@ public abstract class ObservableBase : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }
 
-/// <summary>Editor de personaje: una entrada por estado, cada una con su lista de imágenes y de sonidos.</summary>
+/// <summary>Character editor: one entry per state, each with its list of images and sounds.</summary>
 public class CharacterEditorViewModel : ObservableBase
 {
     private StateEditorViewModel _selectedState;
@@ -31,7 +31,7 @@ public class CharacterEditorViewModel : ObservableBase
         get => _selectedState;
         set
         {
-            // Un clic sobre el estado ya elegido no debe dejar la lista sin selección
+            // Clicking the already selected state must not leave the list without a selection
             if (value == null || value == _selectedState) return;
             _selectedState = value;
             OnPropertyChanged();
@@ -48,7 +48,7 @@ public class CharacterEditorViewModel : ObservableBase
     {
         _settings = settings;
 
-        // Las carpetas coinciden con las que lee VoiceService
+        // The folders match the ones VoiceService reads
         SoundEventOption Event(string labelKey, string relativeDir) => new(labelKey, relativeDir, settings);
 
         SoundEventOption[] Steps(string folder) =>
@@ -105,7 +105,7 @@ public class CharacterEditorViewModel : ObservableBase
         System.Windows.MessageBox.Show(LocalizationService.Get(messageKey), "Breaksy",
             System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Warning) == System.Windows.MessageBoxResult.Yes;
 
-    // Borra los archivos propios del usuario: vuelven a usarse los de serie
+    // Deletes the user's own files: the built-in ones are used again
     private static void ResetFiles(string confirmKey, IEnumerable<AssetListViewModel> lists)
     {
         if (!Confirm(confirmKey)) return;
@@ -117,7 +117,7 @@ public class CharacterEditorViewModel : ObservableBase
     }
 }
 
-/// <summary>Opción del selector Voz / Sonido de un evento de audio.</summary>
+/// <summary>Option of the Voice / Sound selector of an audio event.</summary>
 public class AudioTypeOption : ObservableBase
 {
     public static IReadOnlyList<AudioTypeOption> All { get; } =
@@ -148,10 +148,10 @@ public class SoundEventOption : ObservableBase
     public AssetListViewModel Assets { get; }
     public IReadOnlyList<AudioTypeOption> AudioTypes => AudioTypeOption.All;
 
-    /// <summary>Identifica el evento en la configuración: su carpeta dentro de audio\.</summary>
+    /// <summary>Identifies the event in the settings: its folder inside audio\.</summary>
     public string Key { get; }
 
-    /// <summary>Tipo del audio (voz o sonido); por defecto, el que tiene de serie.</summary>
+    /// <summary>Audio type (voice or sound); by default, the built-in one.</summary>
     public AudioTypeOption SelectedType
     {
         get => AudioTypeOption.All.First(o => o.Type == _settings.GetAudioType(Key));
@@ -164,7 +164,7 @@ public class SoundEventOption : ObservableBase
         set => _settings.SetAudioMuted(Key, value);
     }
 
-    /// <summary>Silenciar un audio solo se puede cambiar si su tipo está activo en Aplicación.</summary>
+    /// <summary>Muting an audio can only be changed if its type is turned on in Application.</summary>
     public bool CanMute => _settings.GetAudioType(Key) == AudioType.Voice ? !_settings.IsMuted : !_settings.IsSoundMuted;
 
     public SoundEventOption(string labelKey, string relativeDir, SettingsService settings)
@@ -175,7 +175,7 @@ public class SoundEventOption : ObservableBase
         Assets = new AssetListViewModel(relativeDir, AssetKind.Sound);
 
         LocalizationService.Subscribe(this, o => o.OnPropertyChanged(nameof(Label)));
-        // Enlace débil: el servicio de ajustes vive toda la sesión y este objeto, solo mientras esté abierta la ventana
+        // Weak link: the settings service lives for the whole session and this object only while the window is open
         PropertyChangedEventManager.AddHandler(settings, OnSettingsChanged, string.Empty);
     }
 
@@ -245,8 +245,8 @@ public class StateEditorViewModel : ObservableBase
 public enum AssetKind { Image, Sound }
 
 /// <summary>
-/// Lista dinámica de archivos de una carpeta de personalización del usuario. Siempre termina con un hueco
-/// vacío para añadir otro archivo, hasta un máximo de <see cref="MaxSlots"/>.
+/// Dynamic list of the files in one of the user's customization folders. It always ends with an empty
+/// slot to add another file, up to a maximum of <see cref="MaxSlots"/>.
 /// </summary>
 public class AssetListViewModel
 {
@@ -277,7 +277,7 @@ public class AssetListViewModel
         (_kind == AssetKind.Image ? ImageExtensions : SoundExtensions)
             .Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Vuelve a leer la carpeta del usuario.</summary>
+    /// <summary>Reads the user folder again.</summary>
     public void Refresh()
     {
         Slots.Clear();
@@ -300,7 +300,7 @@ public class AssetListViewModel
             Slots.Add(new AssetSlotViewModel(this, null));
     }
 
-    /// <summary>Abre el explorador de archivos y añade lo que se elija.</summary>
+    /// <summary>Opens the file picker and adds whatever is chosen.</summary>
     public void Browse()
     {
         var patterns = (_kind == AssetKind.Image ? ImageExtensions : SoundExtensions).Select(e => "*" + e);
@@ -315,7 +315,7 @@ public class AssetListViewModel
             AddFiles(dialog.FileNames);
     }
 
-    /// <summary>Copia los archivos válidos a la carpeta del usuario. Devuelve cuántos se han rechazado.</summary>
+    /// <summary>Copies the valid files to the user folder. Returns how many were rejected.</summary>
     public int AddFiles(IEnumerable<string> files)
     {
         int rejected = 0;
@@ -344,7 +344,7 @@ public class AssetListViewModel
         return rejected;
     }
 
-    // Si ya existe un archivo con ese nombre se añade un número, para no pisar los del usuario
+    // If a file with that name already exists a number is appended, so the user's files are not overwritten
     private string UniqueDestination(string source)
     {
         var name = Path.GetFileNameWithoutExtension(source);
@@ -357,7 +357,7 @@ public class AssetListViewModel
         return path;
     }
 
-    /// <summary>Borra todos los archivos del usuario de esta lista. Devuelve cuántos no se han podido borrar.</summary>
+    /// <summary>Deletes all the user's files in this list. Returns how many could not be deleted.</summary>
     public int ClearUserFiles()
     {
         int failed = 0;
@@ -406,7 +406,7 @@ public class AssetSlotViewModel
     public string FormatsText => _owner.FormatsText;
     public bool IsImage => _owner.IsImageList;
 
-    /// <summary>Miniatura de la imagen. Se carga en memoria para no dejar el archivo bloqueado.</summary>
+    /// <summary>Image thumbnail. Loaded into memory so the file is not left locked.</summary>
     public ImageSource? Thumbnail { get; }
 
     public ICommand RemoveCommand { get; }

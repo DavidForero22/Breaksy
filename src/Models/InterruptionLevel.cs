@@ -1,14 +1,14 @@
 namespace Breaksy.Models;
 
 /// <summary>
-/// Nivel de interrupción aplicado cuando se agota el tiempo de trabajo.
+/// Interruption level applied when work time runs out.
 /// </summary>
 public enum InterruptionLevel
 {
-    /// <summary>El personaje cambia de estado y avisa por voz.</summary>
+    /// <summary>The character changes state and warns by voice.</summary>
     Light,
-    /// <summary>Además, se bloquea el teclado durante los bloqueos y el descanso.</summary>
+    /// <summary>In addition, the keyboard is locked during blocks and the break.</summary>
     Intermediate,
-    /// <summary>Además, aparece una ventana de advertencia en el centro de la pantalla.</summary>
+    /// <summary>In addition, a warning window appears in the center of the screen.</summary>
     Strict
 }

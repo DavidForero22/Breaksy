@@ -7,14 +7,14 @@ namespace Breaksy.Services;
 public record LanguageInfo(string Code, string Name);
 
 /// <summary>
-/// Textos traducidos, leídos de assets\lang\{idioma}.json (primero la carpeta del usuario, luego la de serie).
-/// El inglés es el idioma por defecto y también el de reserva: si a otro idioma le falta una clave, se usa la inglesa.
+/// Translated texts, read from assets\lang\{language}.json (the user folder first, then the built-in one).
+/// English is the default language and also the fallback: if another language is missing a key, the English one is used.
 /// </summary>
 public static class LocalizationService
 {
     public const string DefaultLanguage = "en";
 
-    /// <summary>Idiomas disponibles; el nombre se muestra siempre en su propio idioma.</summary>
+    /// <summary>Available languages; the name is always shown in its own language.</summary>
     public static IReadOnlyList<LanguageInfo> Languages { get; } =
     [
         new("en", "English"),
@@ -28,10 +28,10 @@ public static class LocalizationService
 
     public static string Language { get; private set; } = DefaultLanguage;
 
-    /// <summary>Se dispara en el hilo de la interfaz al cambiar de idioma.</summary>
+    /// <summary>Raised on the UI thread when the language changes.</summary>
     public static event Action? LanguageChanged;
 
-    /// <summary>Cambia el idioma de la interfaz. Un código desconocido se sustituye por el idioma por defecto.</summary>
+    /// <summary>Changes the interface language. An unknown code is replaced with the default language.</summary>
     public static void SetLanguage(string code)
     {
         if (!Languages.Any(l => l.Code == code)) code = DefaultLanguage;
@@ -50,8 +50,8 @@ public static class LocalizationService
     }
 
     /// <summary>
-    /// Avisa a <paramref name="owner"/> al cambiar de idioma sin mantenerlo vivo. El manejador no debe capturar
-    /// el propietario: recíbelo como parámetro (<c>o => o.Refrescar()</c>).
+    /// Notifies <paramref name="owner"/> when the language changes without keeping it alive. The handler must not
+    /// capture the owner: receive it as a parameter (<c>o => o.Refresh()</c>).
     /// </summary>
     public static void Subscribe<T>(T owner, Action<T> handler) where T : class =>
         Subscribers.Add((new WeakReference(owner), o => handler((T)o)));
@@ -82,7 +82,7 @@ public static class LocalizationService
         }
     }
 
-    /// <summary>Devuelve el texto de la clave; si falta en el idioma actual, el inglés; y si no, <paramref name="fallback"/> o la propia clave.</summary>
+    /// <summary>Returns the text for the key; if missing in the current language, the English one; otherwise <paramref name="fallback"/> or the key itself.</summary>
     public static string Get(string key, string? fallback = null)
     {
         if (_texts == null) Load();
@@ -90,7 +90,7 @@ public static class LocalizationService
         return _fallback!.TryGetValue(key, out text) ? text : fallback ?? key;
     }
 
-    /// <summary>Como <see cref="Get"/>, aplicando <see cref="string.Format(string, object[])"/> al texto.</summary>
+    /// <summary>Like <see cref="Get"/>, applying <see cref="string.Format(string, object[])"/> to the text.</summary>
     public static string Format(string key, params object[] args) => string.Format(Get(key), args);
 
     public static string StateName(BreaksyState state) => Get($"state.{state}", state.ToString());

@@ -20,7 +20,7 @@ public class TestMenuViewModel : INotifyPropertyChanged
         set => SetProperty(ref _selectedState, value);
     }
 
-    // --- Duraciones configurables ---
+    // --- Configurable durations ---
     private int _awakenMinutes;
     public int AwakenMinutes
     {

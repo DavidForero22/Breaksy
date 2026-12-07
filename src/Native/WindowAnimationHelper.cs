@@ -5,8 +5,8 @@ using System.Windows.Interop;
 namespace Breaksy.Native;
 
 /// <summary>
-/// Con WindowStyle=None Windows quita las animaciones de minimizar/restaurar.
-/// Volver a activar los estilos de sistema del menú y el botón de minimizar las recupera.
+/// With WindowStyle=None, Windows drops the minimize/restore animations.
+/// Re-enabling the system menu and minimize button styles brings them back.
 /// </summary>
 public static class WindowAnimationHelper
 {
