@@ -10,46 +10,55 @@
         ShowActivated="False"
         AllowsTransparency="True"
         Background="Transparent"
-        ShowInTaskbar="False">
+        ShowInTaskbar="False"
+        FontFamily="{StaticResource UiFont}">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Window.Resources>
 
-    <Border Background="#2D2D30"
-            CornerRadius="10"
-            Margin="10"
-            BorderBrush="#444444"
-            BorderThickness="1">
+    <!-- Notebook page: ruled paper with a red margin line -->
+    <Border Background="{DynamicResource RuledPaperBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            Margin="12,8,12,16"
+            Width="216">
         <Border.Effect>
-            <DropShadowEffect ShadowDepth="2"
-                    BlurRadius="5"
-                    Opacity="0.5"/>
+            <DropShadowEffect ShadowDepth="4" Direction="270" BlurRadius="18" Opacity="0.22"/>
         </Border.Effect>
 
-        <StackPanel Margin="15">
-            <Button Content="{local:Loc block.rest}"
-                    Command="{Binding RestCommand}"
-                    Width="150"
-                    Height="35"
-                    Margin="0,0,0,10"
-                    FontSize="14"
-                    FontWeight="Bold"
-                    Background="#4CAF50"
-                    Foreground="White"
-                    BorderBrush="Transparent"
-                    Cursor="Hand"/>
+        <Grid>
+            <Rectangle Width="1.5"
+                       HorizontalAlignment="Left"
+                       Margin="22,0,0,0"
+                       Fill="{DynamicResource MarginLineBrush}"/>
 
-            <Button Content="{local:Loc block.extend}"
-                    Command="{Binding ExtendCommand}"
-                    Visibility="{Binding CanExtend, Converter={StaticResource BoolToVis}}"
-                    Width="150"
-                    Height="35"
-                    FontSize="14"
-                    Background="#FF9800"
-                    Foreground="White"
-                    BorderBrush="Transparent"
-                    Cursor="Hand"/>
-        </StackPanel>
+            <StackPanel Margin="34,4,16,16">
+                <TextBlock Text="{local:Loc block.heading}"
+                           FontFamily="{StaticResource VoiceFont}"
+                           FontSize="25"
+                           LineHeight="26"
+                           LineStackingStrategy="BlockLineHeight"
+                           Foreground="{DynamicResource TextBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,12"/>
+
+                <Button Content="{local:Loc block.rest}"
+                        Command="{Binding RestCommand}"
+                        Style="{StaticResource InkButton}"
+                        FontSize="14"
+                        Padding="16,9"/>
+
+                <Button Content="{local:Loc block.extend}"
+                        Command="{Binding ExtendCommand}"
+                        Visibility="{Binding CanExtend, Converter={StaticResource BoolToVis}}"
+                        Style="{StaticResource SecondaryButton}"
+                        Background="{DynamicResource PaperBrush}"
+                        FontSize="14"
+                        Padding="16,9"
+                        Margin="0,8,0,0"/>
+            </StackPanel>
+        </Grid>
     </Border>
 </Window>

@@ -11,32 +11,41 @@
         AllowsTransparency="True"
         Background="Transparent"
         ShowInTaskbar="False"
-        ShowActivated="False">
+        ShowActivated="False"
+        FontFamily="{StaticResource UiFont}">
 
-    <Border Background="#2D2D30"
-            CornerRadius="12"
-            Margin="20"
-            BorderBrush="#E53935"
-            BorderThickness="3">
+    <!-- Notebook page: ruled paper with a red margin line; the heading is the warning -->
+    <Border Background="{DynamicResource RuledPaperBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="14"
+            Margin="24,16,24,32">
         <Border.Effect>
-            <DropShadowEffect ShadowDepth="4"
-                              BlurRadius="20"
-                              Opacity="0.6"/>
+            <DropShadowEffect ShadowDepth="8" Direction="270" BlurRadius="32" Opacity="0.28"/>
         </Border.Effect>
 
-        <StackPanel Margin="40,30"
-                    Width="420">
-            <TextBlock Text="{local:Loc timeup.heading}"
-                       FontSize="28"
-                       FontWeight="Bold"
-                       Foreground="#E53935"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,15"/>
-            <TextBlock x:Name="MessageText"
-                       FontSize="16"
-                       Foreground="White"
-                       TextWrapping="Wrap"
-                       TextAlignment="Center"/>
-        </StackPanel>
+        <Grid>
+            <Rectangle Width="1.5"
+                       HorizontalAlignment="Left"
+                       Margin="40,0,0,0"
+                       Fill="{DynamicResource MarginLineBrush}"/>
+
+            <StackPanel Margin="64,20,44,30" Width="380">
+                <TextBlock Text="{local:Loc timeup.heading}"
+                           FontFamily="{StaticResource VoiceFont}"
+                           FontSize="44"
+                           LineHeight="52"
+                           LineStackingStrategy="BlockLineHeight"
+                           Foreground="{DynamicResource DangerBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,4"/>
+                <TextBlock x:Name="MessageText"
+                           FontSize="16"
+                           LineHeight="26"
+                           LineStackingStrategy="BlockLineHeight"
+                           Foreground="{DynamicResource TextBrush}"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
     </Border>
 </Window>

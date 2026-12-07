@@ -17,9 +17,9 @@
                     Width="88"
                     Height="88"
                     Margin="0,0,8,8"
-                    CornerRadius="6"
-                    Background="{StaticResource SidebarBrush}"
-                    BorderBrush="{StaticResource BorderBrush}"
+                    CornerRadius="8"
+                    Background="{DynamicResource SidebarBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="1"
                     AllowDrop="True"
                     DragEnter="OnSlotDragEnter"
@@ -30,7 +30,7 @@
                 <Grid>
                     <TextBlock x:Name="Hint"
                                Text="{local:Loc editor.pick_or_drop}"
-                               Foreground="{StaticResource SubtleTextBrush}"
+                               Foreground="{DynamicResource SubtleTextBrush}"
                                TextWrapping="Wrap"
                                TextAlignment="Center"
                                Margin="8,0"
@@ -47,7 +47,7 @@
                         <TextBlock x:Name="FileNameText"
                                    Text="{Binding FileName}"
                                    ToolTip="{Binding FilePath}"
-                                   Foreground="{StaticResource TextBrush}"
+                                   Foreground="{DynamicResource TextBrush}"
                                    FontSize="11"
                                    TextWrapping="Wrap"
                                    TextTrimming="CharacterEllipsis"
@@ -66,7 +66,7 @@
                                 Cursor="Hand"
                                 FontFamily="Segoe MDL2 Assets"
                                 FontSize="10"
-                                Foreground="{StaticResource MutedTextBrush}"
+                                Foreground="{DynamicResource MutedTextBrush}"
                                 Background="Transparent"
                                 BorderThickness="0"/>
                     </Grid>
@@ -81,7 +81,7 @@
                     <Setter TargetName="FileNameText" Property="Visibility" Value="Visible"/>
                 </DataTrigger>
                 <Trigger SourceName="Slot" Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Slot" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                    <Setter TargetName="Slot" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                 </Trigger>
             </DataTemplate.Triggers>
         </DataTemplate>
@@ -165,7 +165,9 @@
                 <DataTemplate.Triggers>
                     <DataTrigger Binding="{Binding IsImageMode}" Value="True">
                         <Setter TargetName="ImagePanel" Property="Visibility" Value="Visible"/>
-                        <Setter TargetName="ImageButton" Property="Background" Value="{StaticResource AccentBrush}"/>
+                        <Setter TargetName="ImageButton" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                        <Setter TargetName="ImageButton" Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
+                        <Setter TargetName="ImageButton" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                     </DataTrigger>
                     <!-- With a single sound (Disabled) there is nothing to choose -->
                     <DataTrigger Binding="{Binding HasMultipleSoundEvents}" Value="False">
@@ -173,7 +175,9 @@
                     </DataTrigger>
                     <DataTrigger Binding="{Binding IsSoundMode}" Value="True">
                         <Setter TargetName="SoundPanel" Property="Visibility" Value="Visible"/>
-                        <Setter TargetName="SoundButton" Property="Background" Value="{StaticResource AccentBrush}"/>
+                        <Setter TargetName="SoundButton" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                        <Setter TargetName="SoundButton" Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
+                        <Setter TargetName="SoundButton" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                     </DataTrigger>
                 </DataTemplate.Triggers>
             </DataTemplate>

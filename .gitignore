@@ -20,3 +20,5 @@ Thumbs.db
 # Publicación e instalador (scripts/release.ps1)
 publish/
 Releases/
+
+.claude

@@ -21,6 +21,7 @@ public class SettingsService : INotifyPropertyChanged
     private class PersistedSettings
     {
         public string Language { get; set; } = LocalizationService.DefaultLanguage;
+        public AppTheme Theme { get; set; } = AppTheme.System;
         public bool IsSoundMuted { get; set; }
         public bool ShowState { get; set; } = true;
         public bool ShowTimer { get; set; } = true;
@@ -57,6 +58,7 @@ public class SettingsService : INotifyPropertyChanged
 
             _loading = true;
             Language = data.Language;
+            Theme = Enum.IsDefined(data.Theme) ? data.Theme : AppTheme.System;
             IsSoundMuted = data.IsSoundMuted;
             ShowState = data.ShowState;
             ShowTimer = data.ShowTimer;
@@ -89,6 +91,7 @@ public class SettingsService : INotifyPropertyChanged
             var data = new PersistedSettings
             {
                 Language = Language,
+                Theme = Theme,
                 IsSoundMuted = IsSoundMuted,
                 ShowState = ShowState,
                 ShowTimer = ShowTimer,
@@ -165,6 +168,19 @@ public class SettingsService : INotifyPropertyChanged
             if (_language == value) return;
             _language = value;
             LocalizationService.SetLanguage(value);
+            OnPropertyChanged();
+        }
+    }
+
+    private AppTheme _theme = AppTheme.System;
+    /// <summary>Colour theme; <see cref="ThemeService"/> applies it.</summary>
+    public AppTheme Theme
+    {
+        get => _theme;
+        set
+        {
+            if (_theme == value) return;
+            _theme = value;
             OnPropertyChanged();
         }
     }
@@ -257,7 +273,7 @@ public class SettingsService : INotifyPropertyChanged
     }
 
     private bool _isFallbackSoundEnabled = false;
-    /// <summary>Developer option: plays audio\systemallback.mp3 for every event that has no file.</summary>
+    /// <summary>Developer option: plays audio\system\fallback.mp3 for every event that has no file.</summary>
     public bool IsFallbackSoundEnabled
     {
         get => _isFallbackSoundEnabled;

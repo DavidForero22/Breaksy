@@ -9,6 +9,7 @@ using Breaksy.Services;
 namespace Breaksy.ViewModels;
 
 public record InterruptionLevelOption(InterruptionLevel Level, string Name, string Description);
+public record ThemeOption(AppTheme Theme, string Name);
 
 public class SettingsViewModel : INotifyPropertyChanged
 {
@@ -24,6 +25,22 @@ public class SettingsViewModel : INotifyPropertyChanged
         new(InterruptionLevel.Strict, LocalizationService.Get("level.strict"), LocalizationService.Get("level.strict_desc"))
     ];
 
+    public IReadOnlyList<ThemeOption> Themes { get; private set; } = BuildThemes();
+
+    private static ThemeOption[] BuildThemes() =>
+    [
+        new(AppTheme.System, LocalizationService.Get("theme.system")),
+        new(AppTheme.Light, LocalizationService.Get("theme.light")),
+        new(AppTheme.Dark, LocalizationService.Get("theme.dark"))
+    ];
+
+    public ThemeOption SelectedTheme
+    {
+        get => Themes.First(o => o.Theme == _settings.Theme);
+        // null while the list is rebuilt on a language change
+        set { if (value != null) _settings.Theme = value.Theme; }
+    }
+
     public IReadOnlyList<LanguageInfo> Languages => LocalizationService.Languages;
 
     public LanguageInfo SelectedLanguage
@@ -37,6 +54,9 @@ public class SettingsViewModel : INotifyPropertyChanged
         InterruptionLevels = BuildInterruptionLevels();
         OnPropertyChanged(nameof(InterruptionLevels));
         OnPropertyChanged(nameof(SelectedInterruptionLevel));
+        Themes = BuildThemes();
+        OnPropertyChanged(nameof(Themes));
+        OnPropertyChanged(nameof(SelectedTheme));
     }
 
     public InterruptionLevelOption SelectedInterruptionLevel
@@ -136,6 +156,9 @@ public class SettingsViewModel : INotifyPropertyChanged
 
             if (e.PropertyName == nameof(SettingsService.IsFallbackSoundEnabled))
                 OnPropertyChanged(nameof(IsFallbackSoundEnabled));
+
+            if (e.PropertyName == nameof(SettingsService.Theme))
+                OnPropertyChanged(nameof(SelectedTheme));
 
             if (e.PropertyName == nameof(SettingsService.InterruptionLevel))
                 OnPropertyChanged(nameof(SelectedInterruptionLevel));

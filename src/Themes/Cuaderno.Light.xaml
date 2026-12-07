@@ -1,0 +1,66 @@
+<!--
+    Cuaderno theme, light mode: paper, ink and the red margin line.
+    Only colours live here; every style is in Controls.xaml and reads these keys with DynamicResource,
+    so ThemeService can swap this dictionary for its light/dark twin while the app is running.
+    Both files must define exactly the same keys.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="SidebarBrush" Color="#F6F1E6"/>
+    <SolidColorBrush x:Key="ContentBrush" Color="#FFFDF8"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#EFE8DA"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#E9E4DA"/>
+    <SolidColorBrush x:Key="SelectedBrush" Color="#DED9CF"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#DCD2C0"/>
+    <SolidColorBrush x:Key="StrongBorderBrush" Color="#999286"/>
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="TextBrush" Color="#1C1B19"/>
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#5F5A52"/>
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#5F5A52"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#A9A7A3"/>
+
+    <!-- Accent: the red margin line. Used for switches, selection and focus -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#C23B27"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#AB3725"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF"/>
+
+    <!-- Ink button: the main action of the character's windows (Rest) -->
+    <SolidColorBrush x:Key="InkButtonBrush" Color="#1C1B19"/>
+    <SolidColorBrush x:Key="InkButtonHoverBrush" Color="#403F3D"/>
+    <SolidColorBrush x:Key="InkButtonTextBrush" Color="#FFFDF8"/>
+
+    <!-- Danger and warnings -->
+    <SolidColorBrush x:Key="DangerBrush" Color="#B3261E"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#F6E3DE"/>
+
+    <!-- Switch -->
+    <SolidColorBrush x:Key="ToggleOffBrush" Color="#BBB9B5"/>
+    <SolidColorBrush x:Key="ToggleThumbBrush" Color="#FFFFFF"/>
+
+    <!-- One colour per moment of the character's escalation -->
+    <SolidColorBrush x:Key="StateCalmBrush" Color="#2F5FA7"/>
+    <SolidColorBrush x:Key="StateWarningBrush" Color="#B57F0E"/>
+    <SolidColorBrush x:Key="StateSeriousBrush" Color="#C25A22"/>
+    <SolidColorBrush x:Key="StateBlockedBrush" Color="#B3261E"/>
+    <SolidColorBrush x:Key="StateRestBrush" Color="#4F6787"/>
+    <SolidColorBrush x:Key="StateIdleBrush" Color="#7A746A"/>
+
+    <!-- Notebook paper for the windows the character "speaks" through -->
+    <SolidColorBrush x:Key="PaperBrush" Color="#FFFDF8"/>
+    <SolidColorBrush x:Key="MarginLineBrush" Color="#D9604C"/>
+    <DrawingBrush x:Key="RuledPaperBrush" TileMode="Tile" Viewport="0,0,8,26" ViewportUnits="Absolute" Viewbox="0,0,8,26" ViewboxUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#FFFDF8">
+                    <GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,8,26"/></GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#CAD9EC">
+                    <GeometryDrawing.Geometry><RectangleGeometry Rect="0,25,8,1"/></GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+</ResourceDictionary>

@@ -33,6 +33,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Interface fonts, embedded (SIL Open Font License; the licences ship next to the executable) -->
+    <Resource Include="Fonts\*.ttf" />
+    <Content Include="Fonts\OFL-*.txt" Link="licenses\fonts\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Velopack" Version="1.2.158" />
   </ItemGroup>
 </Project>

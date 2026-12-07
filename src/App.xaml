@@ -6,8 +6,13 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Themes/Nocturne.xaml"/>
+                <!-- Palette first: ThemeService swaps index 0 between light and dark -->
+                <ResourceDictionary Source="Themes/Cuaderno.Light.xaml"/>
+                <ResourceDictionary Source="Themes/Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <!-- Every tool tip and scroll bar in the app uses the theme -->
+            <Style TargetType="ToolTip" BasedOn="{StaticResource AppToolTip}"/>
+            <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScrollBar}"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -37,7 +37,7 @@ public partial class CharacterEditorView : UserControl
         if (sender is not Border border) return;
 
         if (on)
-            border.BorderBrush = (Brush)Application.Current.FindResource("AccentBrush");
+            border.SetResourceReference(Border.BorderBrushProperty, "AccentBrush");
         else
             border.ClearValue(Border.BorderBrushProperty);
     }

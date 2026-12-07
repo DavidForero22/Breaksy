@@ -21,6 +21,8 @@ public class TrayIconService : IDisposable
     private readonly ToolStripMenuItem _updateItem = new() { Visible = false };
 
     private readonly UpdateService _updates;
+    private readonly ContextMenuStrip _menu;
+    private readonly TrayMenuRenderer _renderer = new();
 
     public TrayIconService(MainViewModel viewModel, UpdateService updates, Action showCharacterAction)
     {
@@ -28,10 +30,18 @@ public class TrayIconService : IDisposable
         _updates = updates;
 
         var iconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets", "icon", "icon.ico");
-        var menu = new ContextMenuStrip();
+        var menu = _menu = new ContextMenuStrip
+        {
+            Renderer = _renderer,
+            ShowCheckMargin = false,
+            ShowImageMargin = true,
+            Padding = new Padding(4, 6, 4, 6),
+            Font = TrayMenuRenderer.CreateFont("Figtree-Medium.ttf", 10f)
+        };
 
         var showItem = _showItem = new ToolStripMenuItem(null, null, (_, _) => showCharacterAction());
-        showItem.Font = new System.Drawing.Font(showItem.Font, System.Drawing.FontStyle.Bold);
+        showItem.Font = TrayMenuRenderer.CreateFont("Figtree-SemiBold.ttf", 10f);
+        _closeItem.Tag = TrayMenuRenderer.DangerTag;
 
         _toggleItem.Click += (_, _) => ToggleActive();
         _pauseItem.Click += (_, _) => _viewModel.PauseCommand.Execute(null);
@@ -49,8 +59,25 @@ public class TrayIconService : IDisposable
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(_closeItem);
 
+        // Taller rows with room around the text, like the character's menu
+        foreach (ToolStripItem item in menu.Items)
+        {
+            if (item is ToolStripMenuItem) item.Padding = new Padding(4, 5, 12, 5);
+            else item.Margin = new Padding(0, 3, 0, 3);
+        }
+        UpdateIcons();
+        ThemeService.ThemeChanged += OnThemeChanged;
+
         // Refresh texts and availability right before showing the menu
-        menu.Opening += (_, _) => UpdateMenuItems();
+        menu.Opening += (_, _) =>
+        {
+            UpdateMenuItems();
+            // The renderer places the text itself, so the menu must be wide enough for the longest row
+            var width = menu.Items.OfType<ToolStripMenuItem>().Where(i => i.Visible || i == _updateItem && _updates.IsUpdateAvailable)
+                .Select(i => TrayMenuRenderer.RowWidth(menu, i)).DefaultIfEmpty(0).Max();
+            menu.MinimumSize = new System.Drawing.Size(width + menu.Padding.Horizontal, 0);
+            _renderer.ApplyWindowStyle(menu);
+        };
 
         _notifyIcon = new NotifyIcon
         {
@@ -82,6 +109,38 @@ public class TrayIconService : IDisposable
             _viewModel.DisableCommand.Execute(null);
     }
 
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        _renderer.Refresh();
+        UpdateIcons();
+        _menu.Invalidate();
+    }
+
+    // Icons follow the theme colours and the screen scale
+    private void UpdateIcons()
+    {
+        var size = (int)Math.Round(16 * _menu.DeviceDpi / 96.0);
+        _menu.ImageScalingSize = new System.Drawing.Size(size, size);
+
+        SetIcon(_updateItem, "IconDownload", false, size);
+        SetIcon(_showItem, "IconPerson", false, size);
+        SetIcon(_toggleItem, "IconPower", false, size);
+        SetPauseIcon();
+        SetIcon(_settingsItem, "IconGear", false, size);
+        SetIcon(_closeItem, "IconClose", true, size);
+    }
+
+    // Play while paused, pause otherwise
+    private void SetPauseIcon() =>
+        SetIcon(_pauseItem, _viewModel.State == Models.BreaksyState.Paused ? "IconPlay" : "IconPause", false, _menu.ImageScalingSize.Width);
+
+    private void SetIcon(ToolStripItem item, string geometryKey, bool danger, int size)
+    {
+        var old = item.Image;
+        item.Image = TrayMenuRenderer.RenderIcon(geometryKey, _renderer.IconColor(danger), size);
+        old?.Dispose();
+    }
+
     private void UpdateMenuItems()
     {
         // During blocks and the break it can't be deactivated (CanStart and CanDisable are false)
@@ -93,6 +152,7 @@ public class TrayIconService : IDisposable
 
         _pauseItem.Text = _viewModel.PauseMenuHeader;
         _pauseItem.Enabled = _viewModel.CanPause;
+        SetPauseIcon();
 
         _updateItem.Visible = _updates.IsUpdateAvailable;
         _updateItem.Enabled = !_updates.IsBusy;
@@ -127,6 +187,7 @@ public class TrayIconService : IDisposable
     public void Dispose()
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        ThemeService.ThemeChanged -= OnThemeChanged;
         _updates.UpdateFound -= OnUpdateFound;
         _notifyIcon.Visible = false;
         _notifyIcon.Icon?.Dispose();

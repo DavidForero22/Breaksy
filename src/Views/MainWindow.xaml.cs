@@ -22,6 +22,9 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
+        // Before any window is built, so the first paint already uses the saved theme
+        ThemeService.Initialize(_settingsService);
+
         InitializeComponent();
 
         // Durations saved from the previous session
@@ -76,7 +79,8 @@ public partial class MainWindow : Window
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         var workArea = SystemParameters.WorkArea;
-        Left = workArea.Right - Width - 20;
+        // The window is wider than the character so the label fits; the character stays near the corner
+        Left = workArea.Right - Width - 5;
         Top = workArea.Bottom - Height - 20;
     }
 

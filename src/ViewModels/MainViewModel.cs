@@ -24,8 +24,20 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     private string _stateText = string.Empty;
     public string StateText { get => _stateText; set => SetProperty(ref _stateText, value); }
 
+    // State name alone, for the label under the character (StateText keeps the "State: " prefix for the tray)
+    private string _stateName = string.Empty;
+    public string StateName { get => _stateName; set => SetProperty(ref _stateName, value); }
+
+    // The label's dot takes its colour from the state
+    private BreaksyState _state;
+    public BreaksyState State { get => _state; set => SetProperty(ref _state, value); }
+
     private string _timeText = "--:--";
     public string TimeText { get => _timeText; set => SetProperty(ref _timeText, value); }
+
+    // False when there is no countdown ("--:--"): the label hides the time
+    private bool _hasTime;
+    public bool HasTime { get => _hasTime; set => SetProperty(ref _hasTime, value); }
 
     private string _pauseMenuHeader = string.Empty;
     public string PauseMenuHeader { get => _pauseMenuHeader; set => SetProperty(ref _pauseMenuHeader, value); }
@@ -161,9 +173,10 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 
     private void OnTick(object? sender, TimeSpan remaining)
     {
-        TimeText = remaining <= TimeSpan.Zero
-            ? "--:--"
-            : $"{(int)remaining.TotalMinutes:D2}:{remaining.Seconds:D2}";
+        HasTime = remaining > TimeSpan.Zero;
+        TimeText = HasTime
+            ? $"{(int)remaining.TotalMinutes:D2}:{remaining.Seconds:D2}"
+            : "--:--";
     }
 
     private void OnStateChanged(object? sender, BreaksyStateChangedEventArgs e)
@@ -176,6 +189,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 
     private void UpdateVisuals(BreaksyState state)
     {
+        State = state;
         CanStart = state is BreaksyState.Idle or BreaksyState.Disabled or BreaksyState.Waiting;
         CanPause = state is BreaksyState.Awaken or BreaksyState.Warning or BreaksyState.SeriousWarning
             or BreaksyState.Paused;
@@ -191,7 +205,8 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     {
         PauseMenuHeader = LocalizationService.Get(state == BreaksyState.Paused ? "menu.resume" : "menu.pause");
         ActivationMenuHeader = LocalizationService.Get(state == BreaksyState.Disabled ? "menu.activate" : "menu.deactivate");
-        StateText = LocalizationService.Format("state.label", LocalizationService.StateName(state));
+        StateName = LocalizationService.StateName(state);
+        StateText = LocalizationService.Format("state.label", StateName);
     }
 
     public void Dispose()
