@@ -46,7 +46,7 @@ Al abrir Breaksy, el personaje aparece en la **esquina inferior derecha** de la 
 
 Puedes ocultar cualquiera de los dos desde la [configuración](#configuración).
 
-El personaje cambia de imagen (y a veces de voz) según cómo esté:
+El personaje cambia de imagen (y, si has añadido sonidos, de sonido) según cómo esté:
 
 | Estado | Qué significa |
 |---|---|
@@ -69,7 +69,7 @@ Mientras trabajas, cada clic izquierdo sobre el personaje **pausa** o **reanuda*
 
 ## Cuando se acaba el tiempo
 
-1. **Aviso (1 minuto).** El personaje cambia de cara y te avisa con su voz. Junto a él aparece un pequeño recuadro con el botón **Descansar**: si lo pulsas ya, empiezas el descanso sin esperar al bloqueo.
+1. **Aviso (1 minuto).** El personaje cambia de cara y te avisa (con un sonido, si has añadido uno). Junto a él aparece un pequeño recuadro con el botón **Descansar**: si lo pulsas ya, empiezas el descanso sin esperar al bloqueo.
 2. **Bloqueo 1.** Si dejas pasar el minuto, llega el primer bloqueo. Según el nivel que hayas elegido, el teclado deja de funcionar. Usa el **ratón** para elegir:
    - **Descansar**: empiezas el descanso.
    - **+5 minutos**: te da 5 minutos más de trabajo. Solo puedes usarlo **una vez** por ciclo.
@@ -114,21 +114,21 @@ Abre la configuración desde el menú del personaje o desde el icono junto al re
 
 ### Aplicación
 
-- **Reproducir voces**: activa o silencia las frases del personaje.
-- **Reproducir sonidos**: activa o silencia los demás sonidos (la alarma del final del descanso, pausar, reanudar...).
+- **Reproducir sonidos**: activa o silencia todos los sonidos: los que añadas a cada estado (voces o efectos) y la alarma del final del descanso.
 - **Mostrar estado** y **Mostrar temporizador**: muestran u ocultan los textos de debajo del personaje.
 - **Nivel de interrupción**: lo estricto que es Breaksy cuando se acaba el tiempo (ver la [siguiente sección](#elegir-lo-estricto-que-es-breaksy)).
 - **Duraciones**: cuántos minutos de trabajo, cuántos minutos dura cada aviso y cuántos segundos dura el descanso.
 
 ### Personalización
 
-Aquí puedes cambiar las imágenes, voces y sonidos del personaje. Todo se explica paso a paso en la [Guía de personalización](customization-guide.md).
+Aquí puedes cambiar las imágenes y los sonidos del personaje. Breaksy viene sin sonidos (solo la alarma): tú añades los que quieras. Todo se explica paso a paso en la [Guía de personalización](customization-guide.md).
 
 ### Desarrollador
 
 Herramientas pensadas para probar cambios, por ejemplo cuando estás creando tu propio personaje:
 
 - **Consola de depuración**: abre una ventana que muestra todo lo que va haciendo Breaksy.
+- **Habilitar sonido por defecto**: reproduce un sonido genérico (`assets/audio/system/fallback.mp3`) en todos los momentos que no tengan sonido propio. Útil para saber cuándo sonaría cada uno. Viene desactivada.
 - **Forzar estado**: elige un estado de la lista y pulsa **Aplicar estado** para ver al momento cómo se ve y cómo suena, sin esperar 20 minutos.
 
 > Cuidado: si fuerzas un estado de bloqueo, el teclado se bloqueará de verdad. Pulsa **Descansar** con el ratón para salir.
@@ -161,13 +161,13 @@ Breaksy se cerrará un momento y se abrirá de nuevo ya actualizado. Tus ajustes
 Si un programa se ha abierto "como administrador", Windows no deja que Breaksy bloquee el teclado mientras ese programa está en primer plano. Si te pasa a menudo, abre también Breaksy como administrador (clic derecho sobre su acceso directo → **Ejecutar como administrador**).
 
 **Breaksy me avisa de que el bloqueo de teclado no está disponible.**
-Windows no ha permitido a Breaksy bloquear el teclado en este equipo. El resto sigue funcionando (avisos, voces y botones), pero el teclado no se bloqueará. Prueba a reiniciar Breaksy.
+Windows no ha permitido a Breaksy bloquear el teclado en este equipo. El resto sigue funcionando (avisos, sonidos y botones), pero el teclado no se bloqueará. Prueba a reiniciar Breaksy.
 
 **¿Puedo seguir usando `Ctrl + Alt + Supr` durante un bloqueo?**
 Sí. Windows reserva algunas combinaciones, como `Ctrl + Alt + Supr` o `Win + L`, y ningún programa puede bloquearlas.
 
 **No oigo nada.**
-Comprueba en **Configuración → Aplicación** que **Reproducir voces** y **Reproducir sonidos** estén activados, y que el volumen de Windows no esté silenciado.
+Comprueba en **Configuración → Aplicación** que **Reproducir sonidos** esté activado y que el volumen de Windows no esté silenciado. Recuerda que Breaksy viene sin sonidos: salvo la alarma, solo oirás los que añadas en **Personalización**.
 
 **He perdido de vista al personaje.**
 Haz doble clic en el icono de Breaksy junto al reloj de Windows, o elige **Mostrar personaje** en su menú.

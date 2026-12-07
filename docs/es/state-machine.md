@@ -34,7 +34,7 @@ El resto de la aplicación reacciona a esos eventos:
 | Suscriptor | Qué hace |
 |---|---|
 | `MainViewModel` | Cambia la imagen del personaje, los textos de estado y tiempo, y qué opciones de menú están habilitadas. |
-| `VoiceService` | Reproduce voces y sonidos según el estado y el tiempo restante. |
+| `SoundService` | Reproduce los sonidos de cada evento y la alarma según el estado y el tiempo restante. |
 | `MainWindow` | Activa o desactiva el bloqueo de teclado y abre o cierra las ventanas de bloqueo (ver [Niveles de interrupción](interruption-levels.md)). |
 | `BlockViewModel` | Muestra u oculta el botón **+5 minutos**. |
 
@@ -136,7 +136,7 @@ Las duraciones se leen de `SettingsService` al crear `MainWindow` y se actualiza
 
 **Por qué 40 segundos de descanso.** La aplicación se basa en la regla 20-20-20 (cada 20 minutos, mirar a 6 metros durante 20 segundos), pero dobla el descanso: los primeros segundos se pierden en apartar la vista y enfocar un punto lejano, y así se garantiza que la vista descansa al menos los 20 segundos recomendados.
 
-`VoiceService` tiene un segundo `DispatcherTimer` que solo corre durante `Blocked1` y `Blocked2` para contar los segundos que el usuario lleva bloqueado (los bloqueos no tienen cuenta atrás).
+`SoundService` tiene un segundo `DispatcherTimer` que solo corre durante `Blocked1` y `Blocked2` para contar los segundos que el usuario lleva bloqueado (los bloqueos no tienen cuenta atrás).
 
 ## La prórroga
 
@@ -147,41 +147,41 @@ Las duraciones se leen de `SettingsService` al crear `MainWindow` y se actualiza
 
 ## Imágenes y audios por estado
 
-Cada estado tiene una carpeta de imágenes y puede tener varios eventos de audio. Las rutas son relativas a la raíz de assets (ver [Cómo se elige el archivo](#cómo-se-elige-el-archivo)). La columna **Tipo** indica el tipo de serie (`AudioCatalog`); el usuario puede cambiarlo desde el editor de personaje.
+Cada estado tiene una carpeta de imágenes y puede tener varios eventos de audio. Las rutas son relativas a la raíz de assets (ver [Cómo se elige el archivo](#cómo-se-elige-el-archivo)). Solo hay un tipo de audio (sonidos): el usuario decide si un evento lleva una voz, un efecto o nada. Ningún evento trae archivos de serie; solo la alarma viene incluida.
 
-| Estado | Imágenes | Evento de audio | Carpeta de audio | Tipo | Cuándo suena |
-|---|---|---|---|---|---|
-| `Idle` | `character/idle/` | — | — | — | — |
-| `Awaken` | `character/awaken/` | Desde inactivo | `audio/awaken/from_idle/` | Voz | `Idle → Awaken` |
-| | | Desde desactivado | `audio/awaken/from_disabled/` | Sonido | `Disabled → Awaken` |
-| | | Tras la prórroga | `audio/awaken/from_blocked1/` | Voz | `Blocked1 → Awaken` |
-| | | Tras el descanso | `audio/awaken/from_waiting/` | Voz | `Waiting → Awaken` |
-| `Paused` | `character/paused/` | Al pausar | `audio/paused/pause/` | Sonido | Al entrar en `Paused` |
-| | | Al reanudar | `audio/paused/resume/` | Sonido | `Paused → Awaken/Warning/SeriousWarning` |
-| `Warning` | `character/warning/` | Inicio | `audio/warning/step_1/` | Voz | Al entrar en `Warning` |
-| | | Quedan 40 s | `audio/warning/step_2/` | Voz | Tick con 40 s restantes |
-| | | Quedan 20 s | `audio/warning/step_3/` | Voz | Tick con 20 s restantes |
-| `SeriousWarning` | `character/serious_warning/` | Inicio | `audio/serious_warning/step_1/` | Voz | Al entrar en `SeriousWarning` |
-| | | Quedan 40 s | `audio/serious_warning/step_2/` | Voz | Tick con 40 s restantes |
-| | | Quedan 20 s | `audio/serious_warning/step_3/` | Voz | Tick con 20 s restantes |
-| `Blocked1` | `character/blocked_1/` | Al bloquearse | `audio/blocked_1/enter/` | Voz | Al entrar en `Blocked1` |
-| | | Tras 1 minuto | `audio/blocked_1/1_min/` | Voz | 60 s en `Blocked1` |
-| | | Tras 5 minutos | `audio/blocked_1/5_min/` | Voz | 300 s en `Blocked1` |
-| `Blocked2` | `character/blocked_2/` | Al bloquearse | `audio/blocked_2/enter/` | Voz | Al entrar en `Blocked2` |
-| | | Tras 1 minuto | `audio/blocked_2/1_min/` | Voz | 60 s en `Blocked2` |
-| | | Tras 5 minutos | `audio/blocked_2/5_min/` | Voz | 300 s en `Blocked2` |
-| `Sleeping` | `character/sleeping/` | — | — | — | — |
-| `Waiting` | `character/waiting/` | Alarma | `audio/system/wakeup_alarm.wav` | Sonido | En bucle mientras dure `Waiting` |
-| `Disabled` | `character/disabled/` | Al desactivar | `audio/disabled/disable/` | Sonido | Al entrar en `Disabled` |
+| Estado | Imágenes | Evento de audio | Carpeta de audio | Cuándo suena |
+|---|---|---|---|---|
+| `Idle` | `character/idle/` | — | — | — |
+| `Awaken` | `character/awaken/` | Desde inactivo | `audio/awaken/from_idle/` | `Idle → Awaken` |
+| | | Desde desactivado | `audio/awaken/from_disabled/` | `Disabled → Awaken` |
+| | | Tras la prórroga | `audio/awaken/from_blocked1/` | `Blocked1 → Awaken` |
+| | | Tras el descanso | `audio/awaken/from_waiting/` | `Waiting → Awaken` |
+| `Paused` | `character/paused/` | Al pausar | `audio/paused/pause/` | Al entrar en `Paused` |
+| | | Al reanudar | `audio/paused/resume/` | `Paused → Awaken/Warning/SeriousWarning` |
+| `Warning` | `character/warning/` | Inicio | `audio/warning/step_1/` | Al entrar en `Warning` |
+| | | Quedan 40 s | `audio/warning/step_2/` | Tick con 40 s restantes |
+| | | Quedan 20 s | `audio/warning/step_3/` | Tick con 20 s restantes |
+| `SeriousWarning` | `character/serious_warning/` | Inicio | `audio/serious_warning/step_1/` | Al entrar en `SeriousWarning` |
+| | | Quedan 40 s | `audio/serious_warning/step_2/` | Tick con 40 s restantes |
+| | | Quedan 20 s | `audio/serious_warning/step_3/` | Tick con 20 s restantes |
+| `Blocked1` | `character/blocked_1/` | Al bloquearse | `audio/blocked_1/enter/` | Al entrar en `Blocked1` |
+| | | Tras 1 minuto | `audio/blocked_1/1_min/` | 60 s en `Blocked1` |
+| | | Tras 5 minutos | `audio/blocked_1/5_min/` | 300 s en `Blocked1` |
+| `Blocked2` | `character/blocked_2/` | Al bloquearse | `audio/blocked_2/enter/` | Al entrar en `Blocked2` |
+| | | Tras 1 minuto | `audio/blocked_2/1_min/` | 60 s en `Blocked2` |
+| | | Tras 5 minutos | `audio/blocked_2/5_min/` | 300 s en `Blocked2` |
+| `Sleeping` | `character/sleeping/` | — | — | — |
+| `Waiting` | `character/waiting/` | Alarma | `audio/system/wakeup_alarm.wav` | En bucle mientras dure `Waiting` |
+| `Disabled` | `character/disabled/` | Al desactivar | `audio/disabled/disable/` | Al entrar en `Disabled` |
 
-Las claves de evento (por ejemplo `warning\step_1`) son las mismas en `VoiceService`, `AudioCatalog`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel` y en los ajustes `AudioTypes` y `MutedAudio` de `settings.json`.
+Las claves de evento (por ejemplo `warning\step_1`) son las mismas en `SoundService`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel` y en el ajuste `MutedAudio` de `settings.json`.
 
 ## Audios del sistema
 
-| Archivo | Tipo | Uso |
-|---|---|---|
-| `audio/system/wakeup_alarm.wav` | Sonido | Alarma de `Waiting`. Se repite al terminar (`MediaEnded`) hasta salir del estado. Si se silencian los sonidos mientras suena, se pausa y continúa al reactivarlos. El nombre es fijo. |
-| `audio/system/fallback.mp3` o `.wav` | Voz | Voz de reserva cuando la carpeta de un evento **de tipo voz de serie** está vacía. |
+| Archivo | Uso |
+|---|---|
+| `audio/system/wakeup_alarm.wav` | Alarma de `Waiting`, el único sonido que viene de serie. Se repite al terminar (`MediaEnded`) hasta salir del estado. Si se silencian los sonidos mientras suena, se pausa y continúa al reactivarlos. El nombre es fijo. |
+| `audio/system/fallback.mp3` | Sonido por defecto. Solo suena con la opción de desarrollador **Habilitar sonido por defecto** (`IsFallbackSoundEnabled`, desactivada por defecto): sustituye a todos los eventos sin archivos, y a la alarma si falta `wakeup_alarm.wav`. |
 
 ## Cómo se elige el archivo
 
@@ -193,14 +193,13 @@ Las claves de evento (por ejemplo `warning\step_1`) son las mismas en `VoiceServ
 2. `character/fallback/<estado>.*` (usuario, luego serie).
 3. Si no hay nada, se muestra un recuadro vacío y se registra un aviso.
 
-**Audio** (`VoiceService.PlayAudio`, formatos `.mp3`, `.wav`):
+**Audio** (`SoundService.PlayEvent`, formatos `.mp3`, `.wav`):
 
-1. Si el evento está silenciado individualmente (`MutedAudio`), no suena.
-2. Se resuelve el tipo efectivo (`SettingsService.GetAudioType`). Si es **Voz** y **Reproducir voces** está desactivado, o es **Sonido** y **Reproducir sonidos** está desactivado, no suena.
-3. Se busca en `audio/<evento>/` (usuario, luego serie).
-4. Si no hay archivos: si el evento es voz **de serie**, se usa `audio/system/fallback.*`; en cualquier otro caso no suena nada.
+1. Si **Reproducir sonidos** está desactivado (`IsSoundMuted`) o el evento está silenciado individualmente (`MutedAudio`), no suena.
+2. Se busca en `audio/<evento>/` (usuario, luego serie).
+3. Si no hay archivos: si **Habilitar sonido por defecto** está activada, suena `audio/system/fallback.mp3`; si no, no suena nada.
 
-Las voces y los sonidos usan `MediaPlayer` distintos, así que una voz y un sonido pueden sonar a la vez; dos voces seguidas se cortan entre sí.
+Cada sonido usa su propio `MediaPlayer`, que se libera al terminar, así que dos eventos que coinciden (por ejemplo el sonido de reanudar y el `step_1` de un aviso) suenan a la vez en lugar de cortarse.
 
 La imagen se recalcula en cada cambio de estado. Además, `MainViewModel` vigila `%AppData%\Breaksy\assets\character` con un `FileSystemWatcher` y vuelve a elegir imagen (con 400 ms de espera para agrupar eventos) si cambian los archivos del estado actual.
 
@@ -227,7 +226,7 @@ El detalle está en [Niveles de interrupción](interruption-levels.md).
 
 ## Comportamientos a tener en cuenta
 
-- **Reanudar en un aviso repite su primera voz.** Al reanudar, `Resume()` vuelve a lanzar `StateChanged` con `Warning` o `SeriousWarning` como estado nuevo, y `VoiceService` reproduce otra vez `step_1` (además del sonido de reanudar).
+- **Reanudar en un aviso repite su primer sonido.** Al reanudar, `Resume()` vuelve a lanzar `StateChanged` con `Warning` o `SeriousWarning` como estado nuevo, y `SoundService` reproduce otra vez `step_1` (además del sonido de reanudar).
 - **Los avisos intermedios dependen del tiempo restante, no del transcurrido.** `step_2` y `step_3` suenan cuando quedan exactamente 40 y 20 segundos. Si `WarningDuration` es mayor de 1 minuto, siguen sonando al final; el inicio del aviso queda más espaciado.
 - **Pausar oculta la ventana de opciones.** `Paused` no está en la lista de estados con `BlockWindow`, así que pausar durante un aviso la cierra y reanudar la vuelve a abrir.
 - **La aplicación se puede cerrar en cualquier estado.** **Cerrar Breaksy** (menú del personaje y bandeja) no tiene guarda, también durante bloqueos y el descanso.

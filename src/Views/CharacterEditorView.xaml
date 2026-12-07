@@ -133,23 +133,14 @@
 
                     <!-- Sounds: first the event and then its list -->
                     <StackPanel x:Name="SoundPanel" Visibility="Collapsed">
-                        <ListBox ItemsSource="{Binding SoundEvents}"
+                        <ListBox x:Name="SoundEventSelector"
+                                 ItemsSource="{Binding SoundEvents}"
                                  SelectedItem="{Binding SelectedSoundEvent}"
                                  DisplayMemberPath="Label"
                                  Style="{StaticResource SegmentedControl}"
                                  Margin="0,0,0,8"/>
-                        <!-- This event's own type (voice or sound) and mute -->
+                        <!-- This event's own mute -->
                         <WrapPanel DataContext="{Binding SelectedSoundEvent}" Margin="0,0,0,10">
-                            <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
-                                <TextBlock Text="{local:Loc editor.type}"
-                                           Style="{StaticResource OptionDescription}"
-                                           VerticalAlignment="Center"
-                                           Margin="0,0,10,0"/>
-                                <ListBox ItemsSource="{Binding AudioTypes}"
-                                         SelectedItem="{Binding SelectedType}"
-                                         DisplayMemberPath="Label"
-                                         Style="{StaticResource SegmentedControl}"/>
-                            </StackPanel>
                             <StackPanel Orientation="Horizontal"
                                         VerticalAlignment="Center"
                                         ToolTipService.ShowOnDisabled="True"
@@ -175,6 +166,10 @@
                     <DataTrigger Binding="{Binding IsImageMode}" Value="True">
                         <Setter TargetName="ImagePanel" Property="Visibility" Value="Visible"/>
                         <Setter TargetName="ImageButton" Property="Background" Value="{StaticResource AccentBrush}"/>
+                    </DataTrigger>
+                    <!-- With a single sound (Disabled) there is nothing to choose -->
+                    <DataTrigger Binding="{Binding HasMultipleSoundEvents}" Value="False">
+                        <Setter TargetName="SoundEventSelector" Property="Visibility" Value="Collapsed"/>
                     </DataTrigger>
                     <DataTrigger Binding="{Binding IsSoundMode}" Value="True">
                         <Setter TargetName="SoundPanel" Property="Visibility" Value="Visible"/>
@@ -205,11 +200,11 @@
                 HorizontalAlignment="Left"
                 Margin="0,10,0,16"/>
 
-        <TextBlock Text="{local:Loc editor.reset_types}" Style="{StaticResource OptionTitle}"/>
-        <TextBlock Text="{local:Loc editor.reset_types_desc}" Style="{StaticResource OptionDescription}"/>
-        <Button Content="{local:Loc editor.reset_types_btn}"
+        <TextBlock Text="{local:Loc editor.reset_mutes}" Style="{StaticResource OptionTitle}"/>
+        <TextBlock Text="{local:Loc editor.reset_mutes_desc}" Style="{StaticResource OptionDescription}"/>
+        <Button Content="{local:Loc editor.reset_mutes_btn}"
                 Style="{StaticResource SecondaryButton}"
-                Command="{Binding ResetAudioTypesCommand}"
+                Command="{Binding ResetAudioMutesCommand}"
                 HorizontalAlignment="Left"
                 Margin="0,10,0,0"/>
     </StackPanel>

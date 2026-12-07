@@ -205,8 +205,8 @@ The README download link points to `releases/latest/download/...`, so it doesn't
 The files in `assets/` are the ones shipped with the application. They are copied at build time and fully replaced on every update. The structure and priority rules are in [Architecture](architecture.md#asset-resolution) and the list of folders per state in [State machine](state-machine.md#images-and-audio-per-state).
 
 - **Default image for a state**: `assets/character/fallback/<state>.png`. Currently no built-in per-state images are shipped, only these templates.
-- **Audio for an event**: `assets/audio/<state>/<event>/`.
-- **New audio folder**: besides creating it, add it to `AssetPaths.CustomizableFolders`, to the editor (`CharacterEditorViewModel`) and, if it is a sound rather than a voice, to `AudioCatalog.DefaultSounds`.
+- **Audio for an event**: `assets/audio/<state>/<event>/`. No event ships with sounds: the only built-in sound is `assets/audio/system/wakeup_alarm.wav`. `assets/audio/system/fallback.mp3` only plays with **Settings → Developer → Enable default sound**, handy for checking when each event fires.
+- **New audio folder**: besides creating it, add it to `SoundService`, `AssetPaths.CustomizableFolders` and the editor (`CharacterEditorViewModel`).
 
 ## Adding or changing interface texts
 

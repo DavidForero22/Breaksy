@@ -38,10 +38,10 @@ Las tres duraciones (trabajo, avisos y descanso) se pueden cambiar en **Configur
 ## Funcionalidades
 
 - **Personaje siempre visible** con su estado y el tiempo restante.
-- **Avisos progresivos**: cambios de imagen y líneas de voz que suben de tono a medida que se acerca el bloqueo.
+- **Avisos progresivos**: cambios de imagen y sonidos que suben de tono a medida que se acerca el bloqueo.
 - **Tres niveles de interrupción**: *Ligero* (solo avisos), *Intermedio* (bloquea el teclado) y *Estricto* (bloquea el teclado y muestra una advertencia en el centro de la pantalla).
 - **Una prórroga por ciclo** ("+5 minutos").
-- **Personalización completa** de imágenes, voces y sonidos, desde un editor integrado o copiando archivos en una carpeta.
+- **Personalización completa** de imágenes y sonidos (voces, efectos... lo que prefieras), desde un editor integrado o copiando archivos en una carpeta.
 - **Interfaz en inglés y español**.
 - **Icono en la bandeja del sistema** con acceso rápido a las acciones principales.
 - **Inicio con Windows** opcional.
@@ -63,7 +63,7 @@ Descomprime el `.zip` y ejecuta `Breaksy-win-Setup.exe`. La aplicación se actua
 2. Haz **clic izquierdo** sobre él para empezar a contar el tiempo de trabajo.
 3. Haz **clic derecho** para pausar, desactivar, abrir la configuración o cerrar la aplicación.
 
-Para aprender a usarla con detalle, consulta la [Guía de usuario](docs/es/user-guide.md). Para cambiar las imágenes y las voces del personaje, consulta la [Guía de personalización](docs/es/customization-guide.md).
+Para aprender a usarla con detalle, consulta la [Guía de usuario](docs/es/user-guide.md). Para cambiar las imágenes y los sonidos del personaje, consulta la [Guía de personalización](docs/es/customization-guide.md).
 
 ## Compilar desde el código fuente
 
@@ -89,7 +89,7 @@ La guía de [Desarrollo local](docs/es/local-development.md) explica todos los c
 Breaksy/
 ├── .config/dotnet-tools.json   # Herramienta local vpk (Velopack)
 ├── assets/                     # Archivos de serie que se copian junto al ejecutable
-│   ├── audio/                  # Voces y sonidos, por estado y evento
+│   ├── audio/system/           # Alarma de despertar y sonido por defecto
 │   ├── character/fallback/     # Imagen por defecto de cada estado
 │   ├── icon/                   # Icono de la aplicación
 │   └── lang/                   # Textos de la interfaz (en.json, es.json)
@@ -100,7 +100,7 @@ Breaksy/
 │   ├── release.ps1             # Genera el instalador y publica versiones
 │   └── release-notes.md        # Plantilla de notas de cada release
 ├── src/                        # Código fuente (Breaksy.csproj)
-│   ├── Models/                 # Enumeraciones: estados, niveles, tipos de audio
+│   ├── Models/                 # Enumeraciones: estados, niveles
 │   ├── Native/                 # Interop con la API de Windows
 │   ├── Services/               # Máquina de estados, audio, teclado, ajustes...
 │   ├── Themes/                 # Estilos de la interfaz

@@ -10,7 +10,7 @@ public partial class MainWindow : Window
     private readonly BreaksyStateMachine _stateMachine = new();
     private readonly KeyboardHookService _keyboardHook = new();
     private readonly SettingsService _settingsService = new();
-    private readonly VoiceService _voiceService;
+    private readonly SoundService _soundService;
     private readonly TrayIconService _trayIcon;
     private readonly UpdateService _updateService = new();
 
@@ -29,7 +29,7 @@ public partial class MainWindow : Window
         _stateMachine.WarningDuration = TimeSpan.FromMinutes(_settingsService.WarningMinutes);
         _stateMachine.SleepDuration = TimeSpan.FromSeconds(_settingsService.SleepSeconds);
 
-        _voiceService = new VoiceService(_stateMachine, _settingsService);
+        _soundService = new SoundService(_stateMachine, _settingsService);
 
         _viewModel = new MainViewModel(_stateMachine, _settingsService, OpenSettingsWindow, Close);
         DataContext = _viewModel;
@@ -101,7 +101,7 @@ public partial class MainWindow : Window
             _keyboardHook.SuppressKeys = true;
             if (!_keyboardHook.TryStart())
             {
-                // The rest of the cycle (voices, block windows) keeps working without the keyboard locked
+                // The rest of the cycle (sounds, block windows) keeps working without the keyboard locked
                 _keyboardHook.SuppressKeys = false;
                 _settingsService.IsKeyboardBlockAvailable = false;
                 _trayIcon.ShowWarning(LocalizationService.Get("tray.keyboard_title"),
@@ -191,7 +191,7 @@ public partial class MainWindow : Window
         _viewModel?.Dispose();
         _stateMachine.Dispose();
         _keyboardHook.Dispose();
-        _voiceService.Dispose();
+        _soundService.Dispose();
         _trayIcon.Dispose();
         _updateService.Dispose();
 

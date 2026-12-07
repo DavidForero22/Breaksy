@@ -4,7 +4,7 @@
 
 [← Volver al README](../../README.es.md)
 
-Puedes convertir a Breaksy en lo que quieras: tu mascota, un personaje de dibujos, un meme... Esta guía te explica cómo cambiar sus **imágenes**, sus **voces** y sus **sonidos** sin necesidad de saber programar.
+Puedes convertir a Breaksy en lo que quieras: tu mascota, un personaje de dibujos, un meme... Esta guía te explica cómo cambiar sus **imágenes** y sus **sonidos** sin necesidad de saber programar.
 
 ## Índice
 
@@ -12,9 +12,9 @@ Puedes convertir a Breaksy en lo que quieras: tu mascota, un personaje de dibujo
 - [Opción 1: el editor de personaje](#opción-1-el-editor-de-personaje)
 - [Opción 2: la carpeta de personalización](#opción-2-la-carpeta-de-personalización)
 - [Las imágenes del personaje](#las-imágenes-del-personaje)
-- [Voces y sonidos](#voces-y-sonidos)
-- [Cuándo suena cada audio](#cuándo-suena-cada-audio)
-- [Silenciar un audio concreto](#silenciar-un-audio-concreto)
+- [Sonidos](#sonidos)
+- [Cuándo suena cada sonido](#cuándo-suena-cada-sonido)
+- [Silenciar un sonido concreto](#silenciar-un-sonido-concreto)
 - [Volver al personaje original](#volver-al-personaje-original)
 - [Cambiar los textos de la aplicación](#cambiar-los-textos-de-la-aplicación)
 - [Probar tus cambios](#probar-tus-cambios)
@@ -24,9 +24,10 @@ Puedes convertir a Breaksy en lo que quieras: tu mascota, un personaje de dibujo
 
 Tienes que saber tres cosas:
 
-1. **Cada estado del personaje tiene sus propias imágenes y audios.** Por ejemplo, una imagen para cuando trabajas y otra para cuando está enfadado porque no descansas. Puedes ver la lista de estados en la [Guía de usuario](user-guide.md#conoce-a-tu-personaje).
+1. **Cada estado del personaje tiene sus propias imágenes y sonidos.** Por ejemplo, una imagen para cuando trabajas y otra para cuando está enfadado porque no descansas. Puedes ver la lista de estados en la [Guía de usuario](user-guide.md#conoce-a-tu-personaje).
 2. **Si pones varios archivos en un mismo estado, Breaksy elige uno al azar cada vez.** Así tu personaje no repite siempre la misma pose o la misma frase.
 3. **Tus archivos sustituyen a los originales.** Si añades aunque sea una imagen a un estado, en ese estado solo se verán las tuyas. Los estados que no toques seguirán como estaban.
+4. **Breaksy viene sin sonidos.** Salvo la alarma del final del descanso, todos los momentos están en silencio hasta que añadas tus propios archivos.
 
 Tus cambios **se conservan al actualizar Breaksy**.
 
@@ -51,7 +52,7 @@ Si prefieres trabajar con carpetas, por ejemplo para copiar muchos archivos de g
 1. Ve a **Configuración → Personalización**.
 2. Pulsa **Abrir carpeta**.
 
-Se abrirá una carpeta con dos carpetas dentro: **character** (imágenes) y **audio** (voces y sonidos). Dentro de cada una hay una carpeta por estado. Solo tienes que copiar tus archivos en la carpeta que corresponda.
+Se abrirá una carpeta con dos carpetas dentro: **character** (imágenes) y **audio** (sonidos). Dentro de cada una hay una carpeta por estado. Solo tienes que copiar tus archivos en la carpeta que corresponda.
 
 Las dos opciones hacen exactamente lo mismo, así que puedes combinarlas: lo que añadas con el editor aparece en la carpeta y al revés.
 
@@ -84,23 +85,20 @@ Estas son las carpetas de imágenes (dentro de **character**):
 
 Si dejas vacío un estado, Breaksy usa su imagen original.
 
-## Voces y sonidos
+## Sonidos
 
 **Tipos de archivo admitidos:** `.mp3` y `.wav`.
 
-Breaksy distingue dos clases de audio, que puedes activar o silenciar por separado en **Configuración → Aplicación**:
+En Breaksy todo es **sonido**: tú decides qué suena en cada momento. Puede ser una frase dicha por tu personaje, un efecto, un trozo de canción... lo que prefieras. Si un momento no tiene archivo, se queda en silencio.
 
-- **Voces**: las frases que dice el personaje. Se controlan con **Reproducir voces**.
-- **Sonidos**: el resto de efectos, como la alarma del final del descanso o el sonido al pausar. Se controlan con **Reproducir sonidos**.
-
-En el editor, cada audio tiene una opción **Tipo** para decidir si cuenta como **Voz** o como **Sonido**. Por ejemplo, si cambias el sonido de pausa por una frase de tu personaje, márcalo como **Voz** para que se silencie junto con las demás voces.
+Todos los sonidos se activan o desactivan a la vez con **Reproducir sonidos** en **Configuración → Aplicación**. Si solo quieres callar algunos, consulta [Silenciar un sonido concreto](#silenciar-un-sonido-concreto).
 
 Consejos:
 
-- Usa audios **cortos** (de 2 a 5 segundos). Un audio largo puede quedar cortado por el siguiente.
+- Usa sonidos **cortos** (de 2 a 5 segundos), para que no se solapen con el siguiente.
 - Que las frases de los avisos serios y del bloqueo definitivo suenen **más impacientes** que las primeras: así el personaje "sube de tono".
 
-## Cuándo suena cada audio
+## Cuándo suena cada sonido
 
 En el editor, al elegir un estado y la pestaña **Sonido**, verás un apartado para cada momento. En la carpeta de personalización, cada momento es una carpeta dentro de **audio**.
 
@@ -137,31 +135,26 @@ En el editor, al elegir un estado y la pestaña **Sonido**, verás un apartado p
 | Al reanudar | `paused/resume` | Al quitar la pausa. |
 | Al desactivar | `disabled/disable` | Al desactivar Breaksy. |
 
-Estos tres vienen **sin sonido**: si quieres que suenen, añade tus propios archivos.
+### La alarma
 
-### La alarma y la voz de reserva
+La alarma que se repite al terminar el descanso, hasta que haces clic en el personaje, es el único sonido que incluye Breaksy. No aparece en el editor. Si quieres cambiarla, crea una carpeta llamada `system` dentro de **audio** y pon en ella un archivo llamado exactamente `wakeup_alarm.wav`.
 
-Hay dos audios especiales que no aparecen en el editor. Si quieres cambiarlos, crea una carpeta llamada `system` dentro de **audio** y pon en ella:
-
-- `wakeup_alarm.wav`: la alarma que se repite al terminar el descanso hasta que haces clic en el personaje. Tiene que llamarse exactamente así.
-- `fallback.mp3` (o `fallback.wav`): la voz de reserva. Suena cuando un momento que debería tener voz no tiene ningún archivo.
-
-## Silenciar un audio concreto
+## Silenciar un sonido concreto
 
 Si quieres que un momento concreto no suene, pero sin borrar sus archivos:
 
 1. Abre el editor y elige el estado.
 2. En la pestaña **Sonido**, busca el momento y activa **Silenciar**.
 
-Si la opción aparece en gris, es porque todas las voces (o todos los sonidos) ya están silenciados en **Configuración → Aplicación**.
+Si la opción aparece en gris, es porque **Reproducir sonidos** está desactivado en **Configuración → Aplicación**.
 
 ## Volver al personaje original
 
 Al final del editor, en **Valores por defecto**, tienes tres botones. Todos te piden confirmación antes de hacer nada:
 
 - **Restablecer imágenes**: borra todas tus imágenes y vuelve a las originales.
-- **Restablecer audios**: borra todos tus audios y vuelve a los originales.
-- **Restablecer tipos**: cada audio vuelve a ser voz o sonido como al principio y se quitan los silencios que hayas puesto uno a uno.
+- **Borrar mis sonidos**: borra todos tus sonidos. Todos los momentos vuelven a quedar en silencio.
+- **Quitar silencios**: vuelve a activar los sonidos que hayas silenciado uno a uno.
 
 Si solo quieres deshacer un estado, quita sus archivos con **Quitar** en el editor.
 
@@ -197,15 +190,17 @@ No hace falta esperar 20 minutos para ver cómo queda tu personaje enfadado:
 
 > Si fuerzas un estado de bloqueo, el teclado se bloqueará de verdad. Pulsa **Descansar** con el ratón para salir.
 
-También puedes activar la **Consola de depuración** en esa misma pestaña: muestra qué imagen y qué audio está usando Breaksy en cada momento.
+También puedes activar la **Consola de depuración** en esa misma pestaña: muestra qué imagen y qué sonido está usando Breaksy en cada momento.
+
+Y si quieres saber **cuándo** sonaría cada sonido antes de grabar los tuyos, activa **Habilitar sonido por defecto**: todos los momentos sin archivo reproducirán un sonido genérico (`assets/audio/system/fallback.mp3`). Viene desactivada por defecto.
 
 ## Consejos y problemas habituales
 
 **He añadido una imagen y no la veo.**
 Las imágenes se actualizan al cambiar de estado. Si el personaje ya estaba en ese estado, debería verse al momento; si no, pausa y reanuda o usa **Forzar estado**. Comprueba también que el archivo sea `.png`, `.jpg`, `.jpeg` o `.gif`.
 
-**He añadido un audio y no suena.**
-Comprueba que sea `.mp3` o `.wav`, que no esté marcado como **Silenciar** y que su tipo (voz o sonido) esté activado en **Configuración → Aplicación**.
+**He añadido un sonido y no suena.**
+Comprueba que sea `.mp3` o `.wav`, que no esté marcado como **Silenciar** y que **Reproducir sonidos** esté activado en **Configuración → Aplicación**.
 
 **El editor no me deja añadir un archivo.**
 Solo se admiten los formatos indicados y un máximo de 30 archivos por lista.

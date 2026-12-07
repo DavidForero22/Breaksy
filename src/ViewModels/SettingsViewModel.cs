@@ -47,12 +47,6 @@ public class SettingsViewModel : INotifyPropertyChanged
     }
 
     // The UI says "play"; SettingsService stores the opposite (muted)
-    public bool PlayVoices
-    {
-        get => !_settings.IsMuted;
-        set => _settings.IsMuted = !value;
-    }
-
     public bool PlaySounds
     {
         get => !_settings.IsSoundMuted;
@@ -91,6 +85,12 @@ public class SettingsViewModel : INotifyPropertyChanged
         set => _settings.IsDebugConsoleEnabled = value;
     }
 
+    public bool IsFallbackSoundEnabled
+    {
+        get => _settings.IsFallbackSoundEnabled;
+        set => _settings.IsFallbackSoundEnabled = value;
+    }
+
     public TestMenuViewModel TestMenu { get; }
     public CharacterEditorViewModel CharacterEditor { get; }
 
@@ -122,9 +122,6 @@ public class SettingsViewModel : INotifyPropertyChanged
             if (e.PropertyName == nameof(SettingsService.IsSoundMuted))
                 OnPropertyChanged(nameof(PlaySounds));
 
-            if (e.PropertyName == nameof(SettingsService.IsMuted))
-                OnPropertyChanged(nameof(PlayVoices));
-
             if (e.PropertyName == nameof(SettingsService.IsKeyboardBlockAvailable))
                 OnPropertyChanged(nameof(IsKeyboardBlockUnavailable));
 
@@ -136,6 +133,9 @@ public class SettingsViewModel : INotifyPropertyChanged
 
             if (e.PropertyName == nameof(SettingsService.IsDebugConsoleEnabled))
                 OnPropertyChanged(nameof(IsDebugConsoleEnabled));
+
+            if (e.PropertyName == nameof(SettingsService.IsFallbackSoundEnabled))
+                OnPropertyChanged(nameof(IsFallbackSoundEnabled));
 
             if (e.PropertyName == nameof(SettingsService.InterruptionLevel))
                 OnPropertyChanged(nameof(SelectedInterruptionLevel));

@@ -38,10 +38,10 @@ All three durations (work, warnings and break) can be changed in **Settings → 
 ## Features
 
 - **Always-visible character** showing its status and the remaining time.
-- **Progressive warnings**: image changes and voice lines that escalate as the block approaches.
+- **Progressive warnings**: image changes and sounds that escalate as the block approaches.
 - **Three interruption levels**: *Light* (warnings only), *Intermediate* (locks the keyboard) and *Strict* (locks the keyboard and shows a warning in the center of the screen).
 - **One extension per cycle** ("+5 minutes").
-- **Full customization** of images, voices and sounds, from a built-in editor or by copying files into a folder.
+- **Full customization** of images and sounds (voice lines, effects... whatever you prefer), from a built-in editor or by copying files into a folder.
 - **English and Spanish interface**.
 - **System tray icon** with quick access to the main actions.
 - Optional **start with Windows**.
@@ -63,7 +63,7 @@ Rather not install anything? Download the [portable version](https://github.com/
 2. **Left-click** it to start counting work time.
 3. **Right-click** it to pause, deactivate, open the settings or close the application.
 
-To learn how to use it in detail, see the [User guide](docs/en/user-guide.md). To change the character's images and voices, see the [Customization guide](docs/en/customization-guide.md).
+To learn how to use it in detail, see the [User guide](docs/en/user-guide.md). To change the character's images and sounds, see the [Customization guide](docs/en/customization-guide.md).
 
 ## Building from source
 
@@ -89,7 +89,7 @@ The [Local development](docs/en/local-development.md) guide explains every comma
 Breaksy/
 ├── .config/dotnet-tools.json   # Local vpk tool (Velopack)
 ├── assets/                     # Built-in files copied next to the executable
-│   ├── audio/                  # Voices and sounds, by state and event
+│   ├── audio/system/           # Wake-up alarm and default sound
 │   ├── character/fallback/     # Default image for each state
 │   ├── icon/                   # Application icon
 │   └── lang/                   # Interface texts (en.json, es.json)
@@ -100,7 +100,7 @@ Breaksy/
 │   ├── release.ps1             # Builds the installer and publishes releases
 │   └── release-notes.md        # Release notes template
 ├── src/                        # Source code (Breaksy.csproj)
-│   ├── Models/                 # Enums: states, levels, audio types
+│   ├── Models/                 # Enums: states, levels
 │   ├── Native/                 # Windows API interop
 │   ├── Services/               # State machine, audio, keyboard, settings...
 │   ├── Themes/                 # Interface styles

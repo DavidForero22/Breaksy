@@ -36,7 +36,7 @@ Ningún nivel bloquea el ratón: es necesario para pulsar **Descansar** o **+5 m
 
 | Mecanismo | Estados | Ligero | Intermedio | Estricto |
 |---|---|---|---|---|
-| Cambio de imagen y voces | Todos | ✅ | ✅ | ✅ |
+| Cambio de imagen y sonidos | Todos | ✅ | ✅ | ✅ |
 | Ventana de opciones junto al personaje | `Warning`, `SeriousWarning`, `Blocked1`, `Blocked2` | ✅ | ✅ | ✅ |
 | Teclado bloqueado | `Blocked1`, `Blocked2`, `Sleeping` | ❌ | ✅ | ✅ |
 | Advertencia en el centro de la pantalla | `Blocked1`, `Blocked2` | ❌ | ❌ | ✅ |
@@ -45,7 +45,7 @@ Durante los avisos (`Warning`, `SeriousWarning`) el teclado nunca se bloquea, en
 
 ## Ligero
 
-El personaje cambia de imagen y avisa por voz. Al llegar al aviso aparece la ventana de opciones junto al personaje, pero el usuario puede seguir trabajando con normalidad: el bloqueo es solo "visual". Pensado para quien quiere un recordatorio sin interrupciones, o para depurar.
+El personaje cambia de imagen y avisa con sonidos. Al llegar al aviso aparece la ventana de opciones junto al personaje, pero el usuario puede seguir trabajando con normalidad: el bloqueo es solo "visual". Pensado para quien quiere un recordatorio sin interrupciones, o para depurar.
 
 ## Intermedio
 

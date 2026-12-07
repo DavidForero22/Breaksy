@@ -118,25 +118,6 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="{local:Loc app.voices}" Style="{StaticResource OptionTitle}"/>
-                            <TextBlock Text="{local:Loc app.voices_desc}"
-                                       Style="{StaticResource OptionDescription}"/>
-                        </StackPanel>
-                        <CheckBox Grid.Column="1"
-                                  Style="{StaticResource ToggleSwitch}"
-                                  IsChecked="{Binding PlayVoices}"
-                                  VerticalAlignment="Center"
-                                  Margin="16,0,0,0"/>
-                    </Grid>
-
-                    <Border Style="{StaticResource OptionDivider}"/>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
                             <TextBlock Text="{local:Loc app.sounds}" Style="{StaticResource OptionTitle}"/>
                             <TextBlock Text="{local:Loc app.sounds_desc}"
                                        Style="{StaticResource OptionDescription}"/>
@@ -319,6 +300,25 @@
                         <CheckBox Grid.Column="1"
                                   Style="{StaticResource ToggleSwitch}"
                                   IsChecked="{Binding IsDebugConsoleEnabled}"
+                                  VerticalAlignment="Center"
+                                  Margin="16,0,0,0"/>
+                    </Grid>
+
+                    <Border Style="{StaticResource OptionDivider}"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{local:Loc dev.fallback_sound}" Style="{StaticResource OptionTitle}"/>
+                            <TextBlock Text="{local:Loc dev.fallback_sound_desc}"
+                                       Style="{StaticResource OptionDescription}"/>
+                        </StackPanel>
+                        <CheckBox Grid.Column="1"
+                                  Style="{StaticResource ToggleSwitch}"
+                                  IsChecked="{Binding IsFallbackSoundEnabled}"
                                   VerticalAlignment="Center"
                                   Margin="16,0,0,0"/>
                     </Grid>

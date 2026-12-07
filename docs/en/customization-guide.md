@@ -4,7 +4,7 @@
 
 [← Back to README](../../README.md)
 
-You can turn Breaksy into anything you like: your pet, a cartoon character, a meme... This guide explains how to change its **images**, its **voices** and its **sounds** without any programming knowledge.
+You can turn Breaksy into anything you like: your pet, a cartoon character, a meme... This guide explains how to change its **images** and its **sounds** without any programming knowledge.
 
 ## Table of contents
 
@@ -12,9 +12,9 @@ You can turn Breaksy into anything you like: your pet, a cartoon character, a me
 - [Option 1: the character editor](#option-1-the-character-editor)
 - [Option 2: the customization folder](#option-2-the-customization-folder)
 - [The character's images](#the-characters-images)
-- [Voices and sounds](#voices-and-sounds)
-- [When each audio plays](#when-each-audio-plays)
-- [Muting a specific audio](#muting-a-specific-audio)
+- [Sounds](#sounds)
+- [When each sound plays](#when-each-sound-plays)
+- [Muting a specific sound](#muting-a-specific-sound)
 - [Going back to the original character](#going-back-to-the-original-character)
 - [Changing the application's texts](#changing-the-applications-texts)
 - [Testing your changes](#testing-your-changes)
@@ -24,9 +24,10 @@ You can turn Breaksy into anything you like: your pet, a cartoon character, a me
 
 There are three things you need to know:
 
-1. **Each character state has its own images and audio.** For example, one image for when you are working and another for when it is angry because you are not resting. You can see the list of states in the [User guide](user-guide.md#meet-your-character).
+1. **Each character state has its own images and sounds.** For example, one image for when you are working and another for when it is angry because you are not resting. You can see the list of states in the [User guide](user-guide.md#meet-your-character).
 2. **If you put several files in the same state, Breaksy picks one at random each time.** That way your character doesn't always repeat the same pose or the same line.
 3. **Your files replace the original ones.** If you add even one image to a state, only yours will be shown in that state. The states you don't touch stay as they were.
+4. **Breaksy comes without sounds.** Apart from the alarm when the break ends, every moment is silent until you add your own files.
 
 Your changes **are kept when Breaksy updates**.
 
@@ -51,7 +52,7 @@ If you prefer working with folders, for example to copy many files at once:
 1. Go to **Settings → Customization**.
 2. Click **Open folder**.
 
-A folder will open with two folders inside: **character** (images) and **audio** (voices and sounds). Inside each one there is a folder per state. Just copy your files into the matching folder.
+A folder will open with two folders inside: **character** (images) and **audio** (sounds). Inside each one there is a folder per state. Just copy your files into the matching folder.
 
 Both options do exactly the same thing, so you can combine them: whatever you add with the editor appears in the folder and vice versa.
 
@@ -84,23 +85,20 @@ These are the image folders (inside **character**):
 
 If you leave a state empty, Breaksy uses its original image.
 
-## Voices and sounds
+## Sounds
 
 **Supported file types:** `.mp3` and `.wav`.
 
-Breaksy distinguishes two kinds of audio, which you can turn on or mute separately in **Settings → Application**:
+In Breaksy everything is a **sound**: you decide what each moment plays. It can be a line spoken by your character, a sound effect, a song snippet... whatever you prefer. If a moment has no file, it stays silent.
 
-- **Voices**: the lines the character says. Controlled with **Play voices**.
-- **Sounds**: the other effects, such as the alarm at the end of the break or the pause sound. Controlled with **Play sounds**.
-
-In the editor, each audio has a **Type** option to decide whether it counts as a **Voice** or a **Sound**. For example, if you replace the pause sound with a line from your character, mark it as **Voice** so it is muted together with the other voices.
+All sounds are turned on or off together with **Play sounds** in **Settings → Application**. If you only want to silence some of them, see [Muting a specific sound](#muting-a-specific-sound).
 
 Tips:
 
-- Use **short** audio clips (2 to 5 seconds). A long clip may be cut off by the next one.
+- Use **short** clips (2 to 5 seconds), so they don't overlap with the next one.
 - Make the lines for the serious warnings and the final block sound **more impatient** than the first ones: that way the character "escalates".
 
-## When each audio plays
+## When each sound plays
 
 In the editor, when you choose a state and the **Sound** tab, you'll see a section for each moment. In the customization folder, each moment is a folder inside **audio**.
 
@@ -137,31 +135,26 @@ In the editor, when you choose a state and the **Sound** tab, you'll see a secti
 | When resumed | `paused/resume` | When you remove the pause. |
 | When deactivated | `disabled/disable` | When you deactivate Breaksy. |
 
-These three come **without sound**: if you want them to play, add your own files.
+### The alarm
 
-### The alarm and the backup voice
+The alarm that repeats when the break ends, until you click the character, is the only sound Breaksy includes. It doesn't appear in the editor. If you want to change it, create a folder called `system` inside **audio** and put a file named exactly `wakeup_alarm.wav` in it.
 
-There are two special audio files that don't appear in the editor. If you want to change them, create a folder called `system` inside **audio** and put in it:
-
-- `wakeup_alarm.wav`: the alarm that repeats when the break ends until you click the character. It must be named exactly like this.
-- `fallback.mp3` (or `fallback.wav`): the backup voice. It plays when a moment that should have a voice has no file at all.
-
-## Muting a specific audio
+## Muting a specific sound
 
 If you want a specific moment to stay silent, but without deleting its files:
 
 1. Open the editor and choose the state.
 2. In the **Sound** tab, find the moment and turn on **Mute**.
 
-If the option is greyed out, it's because all voices (or all sounds) are already muted in **Settings → Application**.
+If the option is greyed out, it's because **Play sounds** is turned off in **Settings → Application**.
 
 ## Going back to the original character
 
 At the bottom of the editor, under **Defaults**, there are three buttons. All of them ask for confirmation before doing anything:
 
 - **Restore default images**: deletes all your images and goes back to the original ones.
-- **Restore default audio**: deletes all your audio files and goes back to the original ones.
-- **Restore default types**: every audio goes back to being a voice or a sound as it was at the start, and the mutes you set one by one are removed.
+- **Delete my sounds**: deletes all your sound files. Every moment goes back to being silent.
+- **Remove mutes**: turns back on every sound you muted one by one.
 
 If you only want to undo one state, take its files out with **Remove** in the editor.
 
@@ -197,15 +190,17 @@ You don't need to wait 20 minutes to see what your angry character looks like:
 
 > If you force a block state, the keyboard will really be locked. Click **Rest** with the mouse to get out.
 
-You can also turn on the **Debug console** in that same tab: it shows which image and which audio Breaksy is using at every moment.
+You can also turn on the **Debug console** in that same tab: it shows which image and which sound Breaksy is using at every moment.
+
+And if you want to know **when** each sound would play before recording your own, turn on **Enable default sound**: every moment without a file will play a generic sound (`assets/audio/system/fallback.mp3`). It is off by default.
 
 ## Tips and common problems
 
 **I added an image and I can't see it.**
 Images are updated when the state changes. If the character was already in that state, it should appear straight away; if not, pause and resume or use **Force state**. Also check that the file is `.png`, `.jpg`, `.jpeg` or `.gif`.
 
-**I added an audio file and it doesn't play.**
-Check that it is `.mp3` or `.wav`, that it isn't marked as **Mute** and that its type (voice or sound) is turned on in **Settings → Application**.
+**I added a sound and it doesn't play.**
+Check that it is `.mp3` or `.wav`, that it isn't marked as **Mute** and that **Play sounds** is turned on in **Settings → Application**.
 
 **The editor won't let me add a file.**
 Only the listed formats are supported, with a maximum of 30 files per list.

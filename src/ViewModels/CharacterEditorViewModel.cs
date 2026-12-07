@@ -42,13 +42,13 @@ public class CharacterEditorViewModel : ObservableBase
 
     public ICommand ResetImagesCommand { get; }
     public ICommand ResetAudioCommand { get; }
-    public ICommand ResetAudioTypesCommand { get; }
+    public ICommand ResetAudioMutesCommand { get; }
 
     public CharacterEditorViewModel(SettingsService settings)
     {
         _settings = settings;
 
-        // The folders match the ones VoiceService reads
+        // The folders match the ones SoundService reads
         SoundEventOption Event(string labelKey, string relativeDir) => new(labelKey, relativeDir, settings);
 
         SoundEventOption[] Steps(string folder) =>
@@ -95,9 +95,9 @@ public class CharacterEditorViewModel : ObservableBase
             States.Select(s => s.Images)));
         ResetAudioCommand = new RelayCommand(_ => ResetFiles("editor.confirm_reset_audio",
             States.SelectMany(s => s.SoundEvents).Select(e => e.Assets)));
-        ResetAudioTypesCommand = new RelayCommand(_ =>
+        ResetAudioMutesCommand = new RelayCommand(_ =>
         {
-            if (Confirm("editor.confirm_reset_types")) _settings.ResetAudioSettings();
+            if (Confirm("editor.confirm_reset_mutes")) _settings.ResetAudioMutes();
         });
     }
 
@@ -105,7 +105,7 @@ public class CharacterEditorViewModel : ObservableBase
         System.Windows.MessageBox.Show(LocalizationService.Get(messageKey), "Breaksy",
             System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Warning) == System.Windows.MessageBoxResult.Yes;
 
-    // Deletes the user's own files: the built-in ones are used again
+    // Deletes the user's own files: the built-in ones (if any) are used again
     private static void ResetFiles(string confirmKey, IEnumerable<AssetListViewModel> lists)
     {
         if (!Confirm(confirmKey)) return;
@@ -117,28 +117,6 @@ public class CharacterEditorViewModel : ObservableBase
     }
 }
 
-/// <summary>Option of the Voice / Sound selector of an audio event.</summary>
-public class AudioTypeOption : ObservableBase
-{
-    public static IReadOnlyList<AudioTypeOption> All { get; } =
-    [
-        new(AudioType.Voice, "editor.type_voice"),
-        new(AudioType.Sound, "editor.type_sound")
-    ];
-
-    private readonly string _labelKey;
-
-    public AudioType Type { get; }
-    public string Label => LocalizationService.Get(_labelKey);
-
-    private AudioTypeOption(AudioType type, string labelKey)
-    {
-        Type = type;
-        _labelKey = labelKey;
-        LocalizationService.Subscribe(this, o => o.OnPropertyChanged(nameof(Label)));
-    }
-}
-
 public class SoundEventOption : ObservableBase
 {
     private readonly string _labelKey;
@@ -146,17 +124,9 @@ public class SoundEventOption : ObservableBase
 
     public string Label => LocalizationService.Get(_labelKey);
     public AssetListViewModel Assets { get; }
-    public IReadOnlyList<AudioTypeOption> AudioTypes => AudioTypeOption.All;
 
     /// <summary>Identifies the event in the settings: its folder inside audio\.</summary>
     public string Key { get; }
-
-    /// <summary>Audio type (voice or sound); by default, the built-in one.</summary>
-    public AudioTypeOption SelectedType
-    {
-        get => AudioTypeOption.All.First(o => o.Type == _settings.GetAudioType(Key));
-        set { if (value != null) _settings.SetAudioType(Key, value.Type); }
-    }
 
     public bool IsMuted
     {
@@ -164,8 +134,8 @@ public class SoundEventOption : ObservableBase
         set => _settings.SetAudioMuted(Key, value);
     }
 
-    /// <summary>Muting an audio can only be changed if its type is turned on in Application.</summary>
-    public bool CanMute => _settings.GetAudioType(Key) == AudioType.Voice ? !_settings.IsMuted : !_settings.IsSoundMuted;
+    /// <summary>Muting a single event can only be changed while "Play sounds" is on in Application.</summary>
+    public bool CanMute => !_settings.IsSoundMuted;
 
     public SoundEventOption(string labelKey, string relativeDir, SettingsService settings)
     {
@@ -181,10 +151,8 @@ public class SoundEventOption : ObservableBase
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is not (nameof(SettingsService.IsMuted) or nameof(SettingsService.IsSoundMuted)
-            or SettingsService.AudioSettingsProperty)) return;
+        if (e.PropertyName is not (nameof(SettingsService.IsSoundMuted) or SettingsService.AudioSettingsProperty)) return;
 
-        OnPropertyChanged(nameof(SelectedType));
         OnPropertyChanged(nameof(IsMuted));
         OnPropertyChanged(nameof(CanMute));
     }
@@ -204,6 +172,8 @@ public class StateEditorViewModel : ObservableBase
     public IReadOnlyList<SoundEventOption> SoundEvents { get; }
 
     public bool HasSounds => SoundEvents.Count > 0;
+    /// <summary>The event selector only makes sense when the state has more than one sound.</summary>
+    public bool HasMultipleSoundEvents => SoundEvents.Count > 1;
     public bool IsImageMode => _mode == EditorMode.Image;
     public bool IsSoundMode => _mode == EditorMode.Sound;
 

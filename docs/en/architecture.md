@@ -45,8 +45,7 @@ src/
 ├── app.manifest               # asInvoker: runs non-elevated
 ├── Models/                    # Enums without logic
 │   ├── BreaksyState.cs
-│   ├── InterruptionLevel.cs
-│   └── AudioType.cs
+│   └── InterruptionLevel.cs
 ├── Native/                    # P/Invoke
 │   ├── KeyboardHookNative.cs      # SetWindowsHookEx and friends
 │   └── WindowAnimationHelper.cs   # Restores minimize animations on borderless windows
@@ -60,7 +59,7 @@ src/
 
 1. `Program.Main` runs `VelopackApp.Build().Run()`. On install, update or uninstall events Velopack may end the process here. On uninstall the start-with-Windows entry is removed.
 2. `App` is created and `MainWindow` is opened (set as `StartupUri` in `App.xaml`).
-3. The `MainWindow` constructor acts as the *composition root*: it creates `BreaksyStateMachine`, `KeyboardHookService`, `SettingsService`, `VoiceService`, `MainViewModel`, `TrayIconService` and `UpdateService`, and applies the saved durations.
+3. The `MainWindow` constructor acts as the *composition root*: it creates `BreaksyStateMachine`, `KeyboardHookService`, `SettingsService`, `SoundService`, `MainViewModel`, `TrayIconService` and `UpdateService`, and applies the saved durations.
 4. When loaded, the window is placed in the bottom-right corner of the work area.
 5. After the first render, it checks that the keyboard hook can be registered and starts the periodic update checks.
 6. The character stays in `Idle` waiting for the first click.
@@ -76,8 +75,7 @@ When `MainWindow` closes, all services are disposed and the remaining windows ar
 | `BreaksyStateMachine` | States, transitions and timer. See [State machine](state-machine.md). |
 | `BreaksyStateChangedEventArgs` | Arguments of the `StateChanged` event (`OldState`, `NewState`). |
 | `SettingsService` | User preferences and their persistence in `settings.json`. Notifies changes through `INotifyPropertyChanged` and saves on every change. |
-| `VoiceService` | Plays voices, sounds and the alarm based on the state and the time. |
-| `AudioCatalog` | Built-in type (voice or sound) of each audio event. |
+| `SoundService` | Plays each event's sounds and the alarm based on the state and the time. |
 | `CharacterImageService` | Picks the image for the current state. |
 | `AssetPaths` | Resolves files between the user folder and the built-in one. |
 | `KeyboardHookService` | Installs, removes and uses the keyboard hook. See [Interruption levels](interruption-levels.md#keyboard-lock). |
@@ -96,7 +94,7 @@ When `MainWindow` closes, all services are disposed and the remaining windows ar
 | `BlockViewModel` | `BlockWindow` | **Rest** and **+5 minutes** commands. |
 | `SettingsViewModel` | `SettingsWindow` | Options for the General and Application tabs; groups the other two settings ViewModels. |
 | `TestMenuViewModel` | `SettingsWindow` | Durations (Application tab) and force state (Developer tab). |
-| `CharacterEditorViewModel` | `CharacterEditorView` | Character editor: image and audio lists per state, type and mute of each event, restoring defaults. Also defines `ObservableBase`. |
+| `CharacterEditorViewModel` | `CharacterEditorView` | Character editor: image and sound lists per state, individual mute of each event, restoring defaults. Also defines `ObservableBase`. |
 
 ## Event flow
 
@@ -107,7 +105,7 @@ flowchart LR
     MVM --> SM[BreaksyStateMachine]
     BVM --> SM
     SM -- StateChanged / Tick --> MVM
-    SM -- StateChanged / Tick --> VS[VoiceService]
+    SM -- StateChanged / Tick --> VS[SoundService]
     SM -- StateChanged --> MW[MainWindow]
     SM -- StateChanged --> BVM
     MW --> KH[KeyboardHookService]
@@ -146,16 +144,15 @@ flowchart LR
 | Field | Type | Default | Description |
 |---|---|---|---|
 | `Language` | `string` | `"en"` | Interface language (`en`, `es`). |
-| `IsMuted` | `bool` | `false` | Voices muted (shown inverted in the UI: **Play voices**). |
-| `IsSoundMuted` | `bool` | `false` | Sounds muted (**Play sounds**). |
+| `IsSoundMuted` | `bool` | `false` | All sounds muted (shown inverted in the UI: **Play sounds**). |
 | `ShowState` | `bool` | `true` | Show the status below the character. |
 | `ShowTimer` | `bool` | `true` | Show the remaining time below the character. |
 | `InterruptionLevel` | `int` | `1` (`Intermediate`) | Interruption level. Stored as a number. |
 | `IsDebugConsoleEnabled` | `bool` | `false` | Debug console open. |
+| `IsFallbackSoundEnabled` | `bool` | `false` | **Enable default sound** (Developer): plays `audio/system/fallback.mp3` for events without files. |
 | `AwakenMinutes` | `int` | `20` | Work duration (minimum 1). |
 | `WarningMinutes` | `int` | `1` | Duration of each warning (minimum 1). |
 | `SleepSeconds` | `int` | `40` | Break duration (minimum 1). |
-| `AudioTypes` | `{ key: int }` | `{}` | Only the events whose type differs from the built-in one (`0` voice, `1` sound). |
 | `MutedAudio` | `string[]` | `[]` | Individually muted events. |
 
 Rules:
@@ -183,12 +180,7 @@ Built-in contents of `assets/`:
 ```
 assets/
 ├── audio/
-│   ├── system/                # fallback.mp3, wakeup_alarm.wav
-│   ├── awaken/from_*/         # Voices when starting work
-│   ├── warning/step_*/        # Warning voices
-│   ├── serious_warning/step_*/
-│   ├── blocked_1/{enter,1_min,5_min}/
-│   └── blocked_2/{enter,1_min,5_min}/
+│   └── system/                # wakeup_alarm.wav (only built-in sound), fallback.mp3 (developer option)
 ├── character/fallback/        # <state>.png: default image for each state
 ├── icon/                      # icon.ico (application and tray), icon.svg
 └── lang/                      # en.json, es.json
@@ -204,7 +196,7 @@ assets/
 
 ## Logging and errors
 
-- `LogService.Log(message)` adds a timestamped line to a 1000-entry in-memory buffer and to the debug output. By convention, each line starts with the class name in brackets: `[VoiceService] ...`.
+- `LogService.Log(message)` adds a timestamped line to a 1000-entry in-memory buffer and to the debug output. By convention, each line starts with the class name in brackets: `[SoundService] ...`.
 - No log file is written.
 - `App` catches unhandled exceptions on the UI thread, logs them and shows a message without closing the application. Those on other threads are only logged before the process ends.
 
@@ -218,7 +210,7 @@ assets/
 |---|---|
 | Change a default duration | `BreaksyStateMachine` and `SettingsService` (`PersistedSettings` and the private field). |
 | Add a state | `BreaksyState`, `BreaksyStateMachine`, `CharacterImageService.GetStateKey`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel`, `assets/lang/*.json` (`state.*`), `assets/character/fallback/`. |
-| Add an audio event | `VoiceService`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel`, `assets/lang/*.json` (`event.*`) and, if it is a sound, `AudioCatalog`. |
+| Add an audio event | `SoundService`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel`, `assets/lang/*.json` (`event.*`). |
 | Add a setting | `SettingsService` (property and `PersistedSettings`), `SettingsViewModel`, `SettingsWindow.xaml`, `assets/lang/*.json`. |
 | Change what an interruption level does | `MainWindow.OnStateChanged`. See [Interruption levels](interruption-levels.md). |
 | Change texts | `assets/lang/en.json` and `assets/lang/es.json`. |

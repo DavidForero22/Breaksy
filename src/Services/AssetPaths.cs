@@ -3,7 +3,7 @@ using System.IO;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Resolves where to look for images and voices.
+/// Resolves where to look for images and sounds.
 /// The user's customization folder (%AppData%\Breaksy\assets), which updates never touch, is checked
 /// first; if nothing is found there, the built-in files next to the executable are used.
 /// </summary>
@@ -34,7 +34,7 @@ public static class AssetPaths
     /// <summary>
     /// Returns the files in <paramref name="relativeDir"/> that match the filter: the user's if there
     /// are any; otherwise, the built-in ones. It never mixes both, so customizing a state fully replaces
-    /// the original images or voices.
+    /// the original images or sounds.
     /// </summary>
     public static string[] FindFiles(string relativeDir, string searchPattern, Func<string, bool> filter)
     {

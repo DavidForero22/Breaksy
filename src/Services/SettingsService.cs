@@ -21,17 +21,16 @@ public class SettingsService : INotifyPropertyChanged
     private class PersistedSettings
     {
         public string Language { get; set; } = LocalizationService.DefaultLanguage;
-        public bool IsMuted { get; set; }
         public bool IsSoundMuted { get; set; }
         public bool ShowState { get; set; } = true;
         public bool ShowTimer { get; set; } = true;
         public InterruptionLevel InterruptionLevel { get; set; } = InterruptionLevel.Intermediate;
         public bool IsDebugConsoleEnabled { get; set; }
+        public bool IsFallbackSoundEnabled { get; set; }
         public int AwakenMinutes { get; set; } = 20;
         public int WarningMinutes { get; set; } = 1;
         public int SleepSeconds { get; set; } = 40;
-        // Only the events whose type differs from the built-in one, and those muted individually
-        public Dictionary<string, AudioType> AudioTypes { get; set; } = [];
+        // Events muted individually in the character editor
         public List<string> MutedAudio { get; set; } = [];
     }
 
@@ -58,18 +57,16 @@ public class SettingsService : INotifyPropertyChanged
 
             _loading = true;
             Language = data.Language;
-            IsMuted = data.IsMuted;
             IsSoundMuted = data.IsSoundMuted;
             ShowState = data.ShowState;
             ShowTimer = data.ShowTimer;
             InterruptionLevel = Enum.IsDefined(data.InterruptionLevel) ? data.InterruptionLevel : InterruptionLevel.Intermediate;
             IsDebugConsoleEnabled = data.IsDebugConsoleEnabled;
+            IsFallbackSoundEnabled = data.IsFallbackSoundEnabled;
             AwakenMinutes = Math.Max(1, data.AwakenMinutes);
             WarningMinutes = Math.Max(1, data.WarningMinutes);
             SleepSeconds = Math.Max(1, data.SleepSeconds);
 
-            foreach (var (key, type) in data.AudioTypes ?? [])
-                if (Enum.IsDefined(type) && type != AudioCatalog.DefaultType(key)) _audioTypes[key] = type;
             foreach (var key in data.MutedAudio ?? [])
                 _mutedAudio.Add(key);
         }
@@ -92,16 +89,15 @@ public class SettingsService : INotifyPropertyChanged
             var data = new PersistedSettings
             {
                 Language = Language,
-                IsMuted = IsMuted,
                 IsSoundMuted = IsSoundMuted,
                 ShowState = ShowState,
                 ShowTimer = ShowTimer,
                 InterruptionLevel = InterruptionLevel,
                 IsDebugConsoleEnabled = IsDebugConsoleEnabled,
+                IsFallbackSoundEnabled = IsFallbackSoundEnabled,
                 AwakenMinutes = AwakenMinutes,
                 WarningMinutes = WarningMinutes,
                 SleepSeconds = SleepSeconds,
-                AudioTypes = new Dictionary<string, AudioType>(_audioTypes),
                 MutedAudio = [.. _mutedAudio]
             };
             File.WriteAllText(SettingsPath, JsonSerializer.Serialize(data, JsonOptions));
@@ -115,21 +111,7 @@ public class SettingsService : INotifyPropertyChanged
     // === Per-event audio ===
     // The key is the folder inside audio\ (for example "warning\step_1")
 
-    private readonly Dictionary<string, AudioType> _audioTypes = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _mutedAudio = new(StringComparer.OrdinalIgnoreCase);
-
-    /// <summary>Type an event is treated as: the one chosen by the user or, if none, the built-in one.</summary>
-    public AudioType GetAudioType(string key) =>
-        _audioTypes.TryGetValue(key, out var type) ? type : AudioCatalog.DefaultType(key);
-
-    public void SetAudioType(string key, AudioType type)
-    {
-        if (GetAudioType(key) == type) return;
-
-        if (type == AudioCatalog.DefaultType(key)) _audioTypes.Remove(key);
-        else _audioTypes[key] = type;
-        OnPropertyChanged(AudioSettingsProperty);
-    }
 
     public bool IsAudioMuted(string key) => _mutedAudio.Contains(key);
 
@@ -139,16 +121,15 @@ public class SettingsService : INotifyPropertyChanged
         OnPropertyChanged(AudioSettingsProperty);
     }
 
-    /// <summary>Resets every event to its built-in type and removes individual mutes.</summary>
-    public void ResetAudioSettings()
+    /// <summary>Removes every individual mute.</summary>
+    public void ResetAudioMutes()
     {
-        if (_audioTypes.Count == 0 && _mutedAudio.Count == 0) return;
-        _audioTypes.Clear();
+        if (_mutedAudio.Count == 0) return;
         _mutedAudio.Clear();
         OnPropertyChanged(AudioSettingsProperty);
     }
 
-    /// <summary>Name of the notification raised when any event's type or mute changes.</summary>
+    /// <summary>Name of the notification raised when any event's individual mute changes.</summary>
     public const string AudioSettingsProperty = "AudioSettings";
 
     // Durations (edited in Settings → Application)
@@ -188,22 +169,8 @@ public class SettingsService : INotifyPropertyChanged
         }
     }
 
-    private bool _isMuted = false;
-    public bool IsMuted
-    {
-        get => _isMuted;
-        set
-        {
-            if (_isMuted != value)
-            {
-                _isMuted = value;
-                OnPropertyChanged();
-            }
-        }
-    }
-
     private bool _isSoundMuted = false;
-    /// <summary>Mutes the sounds that are not voices (for example, the alarm when the break ends).</summary>
+    /// <summary>Mutes every sound: the events' audio and the alarm when the waiting time ends.</summary>
     public bool IsSoundMuted
     {
         get => _isSoundMuted;
@@ -284,6 +251,21 @@ public class SettingsService : INotifyPropertyChanged
             if (_isDebugConsoleEnabled != value)
             {
                 _isDebugConsoleEnabled = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    private bool _isFallbackSoundEnabled = false;
+    /// <summary>Developer option: plays audio\systemallback.mp3 for every event that has no file.</summary>
+    public bool IsFallbackSoundEnabled
+    {
+        get => _isFallbackSoundEnabled;
+        set
+        {
+            if (_isFallbackSoundEnabled != value)
+            {
+                _isFallbackSoundEnabled = value;
                 OnPropertyChanged();
             }
         }

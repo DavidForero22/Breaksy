@@ -205,8 +205,8 @@ El enlace de descarga del README apunta a `releases/latest/download/...`, así q
 Los archivos de `assets/` son los que se distribuyen con la aplicación. Se copian al compilar y se sustituyen por completo en cada actualización. La estructura y las reglas de prioridad están en [Arquitectura](architecture.md#resolución-de-assets) y la lista de carpetas por estado en [Máquina de estados](state-machine.md#imágenes-y-audios-por-estado).
 
 - **Imagen por defecto de un estado**: `assets/character/fallback/<estado>.png`. Hoy no se incluyen imágenes de serie por estado, solo estas plantillas.
-- **Audio de un evento**: `assets/audio/<estado>/<evento>/`.
-- **Carpeta de audio nueva**: además de crearla, añádela a `AssetPaths.CustomizableFolders`, al editor (`CharacterEditorViewModel`) y, si es un sonido y no una voz, a `AudioCatalog.DefaultSounds`.
+- **Audio de un evento**: `assets/audio/<estado>/<evento>/`. Ningún evento trae sonidos de serie: el único sonido incluido es `assets/audio/system/wakeup_alarm.wav`. `assets/audio/system/fallback.mp3` solo suena con **Configuración → Desarrollador → Habilitar sonido por defecto**, útil para comprobar cuándo se dispara cada evento.
+- **Carpeta de audio nueva**: además de crearla, añádela a `SoundService`, a `AssetPaths.CustomizableFolders` y al editor (`CharacterEditorViewModel`).
 
 ## Añadir o modificar textos de la interfaz
 

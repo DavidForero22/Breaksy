@@ -36,7 +36,7 @@ No level locks the mouse: it is needed to click **Rest** or **+5 minutes**.
 
 | Mechanism | States | Light | Intermediate | Strict |
 |---|---|---|---|---|
-| Image change and voices | All | ✅ | ✅ | ✅ |
+| Image change and sounds | All | ✅ | ✅ | ✅ |
 | Options window next to the character | `Warning`, `SeriousWarning`, `Blocked1`, `Blocked2` | ✅ | ✅ | ✅ |
 | Keyboard locked | `Blocked1`, `Blocked2`, `Sleeping` | ❌ | ✅ | ✅ |
 | Warning in the center of the screen | `Blocked1`, `Blocked2` | ❌ | ❌ | ✅ |
@@ -45,7 +45,7 @@ During the warnings (`Warning`, `SeriousWarning`) the keyboard is never locked, 
 
 ## Light
 
-The character changes its image and warns by voice. When the warning arrives, the options window appears next to the character, but the user can keep working normally: the block is only "visual". Meant for those who want a reminder without interruptions, or for debugging.
+The character changes its image and warns with sounds. When the warning arrives, the options window appears next to the character, but the user can keep working normally: the block is only "visual". Meant for those who want a reminder without interruptions, or for debugging.
 
 ## Intermediate
 

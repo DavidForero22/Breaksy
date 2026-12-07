@@ -45,8 +45,7 @@ src/
 ├── app.manifest               # asInvoker: se ejecuta sin elevar
 ├── Models/                    # Enumeraciones sin lógica
 │   ├── BreaksyState.cs
-│   ├── InterruptionLevel.cs
-│   └── AudioType.cs
+│   └── InterruptionLevel.cs
 ├── Native/                    # P/Invoke
 │   ├── KeyboardHookNative.cs      # SetWindowsHookEx y compañía
 │   └── WindowAnimationHelper.cs   # Recupera las animaciones de minimizar en ventanas sin bordes
@@ -60,7 +59,7 @@ src/
 
 1. `Program.Main` ejecuta `VelopackApp.Build().Run()`. En los eventos de instalación, actualización o desinstalación Velopack puede terminar el proceso aquí. Al desinstalar se elimina el arranque con Windows.
 2. Se crea `App` y se abre `MainWindow` (definida como `StartupUri` en `App.xaml`).
-3. El constructor de `MainWindow` actúa como *composition root*: crea `BreaksyStateMachine`, `KeyboardHookService`, `SettingsService`, `VoiceService`, `MainViewModel`, `TrayIconService` y `UpdateService`, y aplica las duraciones guardadas.
+3. El constructor de `MainWindow` actúa como *composition root*: crea `BreaksyStateMachine`, `KeyboardHookService`, `SettingsService`, `SoundService`, `MainViewModel`, `TrayIconService` y `UpdateService`, y aplica las duraciones guardadas.
 4. Al cargarse, la ventana se coloca en la esquina inferior derecha del área de trabajo.
 5. Tras el primer renderizado se comprueba que el hook de teclado se puede registrar y se inicia la búsqueda periódica de actualizaciones.
 6. El personaje queda en `Idle` esperando el primer clic.
@@ -76,8 +75,7 @@ Al cerrar `MainWindow` se liberan todos los servicios y se cierran el resto de v
 | `BreaksyStateMachine` | Estados, transiciones y temporizador. Ver [Máquina de estados](state-machine.md). |
 | `BreaksyStateChangedEventArgs` | Argumentos del evento `StateChanged` (`OldState`, `NewState`). |
 | `SettingsService` | Preferencias del usuario y su persistencia en `settings.json`. Notifica cambios con `INotifyPropertyChanged` y guarda en cada cambio. |
-| `VoiceService` | Reproduce voces, sonidos y la alarma según el estado y el tiempo. |
-| `AudioCatalog` | Tipo de serie (voz o sonido) de cada evento de audio. |
+| `SoundService` | Reproduce los sonidos de cada evento y la alarma según el estado y el tiempo. |
 | `CharacterImageService` | Elige la imagen del estado actual. |
 | `AssetPaths` | Resuelve archivos entre la carpeta del usuario y la de serie. |
 | `KeyboardHookService` | Instala, retira y usa el hook de teclado. Ver [Niveles de interrupción](interruption-levels.md#bloqueo-de-teclado). |
@@ -96,7 +94,7 @@ Al cerrar `MainWindow` se liberan todos los servicios y se cierran el resto de v
 | `BlockViewModel` | `BlockWindow` | Comandos **Descansar** y **+5 minutos**. |
 | `SettingsViewModel` | `SettingsWindow` | Opciones de las pestañas General y Aplicación; agrupa los otros dos ViewModels de la configuración. |
 | `TestMenuViewModel` | `SettingsWindow` | Duraciones (pestaña Aplicación) y forzar estado (pestaña Desarrollador). |
-| `CharacterEditorViewModel` | `CharacterEditorView` | Editor de personaje: listas de imágenes y audios por estado, tipo y silencio de cada evento, restablecer valores. Define también `ObservableBase`. |
+| `CharacterEditorViewModel` | `CharacterEditorView` | Editor de personaje: listas de imágenes y sonidos por estado, silencio individual de cada evento, restablecer valores. Define también `ObservableBase`. |
 
 ## Flujo de eventos
 
@@ -107,7 +105,7 @@ flowchart LR
     MVM --> SM[BreaksyStateMachine]
     BVM --> SM
     SM -- StateChanged / Tick --> MVM
-    SM -- StateChanged / Tick --> VS[VoiceService]
+    SM -- StateChanged / Tick --> VS[SoundService]
     SM -- StateChanged --> MW[MainWindow]
     SM -- StateChanged --> BVM
     MW --> KH[KeyboardHookService]
@@ -146,8 +144,7 @@ Campos de `settings.json`:
 | Campo | Tipo | Por defecto | Descripción |
 |---|---|---|---|
 | `Language` | `string` | `"en"` | Idioma de la interfaz (`en`, `es`). |
-| `IsMuted` | `bool` | `false` | Voces silenciadas (en la interfaz se muestra invertido: **Reproducir voces**). |
-| `IsSoundMuted` | `bool` | `false` | Sonidos silenciados (**Reproducir sonidos**). |
+| `IsSoundMuted` | `bool` | `false` | Todos los sonidos silenciados (en la interfaz se muestra invertido: **Reproducir sonidos**). |
 | `ShowState` | `bool` | `true` | Mostrar el estado bajo el personaje. |
 | `ShowTimer` | `bool` | `true` | Mostrar el tiempo restante bajo el personaje. |
 | `InterruptionLevel` | `int` | `1` (`Intermediate`) | Nivel de interrupción. Se guarda como número. |
@@ -155,7 +152,6 @@ Campos de `settings.json`:
 | `AwakenMinutes` | `int` | `20` | Duración del trabajo (mínimo 1). |
 | `WarningMinutes` | `int` | `1` | Duración de cada aviso (mínimo 1). |
 | `SleepSeconds` | `int` | `40` | Duración del descanso (mínimo 1). |
-| `AudioTypes` | `{ clave: int }` | `{}` | Solo los eventos cuyo tipo difiere del de serie (`0` voz, `1` sonido). |
 | `MutedAudio` | `string[]` | `[]` | Eventos silenciados individualmente. |
 
 Reglas:
@@ -183,12 +179,7 @@ Contenido de serie de `assets/`:
 ```
 assets/
 ├── audio/
-│   ├── system/                # fallback.mp3, wakeup_alarm.wav
-│   ├── awaken/from_*/         # Voces al empezar a trabajar
-│   ├── warning/step_*/        # Voces del aviso
-│   ├── serious_warning/step_*/
-│   ├── blocked_1/{enter,1_min,5_min}/
-│   └── blocked_2/{enter,1_min,5_min}/
+│   └── system/                # wakeup_alarm.wav (único sonido de serie), fallback.mp3 (opción de desarrollador)
 ├── character/fallback/        # <estado>.png: imagen por defecto de cada estado
 ├── icon/                      # icon.ico (aplicación y bandeja), icon.svg
 └── lang/                      # en.json, es.json
@@ -204,7 +195,7 @@ assets/
 
 ## Registro y errores
 
-- `LogService.Log(mensaje)` añade una línea con marca de tiempo a un búfer en memoria de 1000 entradas y a la salida de depuración. Por convención, cada línea empieza por el nombre de la clase entre corchetes: `[VoiceService] ...`.
+- `LogService.Log(mensaje)` añade una línea con marca de tiempo a un búfer en memoria de 1000 entradas y a la salida de depuración. Por convención, cada línea empieza por el nombre de la clase entre corchetes: `[SoundService] ...`.
 - No se escribe ningún archivo de log.
 - `App` captura las excepciones no controladas del hilo de la interfaz, las registra y muestra un mensaje sin cerrar la aplicación. Las de otros hilos solo se registran antes de que el proceso termine.
 
@@ -218,7 +209,7 @@ assets/
 |---|---|
 | Cambiar una duración por defecto | `BreaksyStateMachine` y `SettingsService` (`PersistedSettings` y el campo privado). |
 | Añadir un estado | `BreaksyState`, `BreaksyStateMachine`, `CharacterImageService.GetStateKey`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel`, `assets/lang/*.json` (`state.*`), `assets/character/fallback/`. |
-| Añadir un evento de audio | `VoiceService`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel`, `assets/lang/*.json` (`event.*`) y, si es un sonido, `AudioCatalog`. |
+| Añadir un evento de audio | `SoundService`, `AssetPaths.CustomizableFolders`, `CharacterEditorViewModel`, `assets/lang/*.json` (`event.*`). |
 | Añadir una opción de configuración | `SettingsService` (propiedad y `PersistedSettings`), `SettingsViewModel`, `SettingsWindow.xaml`, `assets/lang/*.json`. |
 | Cambiar qué hace un nivel de interrupción | `MainWindow.OnStateChanged`. Ver [Niveles de interrupción](interruption-levels.md). |
 | Cambiar textos | `assets/lang/en.json` y `assets/lang/es.json`. |

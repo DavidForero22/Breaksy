@@ -46,7 +46,7 @@ When you open Breaksy, the character appears in the **bottom-right corner** of t
 
 You can hide either of them in the [settings](#settings).
 
-The character changes its picture (and sometimes its voice) depending on how it is:
+The character changes its picture (and, if you have added sounds, what it plays) depending on how it is:
 
 | Status | What it means |
 |---|---|
@@ -69,7 +69,7 @@ While you work, each left-click on the character **pauses** or **resumes** the t
 
 ## When time is up
 
-1. **Warning (1 minute).** The character changes its face and warns you with its voice. A small box with a **Rest** button appears next to it: if you click it now, you start your break without waiting for the block.
+1. **Warning (1 minute).** The character changes its face and warns you (with a sound, if you have added one). A small box with a **Rest** button appears next to it: if you click it now, you start your break without waiting for the block.
 2. **Blocked 1.** If you let the minute pass, the first block arrives. Depending on the level you chose, the keyboard stops working. Use the **mouse** to choose:
    - **Rest**: you start your break.
    - **+5 minutes**: gives you 5 more minutes of work. You can only use it **once** per cycle.
@@ -114,21 +114,21 @@ Open the settings from the character menu or from the icon next to the clock. Th
 
 ### Application
 
-- **Play voices**: turns the character's lines on or off.
-- **Play sounds**: turns the other sounds on or off (the alarm at the end of the break, pausing, resuming...).
+- **Play sounds**: turns all sounds on or off: the ones you add to each state (voice lines or effects) and the alarm at the end of the break.
 - **Show status** and **Show timer**: show or hide the texts below the character.
 - **Interruption level**: how strict Breaksy is when time is up (see the [next section](#choosing-how-strict-breaksy-is)).
 - **Durations**: how many minutes of work, how many minutes each warning lasts and how many seconds the break lasts.
 
 ### Customization
 
-Here you can change the character's images, voices and sounds. Everything is explained step by step in the [Customization guide](customization-guide.md).
+Here you can change the character's images and sounds. Breaksy comes without sounds (only the alarm): you add the ones you like. Everything is explained step by step in the [Customization guide](customization-guide.md).
 
 ### Developer
 
 Tools meant for testing changes, for example while you are creating your own character:
 
 - **Debug console**: opens a window that shows everything Breaksy is doing.
+- **Enable default sound**: plays a generic sound (`assets/audio/system/fallback.mp3`) at every moment that has no sound of its own. Useful to know when each sound would play. Off by default.
 - **Force state**: pick a state from the list and click **Apply state** to instantly see how it looks and sounds, without waiting 20 minutes.
 
 > Careful: if you force a block state, the keyboard will really be locked. Click **Rest** with the mouse to get out.
@@ -161,13 +161,13 @@ Breaksy will close for a moment and open again already updated. Your settings an
 If a program was opened "as administrator", Windows doesn't let Breaksy lock the keyboard while that program is in the foreground. If this happens often, open Breaksy as administrator too (right-click its shortcut → **Run as administrator**).
 
 **Breaksy tells me the keyboard lock is not available.**
-Windows didn't allow Breaksy to lock the keyboard on this computer. Everything else keeps working (warnings, voices and buttons), but the keyboard won't be locked. Try restarting Breaksy.
+Windows didn't allow Breaksy to lock the keyboard on this computer. Everything else keeps working (warnings, sounds and buttons), but the keyboard won't be locked. Try restarting Breaksy.
 
 **Can I still use `Ctrl + Alt + Del` during a block?**
 Yes. Windows reserves some key combinations, such as `Ctrl + Alt + Del` or `Win + L`, and no program can block them.
 
 **I can't hear anything.**
-Check in **Settings → Application** that **Play voices** and **Play sounds** are turned on, and that the Windows volume isn't muted.
+Check in **Settings → Application** that **Play sounds** is turned on and that the Windows volume isn't muted. Remember that Breaksy comes without sounds: apart from the alarm, you'll only hear the ones you add in **Customization**.
 
 **I lost sight of the character.**
 Double-click the Breaksy icon next to the Windows clock, or choose **Show character** in its menu.
