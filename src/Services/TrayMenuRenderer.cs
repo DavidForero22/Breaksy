@@ -230,7 +230,7 @@ public sealed class TrayMenuRenderer : ToolStripRenderer
         }
         catch (Exception ex)
         {
-            LogService.Log($"[TrayMenu] No se pudo cargar la fuente {file}: {ex.Message}");
+            LogService.Log($"[TrayMenu] Could not load the font {file}: {ex.Message}");
         }
 
         Families[file] = family;

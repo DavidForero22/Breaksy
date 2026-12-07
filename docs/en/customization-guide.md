@@ -190,7 +190,7 @@ You don't need to wait 20 minutes to see what your angry character looks like:
 
 > If you force a block state, the keyboard will really be locked. Click **Rest** with the mouse to get out.
 
-You can also turn on the **Debug console** in that same tab: it shows which image and which sound Breaksy is using at every moment.
+You can also open the **Debug console** from that same tab: it shows which image and which sound Breaksy is using at every moment.
 
 And if you want to know **when** each sound would play before recording your own, turn on **Enable default sound**: every moment without a file will play a generic sound (`assets/audio/system/fallback.mp3`). It is off by default.
 

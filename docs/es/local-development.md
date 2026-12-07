@@ -106,7 +106,7 @@ No hace falta esperar 20 minutos para llegar a un bloqueo:
 
 `LogService` guarda en memoria las últimas 1000 líneas y las escribe también en la salida de depuración (`System.Diagnostics.Debug`). Para verlas:
 
-- **Configuración → Desarrollador → Consola de depuración**: ventana con el historial completo y un botón para copiarlo.
+- **Configuración → Desarrollador → Consola de depuración → Abrir**: ventana con el historial completo, filtros por origen y por errores, y copia de las líneas seleccionadas (Ctrl+C) o de todas.
 - La ventana **Salida** de Visual Studio/Rider mientras depuras.
 
 No se escribe ningún archivo de log en disco.

@@ -72,7 +72,7 @@ public static class ThemeService
         }
         catch (Exception ex)
         {
-            LogService.Log($"[ThemeService] No se pudo leer el tema de Windows: {ex.Message}");
+            LogService.Log($"[ThemeService] Could not read the Windows theme: {ex.Message}");
             return false;
         }
     }

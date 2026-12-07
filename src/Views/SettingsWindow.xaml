@@ -21,7 +21,7 @@
                       CornerRadius="0"/>
     </WindowChrome.WindowChrome>
 
-    <Grid>
+    <Grid x:Name="Root">
         <TabControl Style="{StaticResource SidebarTabControl}">
 
             <!-- General -->
@@ -308,11 +308,12 @@
                             <TextBlock Text="{local:Loc dev.console_desc}"
                                        Style="{StaticResource OptionDescription}"/>
                         </StackPanel>
-                        <CheckBox Grid.Column="1"
-                                  Style="{StaticResource ToggleSwitch}"
-                                  IsChecked="{Binding IsDebugConsoleEnabled}"
-                                  VerticalAlignment="Center"
-                                  Margin="16,0,0,0"/>
+                        <Button Grid.Column="1"
+                                Content="{local:Loc dev.console_open}"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenDebugConsoleCommand}"
+                                VerticalAlignment="Center"
+                                Margin="16,0,0,0"/>
                     </Grid>
 
                     <Border Style="{StaticResource OptionDivider}"/>
@@ -357,6 +358,14 @@
                 Style="{StaticResource MinimizeButton}"
                 Click="OnMinimizeClick"
                 ToolTip="{local:Loc common.minimize}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,0,92,0"
+                WindowChrome.IsHitTestVisibleInChrome="True"/>
+
+        <!-- Maximize / restore button (glyph and tool tip set by MaximizeButtonHelper) -->
+        <Button x:Name="MaximizeButton"
+                Style="{StaticResource MinimizeButton}"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
                 Margin="0,0,46,0"

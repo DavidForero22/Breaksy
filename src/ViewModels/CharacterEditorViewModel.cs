@@ -263,7 +263,7 @@ public class AssetListViewModel
         }
         catch (Exception ex)
         {
-            LogService.Log($"[CharacterEditor] ERROR al leer '{Folder}': {ex.Message}");
+            LogService.Log($"[CharacterEditor] ERROR reading '{Folder}': {ex.Message}");
         }
 
         if (Slots.Count < MaxSlots)
@@ -307,7 +307,7 @@ public class AssetListViewModel
             catch (Exception ex)
             {
                 rejected++;
-                LogService.Log($"[CharacterEditor] ERROR al copiar '{source}': {ex.Message}");
+                LogService.Log($"[CharacterEditor] ERROR copying '{source}': {ex.Message}");
             }
         }
 
@@ -341,7 +341,7 @@ public class AssetListViewModel
             catch (Exception ex)
             {
                 failed++;
-                LogService.Log($"[CharacterEditor] ERROR al borrar '{slot.FilePath}': {ex.Message}");
+                LogService.Log($"[CharacterEditor] ERROR deleting '{slot.FilePath}': {ex.Message}");
             }
         }
 
@@ -359,7 +359,7 @@ public class AssetListViewModel
         }
         catch (Exception ex)
         {
-            LogService.Log($"[CharacterEditor] ERROR al borrar '{slot.FilePath}': {ex.Message}");
+            LogService.Log($"[CharacterEditor] ERROR deleting '{slot.FilePath}': {ex.Message}");
         }
 
         Refresh();
@@ -402,7 +402,7 @@ public class AssetSlotViewModel
             }
             catch (Exception ex)
             {
-                LogService.Log($"[CharacterEditor] ERROR al cargar la miniatura de '{filePath}': {ex.Message}");
+                LogService.Log($"[CharacterEditor] ERROR loading the thumbnail of '{filePath}': {ex.Message}");
             }
         }
 

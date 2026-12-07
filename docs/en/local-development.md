@@ -106,7 +106,7 @@ You don't need to wait 20 minutes to reach a block:
 
 `LogService` keeps the last 1000 lines in memory and also writes them to the debug output (`System.Diagnostics.Debug`). To see them:
 
-- **Settings → Developer → Debug console**: a window with the full history and a button to copy it.
+- **Settings → Developer → Debug console → Open**: a window with the full history, filters by source and by errors, and copying of the selected lines (Ctrl+C) or all of them.
 - The **Output** window in Visual Studio/Rider while debugging.
 
 No log file is written to disk.

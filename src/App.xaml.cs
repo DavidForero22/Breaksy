@@ -17,7 +17,7 @@ public partial class App : Application
     // Errors on the UI thread: they are logged and reported without closing the application
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        LogService.Log($"[App] ERROR no controlado: {e.Exception}");
+        LogService.Log($"[App] ERROR unhandled exception: {e.Exception}");
 
         MessageBox.Show(
             $"Se ha producido un error inesperado:\n\n{e.Exception.Message}\n\n" +
@@ -32,6 +32,6 @@ public partial class App : Application
     // Errors on other threads: they can't be recovered, only logged before the process ends
     private void OnDomainUnhandledException(object sender, UnhandledExceptionEventArgs e)
     {
-        LogService.Log($"[App] ERROR fatal: {e.ExceptionObject}");
+        LogService.Log($"[App] ERROR fatal exception: {e.ExceptionObject}");
     }
 }

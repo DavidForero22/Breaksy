@@ -50,7 +50,7 @@ public static class AssetPaths
             }
             catch (Exception ex)
             {
-                LogService.Log($"[AssetPaths] ERROR al leer '{dir}': {ex.Message}");
+                LogService.Log($"[AssetPaths] ERROR reading '{dir}': {ex.Message}");
             }
         }
 

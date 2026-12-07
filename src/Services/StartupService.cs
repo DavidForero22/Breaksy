@@ -23,7 +23,7 @@ public static class StartupService
             }
             catch (Exception ex)
             {
-                LogService.Log($"[StartupService] ERROR al leer el arranque automático: {ex.Message}");
+                LogService.Log($"[StartupService] ERROR reading the autostart setting: {ex.Message}");
                 return false;
             }
         }
@@ -40,12 +40,12 @@ public static class StartupService
             else
                 key.DeleteValue(ValueName, throwOnMissingValue: false);
 
-            LogService.Log($"[StartupService] Arranque automático {(enabled ? "activado" : "desactivado")}.");
+            LogService.Log($"[StartupService] Autostart {(enabled ? "enabled" : "disabled")}.");
             return true;
         }
         catch (Exception ex)
         {
-            LogService.Log($"[StartupService] ERROR al cambiar el arranque automático: {ex.Message}");
+            LogService.Log($"[StartupService] ERROR changing the autostart setting: {ex.Message}");
             return false;
         }
     }

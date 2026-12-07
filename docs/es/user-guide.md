@@ -127,7 +127,7 @@ Aquí puedes cambiar las imágenes y los sonidos del personaje. Breaksy viene si
 
 Herramientas pensadas para probar cambios, por ejemplo cuando estás creando tu propio personaje:
 
-- **Consola de depuración**: abre una ventana que muestra todo lo que va haciendo Breaksy.
+- **Consola de depuración**: el botón **Abrir** abre una ventana que muestra todo lo que va haciendo Breaksy (en inglés).
 - **Habilitar sonido por defecto**: reproduce un sonido genérico (`assets/audio/system/fallback.mp3`) en todos los momentos que no tengan sonido propio. Útil para saber cuándo sonaría cada uno. Viene desactivada.
 - **Forzar estado**: elige un estado de la lista y pulsa **Aplicar estado** para ver al momento cómo se ve y cómo suena, sin esperar 20 minutos.
 

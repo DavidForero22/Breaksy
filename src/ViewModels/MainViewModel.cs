@@ -136,7 +136,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         }
         catch (Exception ex)
         {
-            LogService.Log($"[MainViewModel] ERROR al vigilar la carpeta de imágenes: {ex.Message}");
+            LogService.Log($"[MainViewModel] ERROR watching the images folder: {ex.Message}");
         }
     }
 
@@ -181,7 +181,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 
     private void OnStateChanged(object? sender, BreaksyStateChangedEventArgs e)
     {
-        LogService.Log($"[Status changed] {e.OldState} -> {e.NewState}");
+        LogService.Log($"[StateMachine] State changed: {e.OldState} -> {e.NewState}");
 
         UpdateVisuals(e.NewState);
         OnTick(null, _stateMachine.RemainingTime);

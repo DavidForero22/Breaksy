@@ -127,7 +127,7 @@ Here you can change the character's images and sounds. Breaksy comes without sou
 
 Tools meant for testing changes, for example while you are creating your own character:
 
-- **Debug console**: opens a window that shows everything Breaksy is doing.
+- **Debug console**: the **Open** button opens a window that shows everything Breaksy is doing (in English).
 - **Enable default sound**: plays a generic sound (`assets/audio/system/fallback.mp3`) at every moment that has no sound of its own. Useful to know when each sound would play. Off by default.
 - **Force state**: pick a state from the list and click **Apply state** to instantly see how it looks and sounds, without waiting 20 minutes.
 

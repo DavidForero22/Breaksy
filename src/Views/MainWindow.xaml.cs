@@ -41,9 +41,6 @@ public partial class MainWindow : Window
 
         _stateMachine.StateChanged += OnStateChanged;
 
-        _settingsService.PropertyChanged += OnSettingsChanged;
-        UpdateDebugConsole();
-
         Loaded += OnLoaded;
         ContentRendered += (_, _) =>
         {
@@ -82,14 +79,6 @@ public partial class MainWindow : Window
         // The window is wider than the character so the label fits; the character stays near the corner
         Left = workArea.Right - Width - 5;
         Top = workArea.Bottom - Height - 20;
-    }
-
-    private void OnSettingsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(SettingsService.IsDebugConsoleEnabled))
-        {
-            UpdateDebugConsole();
-        }
     }
 
     private void OnStateChanged(object? sender, BreaksyStateChangedEventArgs e)
@@ -162,35 +151,31 @@ public partial class MainWindow : Window
         }
 
         // No owner: a window with an Owner always stays above the character's window (Topmost)
-        var settingsViewModel = new SettingsViewModel(_settingsService, _stateMachine, _updateService);
+        var settingsViewModel = new SettingsViewModel(_settingsService, _stateMachine, _updateService, OpenDebugConsole);
         _settingsWindow = new SettingsWindow(settingsViewModel);
         _settingsWindow.Closed += (_, _) => _settingsWindow = null;
         _settingsWindow.Show();
     }
 
-    private void UpdateDebugConsole()
+    // Settings → Developer → Open: a single console; if it is already open it is brought to the front
+    private void OpenDebugConsole()
     {
-        if (_settingsService.IsDebugConsoleEnabled && _debugConsoleWindow == null)
+        if (_debugConsoleWindow != null)
         {
-            _debugConsoleWindow = new DebugConsoleWindow();
-            // Closing the console with its own X turns the option off instead of closing the app
-            _debugConsoleWindow.Closed += (_, _) =>
-            {
-                _debugConsoleWindow = null;
-                _settingsService.IsDebugConsoleEnabled = false;
-            };
-            _debugConsoleWindow.Show();
+            if (_debugConsoleWindow.WindowState == WindowState.Minimized)
+                _debugConsoleWindow.WindowState = WindowState.Normal;
+            _debugConsoleWindow.Activate();
+            return;
         }
-        else if (!_settingsService.IsDebugConsoleEnabled && _debugConsoleWindow != null)
-        {
-            _debugConsoleWindow.Close();
-        }
+
+        _debugConsoleWindow = new DebugConsoleWindow();
+        _debugConsoleWindow.Closed += (_, _) => _debugConsoleWindow = null;
+        _debugConsoleWindow.Show();
     }
 
     private void OnClosed(object? sender, EventArgs e)
     {
         _stateMachine.StateChanged -= OnStateChanged;
-        _settingsService.PropertyChanged -= OnSettingsChanged;
 
         _viewModel?.Dispose();
         _stateMachine.Dispose();

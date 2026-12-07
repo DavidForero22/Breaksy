@@ -190,7 +190,7 @@ No hace falta esperar 20 minutos para ver cómo queda tu personaje enfadado:
 
 > Si fuerzas un estado de bloqueo, el teclado se bloqueará de verdad. Pulsa **Descansar** con el ratón para salir.
 
-También puedes activar la **Consola de depuración** en esa misma pestaña: muestra qué imagen y qué sonido está usando Breaksy en cada momento.
+También puedes abrir la **Consola de depuración** desde esa misma pestaña: muestra qué imagen y qué sonido está usando Breaksy en cada momento.
 
 Y si quieres saber **cuándo** sonaría cada sonido antes de grabar los tuyos, activa **Habilitar sonido por defecto**: todos los momentos sin archivo reproducirán un sonido genérico (`assets/audio/system/fallback.mp3`). Viene desactivada por defecto.
 

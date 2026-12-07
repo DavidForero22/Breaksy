@@ -9,6 +9,7 @@ public partial class SettingsWindow : Window
     {
         InitializeComponent();
         Native.WindowAnimationHelper.Enable(this);
+        MaximizeButtonHelper.Attach(this, MaximizeButton, Root);
         DataContext = viewModel;
     }
 

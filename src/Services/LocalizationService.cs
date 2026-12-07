@@ -69,7 +69,7 @@ public static class LocalizationService
             var file = AssetPaths.FindFiles("lang", $"{language}.json", _ => true).FirstOrDefault();
             if (file == null)
             {
-                LogService.Log($"[LocalizationService] No se encontró 'lang/{language}.json'.");
+                LogService.Log($"[LocalizationService] 'lang/{language}.json' not found.");
                 return [];
             }
 
@@ -77,7 +77,7 @@ public static class LocalizationService
         }
         catch (Exception ex)
         {
-            LogService.Log($"[LocalizationService] ERROR al leer las traducciones '{language}': {ex.Message}");
+            LogService.Log($"[LocalizationService] ERROR reading the '{language}' translations: {ex.Message}");
             return [];
         }
     }

@@ -26,7 +26,6 @@ public class SettingsService : INotifyPropertyChanged
         public bool ShowState { get; set; } = true;
         public bool ShowTimer { get; set; } = true;
         public InterruptionLevel InterruptionLevel { get; set; } = InterruptionLevel.Intermediate;
-        public bool IsDebugConsoleEnabled { get; set; }
         public bool IsFallbackSoundEnabled { get; set; }
         public int AwakenMinutes { get; set; } = 20;
         public int WarningMinutes { get; set; } = 1;
@@ -63,7 +62,6 @@ public class SettingsService : INotifyPropertyChanged
             ShowState = data.ShowState;
             ShowTimer = data.ShowTimer;
             InterruptionLevel = Enum.IsDefined(data.InterruptionLevel) ? data.InterruptionLevel : InterruptionLevel.Intermediate;
-            IsDebugConsoleEnabled = data.IsDebugConsoleEnabled;
             IsFallbackSoundEnabled = data.IsFallbackSoundEnabled;
             AwakenMinutes = Math.Max(1, data.AwakenMinutes);
             WarningMinutes = Math.Max(1, data.WarningMinutes);
@@ -75,7 +73,7 @@ public class SettingsService : INotifyPropertyChanged
         catch (Exception ex)
         {
             // Corrupt or unreadable file: defaults are used and it will be overwritten on save
-            LogService.Log($"[SettingsService] ERROR al leer la configuración: {ex.Message}");
+            LogService.Log($"[SettingsService] ERROR reading the settings: {ex.Message}");
         }
         finally
         {
@@ -96,7 +94,6 @@ public class SettingsService : INotifyPropertyChanged
                 ShowState = ShowState,
                 ShowTimer = ShowTimer,
                 InterruptionLevel = InterruptionLevel,
-                IsDebugConsoleEnabled = IsDebugConsoleEnabled,
                 IsFallbackSoundEnabled = IsFallbackSoundEnabled,
                 AwakenMinutes = AwakenMinutes,
                 WarningMinutes = WarningMinutes,
@@ -107,7 +104,7 @@ public class SettingsService : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            LogService.Log($"[SettingsService] ERROR al guardar la configuración: {ex.Message}");
+            LogService.Log($"[SettingsService] ERROR saving the settings: {ex.Message}");
         }
     }
 
@@ -253,20 +250,6 @@ public class SettingsService : INotifyPropertyChanged
             if (_isKeyboardBlockAvailable != value)
             {
                 _isKeyboardBlockAvailable = value;
-                OnPropertyChanged();
-            }
-        }
-    }
-
-    private bool _isDebugConsoleEnabled = false;
-    public bool IsDebugConsoleEnabled
-    {
-        get => _isDebugConsoleEnabled;
-        set
-        {
-            if (_isDebugConsoleEnabled != value)
-            {
-                _isDebugConsoleEnabled = value;
                 OnPropertyChanged();
             }
         }

@@ -156,13 +156,13 @@ public class SoundService : IDisposable
 
         if (files.Length == 0)
         {
-            LogService.Log($"[SoundService] No se encontró '{AlarmFileName}' en assets/audio/system/.");
+            LogService.Log($"[SoundService] '{AlarmFileName}' not found in assets/audio/system/.");
             files = FindFallback();
             if (files.Length == 0) return;
         }
 
         _alarmActive = true;
-        LogService.Log($"[SoundService] ALARMA -> {Path.GetFileName(files[0])}");
+        LogService.Log($"[SoundService] ALARM -> {Path.GetFileName(files[0])}");
         _alarmPlayer.Open(new Uri(files[0]));
         _alarmPlayer.Play();
     }
@@ -198,14 +198,14 @@ public class SoundService : IDisposable
             files = FindFallback();
             if (files.Length == 0)
             {
-                LogService.Log($"[SoundService] OMITIDO: no hay sonidos en {key}.");
+                LogService.Log($"[SoundService] SKIPPED: no sounds in {key}.");
                 return;
             }
-            LogService.Log($"[SoundService] No hay sonidos en {key}. Usando el sonido por defecto.");
+            LogService.Log($"[SoundService] No sounds in {key}. Using the default sound.");
         }
 
         var targetFile = files.Length == 1 ? files[0] : files[_random.Next(files.Length)];
-        LogService.Log($"[SoundService] REPRODUCIENDO -> {Path.GetFileName(targetFile)}");
+        LogService.Log($"[SoundService] PLAYING -> {Path.GetFileName(targetFile)}");
         Play(targetFile);
     }
 
@@ -217,7 +217,7 @@ public class SoundService : IDisposable
         var files = AssetPaths.FindFiles(SystemDir, "*.*",
             f => Path.GetFileName(f).Equals(FallbackFileName, StringComparison.OrdinalIgnoreCase));
         if (files.Length == 0)
-            LogService.Log($"[SoundService] No se encontró '{FallbackFileName}' en assets/audio/system/.");
+            LogService.Log($"[SoundService] '{FallbackFileName}' not found in assets/audio/system/.");
         return files;
     }
 
@@ -239,7 +239,7 @@ public class SoundService : IDisposable
         }
         void Failed(object? sender, ExceptionEventArgs e)
         {
-            LogService.Log($"[SoundService] ERROR al reproducir '{Path.GetFileName(file)}': {e.ErrorException?.Message}");
+            LogService.Log($"[SoundService] ERROR playing '{Path.GetFileName(file)}': {e.ErrorException?.Message}");
             Release(sender, e);
         }
 

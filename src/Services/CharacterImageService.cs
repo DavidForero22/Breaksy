@@ -58,7 +58,7 @@ public class CharacterImageService
         else
         {
             // Look for the template named exactly like the state in fallback/ (whatever its extension)
-            LogService.Log($"[CharacterImageService] No hay imágenes en '{stateKey}'. Buscando plantilla en fallback/{stateKey}...");
+            LogService.Log($"[CharacterImageService] No images in '{stateKey}'. Looking for a template in fallback/{stateKey}...");
 
             chosenImagePath = AssetPaths.FindFiles(Path.Combine("character", "fallback"), $"{stateKey}.*", IsSupportedImage)
                                         .FirstOrDefault() ?? string.Empty;
@@ -67,7 +67,7 @@ public class CharacterImageService
         // No image was found at all
         if (string.IsNullOrEmpty(chosenImagePath))
         {
-            LogService.Log($"[CharacterImageService] AVISO: No hay ninguna imagen ni plantilla para el estado '{stateKey}'. Se mostrará recuadro blanco.");
+            LogService.Log($"[CharacterImageService] WARNING: no image or template for state '{stateKey}'. A blank square will be shown.");
             return string.Empty;
         }
 
@@ -79,11 +79,11 @@ public class CharacterImageService
             using var stream = File.OpenRead(chosenImagePath);
             var frame = BitmapFrame.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
 
-            LogService.Log($"[CharacterImageService] ASSET ACTIVO: {fileInfo.Name} ({sizeKb:F1} KB, {frame.PixelWidth}x{frame.PixelHeight} px)");
+            LogService.Log($"[CharacterImageService] ACTIVE ASSET: {fileInfo.Name} ({sizeKb:F1} KB, {frame.PixelWidth}x{frame.PixelHeight} px)");
         }
         catch (Exception ex)
         {
-            LogService.Log($"[CharacterImageService] ASSET ACTIVO: {Path.GetFileName(chosenImagePath)} (No se pudieron leer propiedades: {ex.Message})");
+            LogService.Log($"[CharacterImageService] ACTIVE ASSET: {Path.GetFileName(chosenImagePath)} (could not read its properties: {ex.Message})");
         }
 
         return chosenImagePath;

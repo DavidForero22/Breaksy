@@ -99,12 +99,6 @@ public class SettingsViewModel : INotifyPropertyChanged
         set => _settings.ShowTimer = value;
     }
 
-    public bool IsDebugConsoleEnabled
-    {
-        get => _settings.IsDebugConsoleEnabled;
-        set => _settings.IsDebugConsoleEnabled = value;
-    }
-
     public bool IsFallbackSoundEnabled
     {
         get => _settings.IsFallbackSoundEnabled;
@@ -120,9 +114,11 @@ public class SettingsViewModel : INotifyPropertyChanged
     public ICommand OpenCustomizationGuideCommand { get; }
     public ICommand OpenCustomizationFolderCommand { get; }
     public ICommand OpenReleaseHistoryCommand { get; }
+    public ICommand OpenDebugConsoleCommand { get; }
     public string CustomizationFolder => AssetPaths.UserRoot;
 
-    public SettingsViewModel(SettingsService settings, BreaksyStateMachine stateMachine, UpdateService updates)
+    public SettingsViewModel(SettingsService settings, BreaksyStateMachine stateMachine, UpdateService updates,
+        Action openDebugConsole)
     {
         _settings = settings;
         TestMenu = new TestMenuViewModel(stateMachine, _settings);
@@ -133,6 +129,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         OpenCustomizationGuideCommand = new RelayCommand(_ => OpenCustomizationGuide());
         OpenCustomizationFolderCommand = new RelayCommand(_ => OpenCustomizationFolder());
         OpenReleaseHistoryCommand = new RelayCommand(_ => OpenReleaseHistory());
+        OpenDebugConsoleCommand = new RelayCommand(_ => openDebugConsole());
 
         // Level names and descriptions are plain strings, so they must be rebuilt when the language changes
         LocalizationService.Subscribe(this, vm => vm.RefreshLanguageTexts());
@@ -150,9 +147,6 @@ public class SettingsViewModel : INotifyPropertyChanged
 
             if (e.PropertyName == nameof(SettingsService.ShowTimer))
                 OnPropertyChanged(nameof(ShowTimer));
-
-            if (e.PropertyName == nameof(SettingsService.IsDebugConsoleEnabled))
-                OnPropertyChanged(nameof(IsDebugConsoleEnabled));
 
             if (e.PropertyName == nameof(SettingsService.IsFallbackSoundEnabled))
                 OnPropertyChanged(nameof(IsFallbackSoundEnabled));
@@ -176,7 +170,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            LogService.Log($"[Settings] ERROR al abrir el historial de versiones: {ex.Message}");
+            LogService.Log($"[Settings] ERROR opening the release history: {ex.Message}");
             System.Windows.MessageBox.Show($"No se pudo abrir el navegador:\n\n{ex.Message}\n\n{UpdateService.ReleasesUrl}",
                 "Breaksy", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
         }
@@ -192,7 +186,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            LogService.Log($"[Settings] ERROR al abrir la carpeta de personalización: {ex.Message}");
+            LogService.Log($"[Settings] ERROR opening the customization folder: {ex.Message}");
             System.Windows.MessageBox.Show($"No se pudo abrir la carpeta de personalización:\n\n{ex.Message}",
                 "Breaksy", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
         }
@@ -203,7 +197,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CustomizationGuideFileName);
         if (!File.Exists(path))
         {
-            LogService.Log($"[Settings] No se encontró la guía de personalización en '{path}'.");
+            LogService.Log($"[Settings] Customization guide not found at '{path}'.");
             System.Windows.MessageBox.Show(LocalizationService.Get("msg.guide_missing"),
                 "Breaksy", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
             return;
@@ -216,7 +210,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            LogService.Log($"[Settings] ERROR al abrir la guía de personalización: {ex.Message}");
+            LogService.Log($"[Settings] ERROR opening the customization guide: {ex.Message}");
             System.Windows.MessageBox.Show($"No se pudo abrir la guía de personalización:\n\n{ex.Message}",
                 "Breaksy", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
         }

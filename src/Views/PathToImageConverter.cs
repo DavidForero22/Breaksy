@@ -28,7 +28,7 @@ public class PathToImageConverter : IValueConverter
         }
         catch (Exception ex)
         {
-            LogService.Log($"[PathToImageConverter] ERROR al cargar '{path}': {ex.Message}");
+            LogService.Log($"[PathToImageConverter] ERROR loading '{path}': {ex.Message}");
             return null;
         }
     }

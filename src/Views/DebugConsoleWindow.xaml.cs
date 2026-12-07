@@ -54,6 +54,7 @@ public partial class DebugConsoleWindow : Window
     {
         InitializeComponent();
         Native.WindowAnimationHelper.Enable(this);
+        MaximizeButtonHelper.Attach(this, MaximizeButton, Root);
 
         _view = CollectionViewSource.GetDefaultView(_entries);
         _view.Filter = Matches;
@@ -174,7 +175,7 @@ public partial class DebugConsoleWindow : Window
         catch (Exception ex)
         {
             // The clipboard may be briefly locked by another application
-            LogService.Log($"[DebugConsole] ERROR al copiar al portapapeles: {ex.Message}");
+            LogService.Log($"[DebugConsole] ERROR copying to the clipboard: {ex.Message}");
             CopyText.Text = LocalizationService.Get("debug.copy_error");
         }
 

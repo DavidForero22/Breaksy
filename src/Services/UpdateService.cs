@@ -95,7 +95,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
             else
             {
                 SetStatus("update.available", AvailableVersion!);
-                LogService.Log($"[UpdateService] Actualización disponible: {CurrentVersion} -> {AvailableVersion}");
+                LogService.Log($"[UpdateService] Update available: {CurrentVersion} -> {AvailableVersion}");
                 if (AvailableVersion != previousVersion)
                     UpdateFound?.Invoke(AvailableVersion!);
             }
@@ -104,7 +104,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         {
             // No connection, GitHub rate limit, etc. Not critical: it is retried on the next check.
             SetStatus("update.check_failed");
-            LogService.Log($"[UpdateService] ERROR al buscar actualizaciones: {ex.Message}");
+            LogService.Log($"[UpdateService] ERROR checking for updates: {ex.Message}");
         }
         finally
         {
@@ -122,13 +122,13 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         {
             await _manager.DownloadUpdatesAsync(_pendingUpdate, progress => SetStatus("update.downloading", progress));
             SetStatus("update.installing");
-            LogService.Log($"[UpdateService] Aplicando actualización {AvailableVersion} y reiniciando.");
+            LogService.Log($"[UpdateService] Applying update {AvailableVersion} and restarting.");
             _manager.ApplyUpdatesAndRestart(_pendingUpdate);
         }
         catch (Exception ex)
         {
             SetStatus("update.download_failed");
-            LogService.Log($"[UpdateService] ERROR al descargar/aplicar la actualización: {ex.Message}");
+            LogService.Log($"[UpdateService] ERROR downloading/applying the update: {ex.Message}");
             IsBusy = false;
         }
     }

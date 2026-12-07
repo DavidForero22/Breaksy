@@ -57,7 +57,7 @@ public class KeyboardHookService : IDisposable
         catch (Exception ex)
         {
             LastError = ex.Message;
-            LogService.Log($"[KeyboardHookService] ERROR al registrar el hook de teclado: {ex.Message}");
+            LogService.Log($"[KeyboardHookService] ERROR registering the keyboard hook: {ex.Message}");
             return false;
         }
     }

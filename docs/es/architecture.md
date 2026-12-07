@@ -52,7 +52,7 @@ src/
 ├── Services/                  # Lógica sin interfaz
 ├── ViewModels/                # Estado y comandos de cada vista
 ├── Views/                     # XAML y code-behind
-└── Themes/Nocturne.xaml       # Tema oscuro global (cargado en App.xaml)
+└── Themes/                   # Cuaderno.Light/Dark.xaml (colores, ThemeService cambia entre ellos) y Controls.xaml (estilos)
 ```
 
 ## Arranque de la aplicación
@@ -127,7 +127,7 @@ flowchart LR
 | `BlockWindow` | `Warning`, `SeriousWarning`, `Blocked1`, `Blocked2` | Botones **Descansar** y **+5 minutos**, encima del personaje. No roba el foco. |
 | `TimeUpWindow` | `Blocked1`, `Blocked2` en nivel Estricto | Advertencia centrada, sin botones. |
 | `SettingsWindow` | Bajo demanda | No modal, instancia única, sin propietario (si tuviera `Owner` quedaría siempre por encima del personaje). Cuatro pestañas: General, Aplicación, Personalización, Desarrollador. |
-| `DebugConsoleWindow` | Con **Consola de depuración** activada | Muestra el historial de `LogService`. Cerrarla desactiva la opción. |
+| `DebugConsoleWindow` | Botón **Abrir** de Configuración → Desarrollador → Consola de depuración | Muestra el historial de `LogService` con filtros por origen y por errores. Instancia única: pulsar **Abrir** otra vez la trae al frente. |
 
 `PathToImageConverter` carga las imágenes en memoria (sin dejar el archivo abierto) para que el editor pueda borrar o sustituir un archivo mientras se está mostrando. `LocExtension` es la extensión de marcado `{local:Loc clave}` que traduce textos en XAML y los actualiza al cambiar de idioma.
 
@@ -144,11 +144,11 @@ Campos de `settings.json`:
 | Campo | Tipo | Por defecto | Descripción |
 |---|---|---|---|
 | `Language` | `string` | `"en"` | Idioma de la interfaz (`en`, `es`). |
+| `Theme` | `int` | `0` (`System`) | Tema de color: `System`, `Light` o `Dark`. Se guarda como número. |
 | `IsSoundMuted` | `bool` | `false` | Todos los sonidos silenciados (en la interfaz se muestra invertido: **Reproducir sonidos**). |
 | `ShowState` | `bool` | `true` | Mostrar el estado bajo el personaje. |
 | `ShowTimer` | `bool` | `true` | Mostrar el tiempo restante bajo el personaje. |
 | `InterruptionLevel` | `int` | `1` (`Intermediate`) | Nivel de interrupción. Se guarda como número. |
-| `IsDebugConsoleEnabled` | `bool` | `false` | Consola de depuración abierta. |
 | `AwakenMinutes` | `int` | `20` | Duración del trabajo (mínimo 1). |
 | `WarningMinutes` | `int` | `1` | Duración de cada aviso (mínimo 1). |
 | `SleepSeconds` | `int` | `40` | Duración del descanso (mínimo 1). |
@@ -195,7 +195,7 @@ assets/
 
 ## Registro y errores
 
-- `LogService.Log(mensaje)` añade una línea con marca de tiempo a un búfer en memoria de 1000 entradas y a la salida de depuración. Por convención, cada línea empieza por el nombre de la clase entre corchetes: `[SoundService] ...`.
+- `LogService.Log(mensaje)` añade una línea con marca de tiempo a un búfer en memoria de 1000 entradas y a la salida de depuración. Por convención, cada línea empieza por el nombre de la clase entre corchetes (`[SoundService] ...`), los mensajes se escriben en inglés y los fallos contienen la palabra `ERROR` (el filtro **Errores** de la consola la busca).
 - No se escribe ningún archivo de log.
 - `App` captura las excepciones no controladas del hilo de la interfaz, las registra y muestra un mensaje sin cerrar la aplicación. Las de otros hilos solo se registran antes de que el proceso termine.
 

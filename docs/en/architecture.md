@@ -52,7 +52,7 @@ src/
 ├── Services/                  # Logic without UI
 ├── ViewModels/                # State and commands for each view
 ├── Views/                     # XAML and code-behind
-└── Themes/Nocturne.xaml       # Global dark theme (loaded in App.xaml)
+└── Themes/                   # Cuaderno.Light/Dark.xaml (colours, swapped by ThemeService) and Controls.xaml (styles)
 ```
 
 ## Application startup
@@ -127,7 +127,7 @@ flowchart LR
 | `BlockWindow` | `Warning`, `SeriousWarning`, `Blocked1`, `Blocked2` | **Rest** and **+5 minutes** buttons, above the character. Doesn't steal focus. |
 | `TimeUpWindow` | `Blocked1`, `Blocked2` at the Strict level | Centered warning, no buttons. |
 | `SettingsWindow` | On demand | Modeless, single instance, no owner (with an `Owner` it would always stay above the character). Four tabs: General, Application, Customization, Developer. |
-| `DebugConsoleWindow` | With **Debug console** turned on | Shows the `LogService` history. Closing it turns the option off. |
+| `DebugConsoleWindow` | **Open** button in Settings → Developer → Debug console | Shows the `LogService` history with filters by source and by errors. Single instance: pressing **Open** again brings it to the front. |
 
 `PathToImageConverter` loads images into memory (without keeping the file open) so the editor can delete or replace a file while it is being displayed. `LocExtension` is the `{local:Loc key}` markup extension that translates texts in XAML and refreshes them when the language changes.
 
@@ -144,11 +144,11 @@ flowchart LR
 | Field | Type | Default | Description |
 |---|---|---|---|
 | `Language` | `string` | `"en"` | Interface language (`en`, `es`). |
+| `Theme` | `int` | `0` (`System`) | Colour theme: `System`, `Light` or `Dark`. Stored as a number. |
 | `IsSoundMuted` | `bool` | `false` | All sounds muted (shown inverted in the UI: **Play sounds**). |
 | `ShowState` | `bool` | `true` | Show the status below the character. |
 | `ShowTimer` | `bool` | `true` | Show the remaining time below the character. |
 | `InterruptionLevel` | `int` | `1` (`Intermediate`) | Interruption level. Stored as a number. |
-| `IsDebugConsoleEnabled` | `bool` | `false` | Debug console open. |
 | `IsFallbackSoundEnabled` | `bool` | `false` | **Enable default sound** (Developer): plays `audio/system/fallback.mp3` for events without files. |
 | `AwakenMinutes` | `int` | `20` | Work duration (minimum 1). |
 | `WarningMinutes` | `int` | `1` | Duration of each warning (minimum 1). |
@@ -196,7 +196,7 @@ assets/
 
 ## Logging and errors
 
-- `LogService.Log(message)` adds a timestamped line to a 1000-entry in-memory buffer and to the debug output. By convention, each line starts with the class name in brackets: `[SoundService] ...`.
+- `LogService.Log(message)` adds a timestamped line to a 1000-entry in-memory buffer and to the debug output. By convention, each line starts with the class name in brackets (`[SoundService] ...`), messages are written in English and failures contain the word `ERROR` (the console's **Errors** filter looks for it).
 - No log file is written.
 - `App` catches unhandled exceptions on the UI thread, logs them and shows a message without closing the application. Those on other threads are only logged before the process ends.
 
