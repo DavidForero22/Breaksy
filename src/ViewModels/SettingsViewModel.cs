@@ -42,7 +42,8 @@ public class SettingsViewModel : INotifyPropertyChanged
     public InterruptionLevelOption SelectedInterruptionLevel
     {
         get => InterruptionLevels.First(o => o.Level == _settings.InterruptionLevel);
-        set => _settings.InterruptionLevel = value.Level;
+        // The ListBox clears its selection (null) while the list is rebuilt on a language change
+        set { if (value != null) _settings.InterruptionLevel = value.Level; }
     }
 
     // The UI says "play"; SettingsService stores the opposite (muted)
@@ -112,6 +113,9 @@ public class SettingsViewModel : INotifyPropertyChanged
         OpenCustomizationGuideCommand = new RelayCommand(_ => OpenCustomizationGuide());
         OpenCustomizationFolderCommand = new RelayCommand(_ => OpenCustomizationFolder());
         OpenReleaseHistoryCommand = new RelayCommand(_ => OpenReleaseHistory());
+
+        // Level names and descriptions are plain strings, so they must be rebuilt when the language changes
+        LocalizationService.Subscribe(this, vm => vm.RefreshLanguageTexts());
 
         _settings.PropertyChanged += (s, e) =>
         {
