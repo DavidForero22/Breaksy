@@ -12,7 +12,7 @@ public class BreaksyStateMachine : IDisposable
 public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
     public TimeSpan ExtensionDuration { get; set; } = TimeSpan.FromMinutes(5);
     public TimeSpan WarningDuration { get; set; } = TimeSpan.FromMinutes(1);
-    public TimeSpan SleepDuration { get; set; } = TimeSpan.FromSeconds(10);
+    public TimeSpan SleepDuration { get; set; } = TimeSpan.FromSeconds(35);
     private readonly DispatcherTimer _timer;
     private BreaksyState _stateBeforePause;
 
@@ -74,10 +74,11 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
         EnterCountdown(BreaksyState.Awaken, ExtensionDuration);
     }
 
-    /// <summary>Botón "Descansar". Disponible en Blocked1 y Blocked2.</summary>
+    /// <summary>Botón "Descansar". Disponible en Warning, SeriousWarning, Blocked1 y Blocked2.</summary>
     public void RequestRest()
     {
-        if (CurrentState is not (BreaksyState.Blocked1 or BreaksyState.Blocked2)) return;
+        if (CurrentState is not (BreaksyState.Warning or BreaksyState.SeriousWarning
+            or BreaksyState.Blocked1 or BreaksyState.Blocked2)) return;
         EnterCountdown(BreaksyState.Sleeping, SleepDuration);
     }
 

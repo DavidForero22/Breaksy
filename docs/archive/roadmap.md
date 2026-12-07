@@ -79,33 +79,33 @@ Esta es la parte más importante de todo el proyecto: si esto está bien hecho, 
 
 ## Fase 6 — Integración completa y pruebas de uso real
 
-- [ ] Prueba del ciclo estándar: `Idle` → `Awaken` (20m) → `Warning` (1m) → `Blocked1` → `Sleeping` (40s) → `Waiting` → `Awaken`.
-- [ ] Prueba del ciclo con prórroga: `Blocked1` → `Awaken` (5m) → `SeriousWarning` (1m) → `Blocked2` → `Sleeping` (40s) → `Waiting` → `Awaken`.
-- [ ] Validación de pausas en fases permitidas y verificación de bloqueo estricto en estados de penalización.
-- [ ] Jornada de prueba en entorno real con IDE/editor habitual para detectar interferencias con atajos de teclado o foco de ventanas.
+- [X] Prueba del ciclo estándar: `Idle` → `Awaken` (20m) → `Warning` (1m) → `Blocked1` → `Sleeping` (40s) → `Waiting` → `Awaken`.
+- [X] Prueba del ciclo con prórroga: `Blocked1` → `Awaken` (5m) → `SeriousWarning` (1m) → `Blocked2` → `Sleeping` (40s) → `Waiting` → `Awaken`.
+- [X] Validación de pausas en fases permitidas y verificación de bloqueo estricto en estados de penalización.
+- [X] Jornada de prueba en entorno real con IDE/editor habitual para detectar interferencias con atajos de teclado o foco de ventanas.
 
 ---
 
 ## Fase 7 — Assets finales
 
-- [ ] Ilustraciones finales del personaje en `assets/personaje/` para cada estado (`disabled`, `idle`, `awaken`, `paused`, `warning`, `serious_warning`, `blocked_1`, `blocked_2`, `sleeping`, `waiting`).
-- [ ] Líneas de audio procesadas en `assets/voces/` (`generico`, `avisos`, `avisos_serios`, `bloqueado_1`, `bloqueado_2`, `despertar`).
-- [ ] Reemplazo de placeholders gráficos y de sonido por los recursos definitivos.
+- [X] Ilustraciones por defecto del personaje en `assets/personaje/` para cada estado (`disabled`, `idle`, `awaken`, `paused`, `warning`, `serious_warning`, `blocked_1`, `blocked_2`, `sleeping`, `waiting`).
+- [X] Líneas de audio por defecto procesadas en `assets/voces/` (`generico`, `avisos`, `avisos_serios`, `bloqueado_1`, `bloqueado_2`, `despertar`).
+- [X] Reemplazo de placeholders gráficos y de sonido por los recursos definitivos.
 
 ---
 
 ## Fase 8 — Pulido y configuración
 
 - [ ] Persistencia de alguna preferencia básica si hace falta (p. ej. recordar posición en pantalla si hay varios monitores).
-- [ ] Icono de la app y bandeja del sistema (system tray) para poder desactivar/activar sin tener que hacer click sobre el personaje si está minimizado o difícil de alcanzar.
-- [ ] Manejo de errores: qué pasa si el hook de teclado falla al registrarse (p. ej. permisos insuficientes) — la app no debería arrancar en un estado roto sin avisar.
-- [ ] Arranque automático con Windows (opcional, a valorar si tiene sentido para tu caso de uso).
+- [X] Icono de la app y bandeja del sistema (system tray) para poder desactivar/activar sin tener que hacer click sobre el personaje si está minimizado o difícil de alcanzar.
+- [X] Manejo de errores: qué pasa si el hook de teclado falla al registrarse (p. ej. permisos insuficientes) — la app no debería arrancar en un estado roto sin avisar.
+- [X] Arranque automático con Windows (opcional).
 
 ---
 
 ## Fase 9 — Empaquetado y publicación
 
-- [ ] Generar un ejecutable/instalador (o al menos un build self-contained de .NET) para no depender de tener el SDK instalado.
+- [X] Generar un ejecutable/instalador (o al menos un build self-contained de .NET) para no depender de tener el SDK instalado.
 - [ ] Rellenar en el README los apartados técnicos que quedaron pendientes ("se documentará más adelante").
 - [ ] Decidir y añadir la licencia (según lo hablado: código en GPLv3, assets con licencia separada si se quiere más control sobre el arte).
 - [ ] Si se decide abrir el repositorio: añadir guía de contribución básica (`CONTRIBUTING.md`) y dejar claro en el README que es un proyecto personal sin soporte garantizado.
