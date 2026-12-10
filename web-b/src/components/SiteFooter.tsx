@@ -15,10 +15,11 @@ export function SiteFooter() {
           <p className="muted">Un recordatorio para Windows que no se deja ignorar del todo. Versión {v.version}.</p>
         </div>
         <ul className="footer-links">
-          <li><Link to="/por-que-descansar">Por qué descansar</Link></li>
-          <li><Link to="/por-que-descansar#referencias">Referencias</Link></li>
+          <li><Link to="/personalizacion">Personalización</Link></li>
           <li><Link to="/saber-mas">Saber más</Link></li>
-          <li><Link to="/saber-mas#versiones">Historial de versiones</Link></li>
+          <li><Link to="/saber-mas#referencias">Referencias</Link></li>
+          <li><Link to="/descargas">Descargas</Link></li>
+          <li><Link to="/descargas#versiones">Historial de versiones</Link></li>
         </ul>
         <ul className="footer-links">
           <li><a href={docsLinks.index}>Documentación</a></li>

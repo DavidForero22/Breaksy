@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import { Cite } from "../components/Cite";
-import { Download } from "../components/Download";
 import { Horizon, HorizonRule } from "../components/Horizon";
 import { Icon } from "../components/Icon";
 import { Levels } from "../components/Levels";
-import { Personalize } from "../components/Personalize";
 import { WindowFrame } from "../components/WindowFrame";
 import { links } from "../lib/links";
 import { useTitle } from "../lib/useTitle";
@@ -38,7 +36,7 @@ export function Home() {
             </p>
             <div className="hero-actions">
               <a className="btn btn-p btn-lg" href={links.installer}><Icon name="download" />Descargar para Windows</a>
-              <Link className="btn btn-s btn-lg" to="/por-que-descansar">Por qué descansar</Link>
+              <Link className="btn btn-s btn-lg" to="/saber-mas">Por qué descansar</Link>
             </div>
             <p className="hero-meta num">Gratis · Windows 10 y 11 · v{v.version}</p>
           </div>
@@ -78,7 +76,7 @@ export function Home() {
             La fatiga visual no daña la vista de forma permanente<Cite k="aao" />. Pero molesta, y parte
             de ella se alivia con algo tan simple como apartar la mirada.
           </p>
-          <p className="more-link"><Link to="/por-que-descansar">Leer todo sobre la vista y las pausas<Icon name="arrow" /></Link></p>
+          <p className="more-link"><Link to="/saber-mas#molestias">Leer todo sobre la vista y las pausas<Icon name="arrow" /></Link></p>
         </div>
       </section>
 
@@ -108,26 +106,15 @@ export function Home() {
         </div>
       </section>
 
-      {/* Tu ventana */}
-      <section className="section" id="personalizar" aria-labelledby="custom-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="custom-title">En tu ventana, quien tú quieras.</h2>
-            <p className="muted">
-              Cada estado lleva la imagen y el sonido que elijas: hasta 30 archivos por lista, y si pones
-              varios, sale uno al azar. Desde el editor de la aplicación o copiando archivos en una carpeta.
-            </p>
-          </div>
-          <Personalize />
-        </div>
-      </section>
-
-      {/* Cierre */}
-      <section className="section closing" id="descargar" aria-labelledby="cierre-title">
+      {/* Cierre: a dónde seguir */}
+      <section className="section closing" aria-labelledby="cierre-title">
         <div className="wrap">
           <div className="window window-band" aria-hidden="true"><Horizon className="window-far" height={120} base={56} fit="stretch" /></div>
           <h2 id="cierre-title">Veinte minutos.<br /><span className="muted">Luego, mira lejos.</span></h2>
-          <Download />
+          <div className="hero-actions closing-actions">
+            <Link className="btn btn-p btn-lg" to="/descargas"><Icon name="download" />Ir a descargas</Link>
+            <Link className="btn btn-s btn-lg" to="/personalizacion">Personalizarlo</Link>
+          </div>
         </div>
       </section>
     </>

@@ -3,7 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
-// Lleva arriba al cambiar de página y resuelve las anclas (/#personalizar)
+// Lleva arriba al cambiar de página y resuelve las anclas (/saber-mas#referencias)
 // cuando el contenido ya está pintado.
 function ScrollManager() {
   const { pathname, hash } = useLocation();

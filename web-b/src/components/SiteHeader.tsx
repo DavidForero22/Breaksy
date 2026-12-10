@@ -20,14 +20,14 @@ export function SiteHeader() {
   const over = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
 
-  // En el inicio la cabecera va fija sobre la ventana; al bajar toma fondo propio.
+  // La cabecera va siempre fija. En el inicio flota sobre la ventana y al bajar
+  // toma fondo propio; en el resto de páginas solo marca la línea inferior.
   useEffect(() => {
-    if (!over) return;
     const on = () => setScrolled(window.scrollY > 24);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, [over]);
+  }, [pathname]);
 
   useEffect(() => setOpen(false), [pathname, hash]);
   useEffect(() => {
@@ -40,12 +40,12 @@ export function SiteHeader() {
   const themeLabel = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
 
   return (
-    <header className={`site-header${over ? " is-over" : ""}${over && scrolled ? " is-scrolled" : ""}`}>
+    <header className={`site-header${over ? " is-over" : ""}${scrolled ? " is-scrolled" : ""}`}>
       <div className="wrap header-row">
         <Logo />
         <nav aria-label="Principal" className={`nav${open ? " is-open" : ""}`} id="nav">
-          <NavLink to="/por-que-descansar">Por qué descansar</NavLink>
-          <Link to="/#personalizar">Personalizar</Link>
+          <NavLink to="/" end>Inicio</NavLink>
+          <NavLink to="/personalizacion">Personalización</NavLink>
           <NavLink to="/saber-mas">Saber más</NavLink>
           <a href={docsLinks.index} target="_blank" rel="noreferrer">Documentación<Icon name="external" /></a>
         </nav>
@@ -53,7 +53,7 @@ export function SiteHeader() {
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
             <Icon name={theme === "dark" ? "sun" : "moon"} />
           </button>
-          <Link to="/#descargar" className="btn btn-p btn-sm">Descargar</Link>
+          <Link to="/descargas" className="btn btn-p btn-sm">Descargar</Link>
           <button
             type="button"
             className="icon-btn menu-btn"
