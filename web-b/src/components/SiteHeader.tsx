@@ -17,6 +17,17 @@ export function SiteHeader() {
   const { theme, toggleTheme } = usePrefs();
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const over = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+
+  // En el inicio la cabecera va fija sobre la ventana; al bajar toma fondo propio.
+  useEffect(() => {
+    if (!over) return;
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [over]);
 
   useEffect(() => setOpen(false), [pathname, hash]);
   useEffect(() => {
@@ -29,7 +40,7 @@ export function SiteHeader() {
   const themeLabel = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
 
   return (
-    <header className={`site-header${pathname === "/" ? " is-over" : ""}`}>
+    <header className={`site-header${over ? " is-over" : ""}${over && scrolled ? " is-scrolled" : ""}`}>
       <div className="wrap header-row">
         <Logo />
         <nav aria-label="Principal" className={`nav${open ? " is-open" : ""}`} id="nav">

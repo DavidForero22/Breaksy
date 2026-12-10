@@ -85,7 +85,13 @@ main { display: block; outline: none; }
 .window-band { height: clamp(110px, 16vw, 190px); margin-bottom: clamp(32px, 5vw, 56px); }
 
 /* ── Primer pantallazo: una ventana abierta a pantalla completa ──────── */
-.site-header.is-over { position: absolute; top: var(--frame); left: calc(var(--frame) + var(--sash)); right: calc(var(--frame) + var(--sash)); }
+.site-header.is-over {
+  position: fixed; top: var(--frame); left: calc(var(--frame) + var(--sash)); right: calc(var(--frame) + var(--sash));
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms ease, border-color 200ms ease, top 200ms var(--ease-out), left 200ms var(--ease-out), right 200ms var(--ease-out);
+}
+/* Al bajar: fondo sólido para que se lea sobre cualquier sección. */
+.site-header.is-over.is-scrolled { top: 0; left: 0; right: 0; background: var(--bg); border-bottom-color: var(--line); }
 .hero {
   --sill-top: clamp(12px, 1.4vw, 18px);
   --sill-front: calc(var(--frame) + clamp(14px, 1.6vw, 22px));
