@@ -14,6 +14,9 @@
   --blush: #E07A63;     /* Rubor: avisos */
   --sky-low: color-mix(in srgb, var(--acc) 22%, var(--bg));
   --shadow: 0 14px 36px rgb(0 0 0 / .4);
+  --wood: #2B3440;      /* marco de la ventana */
+  --wood-hi: #3B4653;
+  --wood-lo: #1A2028;
 
   --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Figtree Variable", "Figtree", system-ui, sans-serif;
@@ -43,5 +46,8 @@
   --blush: #B5432C;
   --sky-low: color-mix(in srgb, #F2A65A 30%, var(--bg));
   --shadow: 0 14px 36px rgb(21 26 34 / .14);
+  --wood: #F6F3EC;
+  --wood-hi: #FFFFFF;
+  --wood-lo: #CFC8BB;
   color-scheme: light;
 }

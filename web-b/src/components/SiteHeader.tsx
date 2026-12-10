@@ -29,7 +29,7 @@ export function SiteHeader() {
   const themeLabel = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
 
   return (
-    <header className="site-header">
+    <header className={`site-header${pathname === "/" ? " is-over" : ""}`}>
       <div className="wrap header-row">
         <Logo />
         <nav aria-label="Principal" className={`nav${open ? " is-open" : ""}`} id="nav">

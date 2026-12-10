@@ -1,15 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { Character } from "./Character";
 import { Horizon } from "./Horizon";
-import { STATE_LABEL, type AppState, type CharSet } from "../lib/characters";
+import { STATE_LABEL, type AppState } from "../lib/characters";
 import { MOMENTS, playMoment, type Moment } from "../lib/sound";
 
-const SETS: [CharSet, string][] = [["gato", "Gato"], ["planta", "Planta"], ["garabato", "Garabato"]];
+// Los primeros dibujos de la aplicación, antes del gato. Se leen del repositorio.
+import bocetoAwaken from "../../../assets/character/fallback/awaken.png";
+import bocetoWarning from "../../../assets/character/fallback/warning.png";
+import bocetoBlocked from "../../../assets/character/fallback/blocked_2.png";
+import bocetoSleeping from "../../../assets/character/fallback/sleeping.png";
+
+type Example = "gato" | "boceto";
+const EXAMPLES: [Example, string][] = [["gato", "Gato"], ["boceto", "Boceto"]];
+const BOCETO: Partial<Record<AppState, string>> = {
+  idle: bocetoAwaken,
+  warning: bocetoWarning,
+  blocked_1: bocetoBlocked,
+  sleeping: bocetoSleeping,
+};
 const SHOWN: AppState[] = ["idle", "warning", "blocked_1", "sleeping"];
 const OK = ["image/png", "image/jpeg", "image/gif"];
 
 export function Personalize() {
-  const [set, setSet] = useState<CharSet>("gato");
+  const [example, setExample] = useState<Example>("gato");
   const [image, setImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
@@ -34,9 +47,13 @@ export function Personalize() {
     if (input.current) input.current.value = "";
   };
 
+  // Lo que se ve en cada estado: tu imagen, el boceto o el gato dibujado.
+  const shownImage = (s: AppState) => image ?? (example === "boceto" ? BOCETO[s] ?? null : null);
+  const imageName = image ? "Tu imagen" : "Boceto";
+
   const play = (m: Moment) => {
     setPlaying(m);
-    const ms = playMoment(image ? "imagen" : set, m);
+    const ms = playMoment(image ? "imagen" : example, m);
     window.setTimeout(() => setPlaying((p) => (p === m ? null : p)), ms + 60);
   };
 
@@ -45,13 +62,13 @@ export function Personalize() {
       <div className="sill">
         <Horizon height={300} base={150} />
         <div className="sill-ledge" />
-        <Character className="sill-who" set={set} state={state} image={image} />
+        <Character className="sill-who" state={state} image={shownImage(state)} imageName={imageName} />
       </div>
 
       <div className="custom-side">
         <div className="seg" role="group" aria-label="Personaje de ejemplo">
-          {SETS.map(([k, name]) => (
-            <button key={k} type="button" aria-pressed={!image && set === k} onClick={() => { clearImage(); setSet(k); }}>{name}</button>
+          {EXAMPLES.map(([k, name]) => (
+            <button key={k} type="button" aria-pressed={!image && example === k} onClick={() => { clearImage(); setExample(k); }}>{name}</button>
           ))}
         </div>
 
@@ -74,7 +91,7 @@ export function Personalize() {
         <div className="states" role="group" aria-label="Ver un estado">
           {SHOWN.map((s) => (
             <button key={s} type="button" className="state" aria-pressed={state === s} onClick={() => setState(s)}>
-              <Character set={set} state={s} image={image} decorative />
+              <Character state={s} image={shownImage(s)} decorative />
               <span>{STATE_LABEL[s]}</span>
             </button>
           ))}

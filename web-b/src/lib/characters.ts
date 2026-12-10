@@ -1,8 +1,7 @@
-// Personajes de la web B y del paquete «Gato».
+// El gato de la web B y del paquete «Gato».
 // Fuente única: la web los pinta en línea y scripts/build-cat-pack.ts genera
 // con este mismo código la hoja de sprites y los PNG para la aplicación.
 // Solo colores literales (sin variables CSS) para que el rasterizado sea fiel.
-// Nunca se usan los sprites de serie de la aplicación.
 
 export const STATES = [
   "idle",
@@ -18,7 +17,7 @@ export const STATES = [
 ] as const;
 
 export type AppState = (typeof STATES)[number];
-export type CharSet = "gato" | "planta" | "garabato";
+export type CharSet = "gato";
 
 /** Nombre de cada estado tal y como lo ve quien usa la aplicación. */
 export const STATE_LABEL: Record<AppState, string> = {
@@ -119,27 +118,7 @@ function gato(s: AppState, p: Palette): string {
   );
 }
 
-function planta(s: AppState, p: Palette): string {
-  const DROOP: Partial<Record<AppState, number>> = { blocked_1: 38, blocked_2: 46, serious_warning: 28, warning: 16, sleeping: 26, disabled: 30 };
-  const droop = DROOP[s] ?? 0;
-  return (
-    `<g transform="rotate(${-droop * 0.3} 70 112)"><path d="M70 112V48"/>` +
-    `<g transform="rotate(${droop} 70 74)"><path d="M70 76c-18-4-30-18-28-30 16 0 28 14 28 30zM70 62c16-7 28-21 23-35-16 2-25 19-23 35z" fill="#CFE3C4"/></g></g>` +
-    `<path d="M44 122h52l-8 50H52z" fill="${p.fill}"/><path d="M38 112h64v10H38z" fill="${p.fill}"/>` +
-    `<g transform="translate(32.8 97.4) scale(.62)">${face(s, p, false)}</g>`
-  );
-}
-
-function garabato(s: AppState, p: Palette): string {
-  return (
-    `<path d="M56 140v12h-7M84 140v12h7"/>` +
-    `<path d="M70 56c25-3 40 14 39 38 0 30-17 46-41 45-26 0-38-16-37-41 1-25 14-39 39-42z" fill="${p.fill}"/>` +
-    `<path d="M68 56c-2-9 5-16 12-13"/>` +
-    `<g transform="translate(10 24)">${face(s, p, false)}</g>`
-  );
-}
-
-const DRAW: Record<CharSet, (s: AppState, p: Palette) => string> = { gato, planta, garabato };
+const DRAW: Record<CharSet, (s: AppState, p: Palette) => string> = { gato };
 
 const ROOT = `fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;
 

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Cite } from "../components/Cite";
-import { FocusDemo } from "../components/FocusDemo";
 import { Horizon } from "../components/Horizon";
 import { REF_ORDER, REFS, type RefKey } from "../content/refs";
 import { useTitle } from "../lib/useTitle";
@@ -98,7 +97,6 @@ export function WhyRest() {
               prueba esos números no encontró efecto con pausas de 20 segundos<Cite k="johnson" />.
             </p>
           </div>
-          <FocusDemo text="Busca una ventana o el fondo de la habitación. Si no hay nada a 6 metros, lo más lejos que tengas." />
         </div>
       </section>
 

@@ -1,27 +1,14 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Character } from "../components/Character";
 import { Cite } from "../components/Cite";
 import { Download } from "../components/Download";
-import { FocusDemo } from "../components/FocusDemo";
 import { Horizon, HorizonRule } from "../components/Horizon";
 import { Icon } from "../components/Icon";
 import { Levels } from "../components/Levels";
 import { Personalize } from "../components/Personalize";
-import type { AppState } from "../lib/characters";
+import { WindowFrame } from "../components/WindowFrame";
 import { links } from "../lib/links";
 import { useTitle } from "../lib/useTitle";
 import { latestVersion } from "../lib/versions";
-
-// Lo que dice el gato del primer pantallazo, estado a estado.
-const VOICE: [AppState, string][] = [
-  ["idle", "Hola. Tócame y te enseño cómo insisto."],
-  ["warning", "Llevas 20 minutos. Te queda uno."],
-  ["serious_warning", "Ya te di 5 minutos más. No hay otros."],
-  ["blocked_1", "Teclado en pausa. Mira algo lejano."],
-  ["sleeping", "Zzz… 40 segundos."],
-  ["waiting", "¿Volvemos? Haz clic cuando estés."],
-];
 
 const CYCLE = [
   { t: "00:00", what: "Clic en el personaje", how: "Empieza a contar." },
@@ -32,25 +19,6 @@ const CYCLE = [
   { t: "…", what: "Espera tu clic", how: "Si no estás, no gasta tu tiempo." },
 ];
 
-function HeroCat() {
-  const [i, setI] = useState(0);
-  const [state, line] = VOICE[i];
-  const next = VOICE[(i + 1) % VOICE.length][0];
-  return (
-    <div className="hero-cat">
-      <p className="bubble" aria-live="polite">{line}</p>
-      <button
-        type="button"
-        className="hero-cat-btn"
-        onClick={() => setI((n) => (n + 1) % VOICE.length)}
-        aria-label={`Siguiente estado del gato (${next === "idle" ? "volver al principio" : "ver el siguiente"})`}
-      >
-        <Character state={state} decorative />
-      </button>
-    </div>
-  );
-}
-
 export function Home() {
   useTitle("Breaksy · Mira algo lejano. Luego vuelve.");
   const v = latestVersion();
@@ -59,24 +27,20 @@ export function Home() {
     <>
       {/* Ventana */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <div className="window">
-            <Horizon className="window-far" height={260} base={108} fit="stretch" drawIn />
-            <span className="hero-dist" aria-hidden="true">≈ 6 m</span>
-            <HeroCat />
-            <div className="hero-copy">
-              <h1 id="hero-title">Mira algo lejano.<br /><span className="muted">Luego vuelve.</span></h1>
-              <p className="lead">
-                Breaksy vive en una esquina de tu pantalla de Windows. Cada 20 minutos te pide 40 segundos
-                mirando lejos, y si no le haces caso, insiste.
-              </p>
-              <div className="hero-actions">
-                <a className="btn btn-p btn-lg" href={links.installer}><Icon name="download" />Descargar para Windows</a>
-                <Link className="btn btn-s btn-lg" to="/por-que-descansar">Por qué descansar</Link>
-              </div>
-              <p className="hero-meta num">Gratis · Windows 10 y 11 · v{v.version}</p>
+        <Horizon className="hero-far" height={260} base={108} fit="stretch" drawIn />
+        <WindowFrame />
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <h1 id="hero-title">Mira algo lejano.<br /><span className="muted">Luego vuelve.</span></h1>
+            <p className="lead">
+              Breaksy vive en una esquina de tu pantalla de Windows. Cada 20 minutos te pide 40 segundos
+              mirando lejos, y si no le haces caso, insiste.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-p btn-lg" href={links.installer}><Icon name="download" />Descargar para Windows</a>
+              <Link className="btn btn-s btn-lg" to="/por-que-descansar">Por qué descansar</Link>
             </div>
-            <div className="window-sill" />
+            <p className="hero-meta num">Gratis · Windows 10 y 11 · v{v.version}</p>
           </div>
         </div>
       </section>
@@ -114,40 +78,6 @@ export function Home() {
             La fatiga visual no daña la vista de forma permanente<Cite k="aao" />. Pero molesta, y parte
             de ella se alivia con algo tan simple como apartar la mirada.
           </p>
-        </div>
-      </section>
-
-      {/* Lejos */}
-      <section className="section" id="lejos" aria-labelledby="lejos-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="lejos-title">Prueba ahora. Veinte segundos.</h2>
-            <p className="muted">Busca la ventana más cercana o el fondo de la habitación. Mientras miras, aquí se desenfoca lo de cerca.</p>
-          </div>
-          <FocusDemo text="Cada 20 minutos, mira algo a unos 6 metros durante al menos 20 segundos. Es la regla 20-20-20." />
-        </div>
-      </section>
-
-      {/* Lo que sabemos */}
-      <section className="section" aria-labelledby="sabemos-title">
-        <div className="wrap">
-          <h2 id="sabemos-title" className="visually-hidden">Qué dicen los estudios</h2>
-          <div className="two">
-            <div>
-              <h3>Lo que sabemos</h3>
-              <p>
-                Con recordatorios 20-20-20 durante dos semanas, las molestias bajaron<Cite k="talens" />. Con
-                pausas cada 10 minutos o cuando cada uno quería, hubo menos irritación que sin pausas<Cite k="redondo" />.
-              </p>
-            </div>
-            <div>
-              <h3>Lo que no está claro</h3>
-              <p>
-                En otro estudio, pausas de 20 segundos no cambiaron los síntomas<Cite k="johnson" />. Los números
-                20-20-20 son una regla fácil de recordar, no una dosis comprobada. Por eso en Breaksy los tiempos se cambian.
-              </p>
-            </div>
-          </div>
           <p className="more-link"><Link to="/por-que-descansar">Leer todo sobre la vista y las pausas<Icon name="arrow" /></Link></p>
         </div>
       </section>

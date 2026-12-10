@@ -2,20 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import { characterSVG, STATE_LABEL, type AppState, type CharSet } from "../lib/characters";
 import { useReducedMotion } from "../lib/useReducedMotion";
 
-const SET_NAME: Record<CharSet, string> = { gato: "Gato", planta: "Planta", garabato: "Garabato" };
+const SET_NAME: Record<CharSet, string> = { gato: "Gato" };
 
 interface Props {
   set?: CharSet;
   state: AppState;
-  /** Imagen propia (URL de objeto local). Sustituye al dibujo. */
+  /** Imagen que sustituye al dibujo (la del visitante o un boceto). */
   image?: string | null;
+  /** Nombre accesible de la imagen; por defecto «Tu imagen». */
+  imageName?: string;
   className?: string;
   /** Sin nombre accesible cuando el texto de al lado ya lo describe. */
   decorative?: boolean;
 }
 
 /** Personaje con fundido y 2 px de desenfoque al cambiar de estado. */
-export function Character({ set = "gato", state, image, className, decorative }: Props) {
+export function Character({ set = "gato", state, image, imageName = "Tu imagen", className, decorative }: Props) {
   const reduced = useReducedMotion();
   const key = `${image ?? set}|${state}`;
   const [shown, setShown] = useState({ key, set, state, image });
@@ -34,7 +36,7 @@ export function Character({ set = "gato", state, image, className, decorative }:
     return () => window.clearTimeout(timer.current);
   }, [key, set, state, image, reduced, shown.key]);
 
-  const label = `${shown.image ? "Tu imagen" : SET_NAME[shown.set]}: ${STATE_LABEL[shown.state].toLowerCase()}`;
+  const label = `${shown.image ? imageName : SET_NAME[shown.set]}: ${STATE_LABEL[shown.state].toLowerCase()}`;
   const a11y = decorative ? { "aria-hidden": true } : { role: "img", "aria-label": label };
 
   return (
