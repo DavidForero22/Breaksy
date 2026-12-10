@@ -1,0 +1,37 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--line) * 2); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/var(--line) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--border-strong) var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+::selection { background: var(--accent); color: var(--on-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: var(--border-strong); }
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+img { max-width: 100%; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+button { font: inherit; color: inherit; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -64px; z-index: 50;
+  background: var(--ink); color: var(--on-ink); padding: 0 16px; line-height: 48px; text-decoration: none; font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+
+.ico { width: 1.15em; height: 1.15em; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* El personaje: línea negra sobre relleno blanco (las imágenes de la app). */
+.char { display: block; filter: var(--char-filter); user-select: none; -webkit-user-drag: none; }

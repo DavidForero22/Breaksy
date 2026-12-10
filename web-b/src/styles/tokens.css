@@ -1,0 +1,47 @@
+/* Diseño B «Mirar lejos». Oscuro primero: una ventana al atardecer. */
+:root {
+  --bg: #12161D;        /* Noche */
+  --surface: #1A2029;   /* Cristal */
+  --line: #29313D;
+  --far1: #2A3442;      /* Lejanía, del plano más cercano al más lejano */
+  --far2: #36414F;
+  --far3: #465264;
+  --muted: #93A4B6;     /* Bruma */
+  --ink: #EEE8DC;       /* Papel */
+  --acc: #F2A65A;       /* Horizonte: acción y línea */
+  --acc-ink: #1A1206;
+  --acc-text: #F2A65A;  /* enlaces y números sobre fondo */
+  --blush: #E07A63;     /* Rubor: avisos */
+  --sky-low: color-mix(in srgb, var(--acc) 22%, var(--bg));
+  --shadow: 0 14px 36px rgb(0 0 0 / .4);
+
+  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Figtree Variable", "Figtree", system-ui, sans-serif;
+  --hand: "Patrick Hand", "Comic Sans MS", cursive;
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-io: cubic-bezier(.77, 0, .175, 1);
+
+  --gutter: clamp(20px, 5vw, 64px);
+  --max: 1200px;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  /* Amanecer */
+  --bg: #EEF1F3;
+  --surface: #E3E8EC;
+  --line: #C9D1D8;
+  --far1: #C3CDD6;
+  --far2: #AFBBC6;
+  --far3: #98A6B3;
+  --muted: #4F5D6C;
+  --ink: #151A22;
+  --acc: #B4570E;
+  --acc-ink: #FFF8F0;
+  --acc-text: #9C4A08;
+  --blush: #B5432C;
+  --sky-low: color-mix(in srgb, #F2A65A 30%, var(--bg));
+  --shadow: 0 14px 36px rgb(21 26 34 / .14);
+  color-scheme: light;
+}

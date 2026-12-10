@@ -1,0 +1,196 @@
+/* =========================================================
+   La libreta: margen rojo + rayado. Todo cae sobre la línea de 32 px.
+   ========================================================= */
+.notebook {
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right,
+      transparent calc(var(--mcol) - 1px),
+      var(--margin) calc(var(--mcol) - 1px), var(--margin) calc(var(--mcol) + 1px),
+      transparent calc(var(--mcol) + 1px)),
+    repeating-linear-gradient(to bottom,
+      transparent 0 calc(var(--line) - 1px),
+      var(--rule) calc(var(--line) - 1px) var(--line));
+  display: flex;
+  flex-direction: column;
+}
+
+.notebook > main { flex: 1; }
+
+.row { display: grid; grid-template-columns: var(--mcol) minmax(0, 1fr); }
+.row > .m {
+  padding: 0 24px 0 20px; text-align: right;
+  font: 400 19px/var(--line) var(--font-hand); color: var(--accent);
+}
+.row > .c { padding: 0 48px 0 32px; max-width: calc(68ch + 80px); min-width: 0; }
+.row > .c.wide { max-width: none; }
+.row > .r { display: none; }
+
+.notebook p { margin: 0 0 var(--line); }
+.notebook ol, .notebook ul { margin: 0 0 var(--line); padding-left: 22px; }
+.notebook li { line-height: var(--line); }
+
+.note { display: block; }
+.inline-note { display: none; font: 400 19px/var(--line) var(--font-hand); color: var(--accent); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- Cabecera: separadores de archivador ---------- */
+.site-head { margin-bottom: var(--line); }
+.site-head > .row { height: calc(var(--line) * 2); background: var(--paper-2); border-bottom: 1px solid var(--border-strong); }
+.site-head .m { display: flex; justify-content: flex-end; align-items: center; }
+.site-head .c { display: flex; align-items: flex-end; gap: 16px; padding-left: 24px; padding-right: 24px; }
+.wordmark {
+  font: 800 26px/var(--line) var(--font-display); letter-spacing: -0.02em;
+  color: var(--ink); text-decoration: none;
+}
+.wordmark:hover { color: var(--accent); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand .char { width: 40px; height: 40px; }
+.site-head .wm-mobile { display: none; }
+.tabs { display: flex; gap: 4px; align-self: flex-end; margin-bottom: -1px; }
+.tabs a {
+  padding: 0 20px; height: 42px; display: flex; align-items: center; white-space: nowrap;
+  border: 1px solid var(--border); border-bottom: 0; border-radius: 10px 10px 0 0;
+  font: 600 16px var(--font-body); color: var(--muted); text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.tabs a:hover { background: var(--hover); color: var(--ink); }
+/* la pestaña abierta se funde con la hoja */
+.tabs a[aria-current="page"] { height: 45px; background: var(--paper); color: var(--ink); border: 2px solid var(--accent); border-bottom: 0; }
+.tools { display: flex; gap: 12px; align-items: center; align-self: center; margin-left: auto; }
+
+.pill-pick { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--paper); }
+.pill-pick button {
+  display: grid; place-items: center; height: 28px; min-width: 32px; padding: 0 6px;
+  background: none; border: 0; border-radius: 999px; cursor: pointer;
+  color: var(--muted); font: 700 13px var(--font-body);
+  transition: background-color .15s ease, color .15s ease;
+}
+.pill-pick button:hover:enabled { background: var(--hover); color: var(--ink); }
+.pill-pick button[aria-pressed="true"], .pill-pick button[aria-pressed="true"]:hover { background: var(--ink); color: var(--on-ink); }
+.pill-pick button:disabled { cursor: default; opacity: .55; }
+
+.menu-btn {
+  display: none; place-items: center; width: 36px; height: 36px; padding: 0;
+  background: var(--paper); border: 1px solid var(--ink); border-radius: 6px; color: var(--ink); cursor: pointer;
+}
+.menu-btn:hover { background: var(--hover); }
+.menu-panel { display: none; }
+
+/* Entre tablet y escritorio estrecho las pestañas no caben. */
+@media (max-width: 960px) {
+  .tabs { display: none; }
+  .site-head .c { align-items: center; }
+  .menu-btn { display: grid; }
+  .menu-panel.open { display: flex; flex-direction: column; padding: 8px 16px 16px calc(var(--mcol) + 16px); background: var(--paper); border-bottom: 1px solid var(--border-strong); }
+  .menu-panel a { font: 700 22px/calc(var(--line) * 1.5) var(--font-display); text-decoration: none; }
+  .menu-panel a[aria-current="page"] { color: var(--accent); }
+}
+
+/* ---------- Titulares ---------- */
+.notebook h1 {
+  font: 800 clamp(40px, 5vw, 76px)/calc(var(--line) * 2) var(--font-display);
+  letter-spacing: -0.035em; margin: 0 0 var(--line); max-width: 15ch;
+}
+.notebook h2 {
+  font: 700 32px/calc(var(--line) * 2) var(--font-display);
+  letter-spacing: -0.02em; margin: var(--line) 0 0;
+}
+.notebook h3 { font: 700 20px/var(--line) var(--font-display); margin: 0; }
+.row > .c > h2:first-child { margin-top: 0; }
+section.row, section > .row:first-child { margin-top: var(--line); }
+.u { position: relative; white-space: nowrap; }
+.u svg {
+  position: absolute; left: -2%; width: 104%; bottom: -0.12em; height: .32em;
+  stroke: var(--accent); fill: none; stroke-width: 3; stroke-linecap: round; overflow: visible;
+}
+.lead { font-size: 20px; max-width: 52ch; }
+
+/* ---------- Acciones ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; min-height: calc(var(--line) * 2); }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; height: calc(var(--line) * 1.5);
+  padding: 0 22px; background: var(--ink); color: var(--on-ink); text-decoration: none;
+  font: 700 17px/1 var(--font-body); border-radius: 4px; white-space: nowrap;
+  transition: background-color .15s ease, transform .1s ease;
+}
+.btn:hover { background: var(--ink-hover); }
+.btn:active { transform: translateY(1px); }
+.meta { color: var(--muted); font-size: 15px; }
+.strong-link { font-weight: 600; text-decoration-color: var(--ink); }
+
+/* ---------- Pasos del ciclo ---------- */
+.notebook .steps { list-style: none; margin: 0; padding: 0; }
+.notebook .steps > li { line-height: inherit; }
+.page-index a { display: block; text-decoration: none; color: var(--accent); }
+.page-index a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.step-row { min-height: calc(var(--line) * 3); }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 24px; align-items: start; }
+.step p { margin: 0; }
+.step .char { width: 96px; height: 96px; }
+.step .inline-note { display: none; }
+
+/* ---------- Niveles ---------- */
+.levels { margin: 0; }
+.levels dt { font: 700 20px/var(--line) var(--font-display); }
+.levels dd { margin: 0 0 var(--line); color: var(--muted); }
+.levels .pick { color: var(--accent); font: 400 19px/var(--line) var(--font-hand); margin-left: 8px; }
+
+/* ---------- Código ---------- */
+.notebook pre {
+  margin: 0 0 var(--line); padding: 0 16px; background: var(--paper-2);
+  outline: 1px solid var(--border); outline-offset: -1px; /* sin borde: no rompe el rayado */
+  font: 400 15px/var(--line) var(--font-mono); overflow-x: auto;
+}
+.notebook code { font: 400 .9em var(--font-mono); background: var(--paper-2); padding: 1px 5px; border-radius: 3px; }
+.notebook pre code { background: none; padding: 0; font-size: 15px; }
+
+/* ---------- Versiones ---------- */
+.ver { font: 700 20px/var(--line) var(--font-display); }
+.ver small { font: 500 15px var(--font-body); color: var(--muted); margin-left: 8px; }
+
+/* ---------- Pie: hoja perforada sobre la mesa ---------- */
+.site-foot { margin-top: calc(var(--line) * 2); background: var(--desk); }
+.perforation {
+  height: 20px;
+  background: radial-gradient(circle at 12px 10px, var(--desk) 0 5px, transparent 5.5px) 0 0 / 24px 20px var(--paper);
+  border-bottom: 1px dashed var(--border-strong);
+}
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 28px 32px 32px; font-weight: 600; font-size: 16px; }
+.foot-in a:not(.wordmark) { text-decoration: none; }
+.foot-in a:not(.wordmark):hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+/* ---------- 404 ---------- */
+.lost .char { width: 128px; height: 128px; }
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+/* =========================================================
+   Móvil: el margen se queda en una franja; las notas pasan al texto.
+   ========================================================= */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .row > .m { display: none; }
+  .row > .c { grid-column: 2; padding: 0 16px; }
+  .inline-note, .step .inline-note { display: block; }
+  .site-head .wm-mobile { display: inline-flex; }
+  .site-head .c { padding: 0 10px; gap: 8px; }
+  .site-head .brand { gap: 6px; font-size: 22px; }
+  .site-head .brand .char { width: 30px; height: 30px; }
+  .tools { gap: 6px; }
+  .pill-pick { padding: 2px; gap: 0; }
+  .pill-pick button { min-width: 28px; padding: 0 4px; }
+  .menu-btn { width: 34px; height: 34px; }
+  .menu-panel.open { padding-left: 50px; }
+  .foot-in { padding: 20px 20px 28px; gap: 8px 24px; }
+  .foot-in .wordmark { width: 100%; }
+  .notebook h1 { font-size: 40px; line-height: calc(var(--line) * 1.5); }
+  .notebook h2 { font-size: 26px; }
+  .lead { font-size: 18px; }
+  .step { grid-template-columns: minmax(0, 1fr) 64px; gap: 12px; }
+  .step .char { width: 64px; height: 64px; }
+}
+@media (max-width: 370px) {
+  .site-head .brand .char { display: none; }
+}

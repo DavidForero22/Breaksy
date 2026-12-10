@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaksy · Propuestas de rediseño</title>
+<meta name="description" content="Análisis, investigación y tres direcciones artísticas para la web pública de Breaksy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* ───────── Marco del documento (neutro, familia Cuaderno, oscuro por defecto) ───────── */
+:root{
+  --bg:#1A1917; --surface:#23211E; --surface-2:#2B2925; --ink:#F1ECE2; --muted:#B3AC9F; --line:#3B3732; --accent:#F07B64; --link:#9DBBEA;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif; --hand:"Patrick Hand",cursive;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F6F1E6; --surface:#FFFDF8; --surface-2:#EFE8DA; --ink:#1C1B19; --muted:#5F5A52; --line:#DCD2C0; --accent:#B8371F; --link:#2F5FA7;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:650;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.tnum{font-variant-numeric:tabular-nums}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:99}
+.skip:focus{left:8px}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:18px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400}
+@media (max-width:600px){.brand span{display:none}}
+.toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.toc::-webkit-scrollbar{display:none}
+.toc a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap;transition:color .15s ease,background-color .15s ease}
+.toc a:hover{color:var(--ink);background:var(--surface)}
+.toc a[aria-current="true"]{color:var(--ink);background:var(--surface-2)}
+.theme{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px var(--body);padding:6px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .15s}
+.theme:hover{background:var(--surface)}
+.theme:active{transform:scale(.97)}
+
+/* secciones del documento */
+.doc-sec{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.doc-sec > .wrap > h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+.lede{font-size:19px;color:var(--muted);max-width:68ch}
+.lede strong{color:var(--ink);font-weight:600}
+.cols{display:grid;gap:40px;margin-top:40px}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+.cols h3{font-size:20px;margin-bottom:10px}
+.prose p+p{margin-top:12px}
+.prose{max-width:68ch}
+.prose ul{margin:10px 0 0;padding-left:20px}
+.prose li+li{margin-top:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+.intro{padding:96px 0 80px;border-bottom:1px solid var(--line)}
+.intro h1{font-size:clamp(40px,7vw,84px);font-weight:700;letter-spacing:-.035em;max-width:14ch}
+.intro .lede{margin-top:24px}
+.answers{margin-top:48px;display:grid;gap:0;border-top:1px solid var(--line)}
+.answers div{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.answers dt{color:var(--muted);font-size:14px}
+.answers dd{margin:0;font-weight:500}
+@media (max-width:600px){.answers div{grid-template-columns:1fr;gap:4px}}
+
+/* tablas */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:24px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.tbl th{font-weight:600;color:var(--muted);font-size:13px}
+.tbl td:first-child{font-weight:600}
+.scroll-x{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.ok{color:#8FCB9B;border-color:#4C6B53}
+.tag.dev{color:#E8B44A;border-color:#6E5A2C}
+.tag.fut{color:var(--muted)}
+:root[data-theme="light"] .tag.ok{color:#2E6B3E;border-color:#A9C9B0}
+:root[data-theme="light"] .tag.dev{color:#835C08;border-color:#E0C98F}
+
+/* referencias visuales */
+.refs{margin-top:40px;border-top:1px solid var(--line)}
+.ref{display:grid;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.ref{grid-template-columns:220px 1fr 1fr 1fr}}
+.ref h3{font-size:18px}
+.ref h3 a{color:var(--ink);text-decoration:none}
+.ref h3 a:hover{text-decoration:underline}
+.ref .url{font-size:13px;color:var(--muted);word-break:break-all}
+.ref b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.ref p{font-size:15px}
+
+/* ciencia */
+.claims{margin-top:32px;display:grid;gap:0;border-top:1px solid var(--line)}
+.claim{display:grid;gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.claim{grid-template-columns:1.2fr 1fr .9fr}}
+.claim .src{font-size:14px;color:var(--muted)}
+.claim .kind{font-size:13px}
+.biblio{margin-top:24px;padding-left:0;list-style:none;counter-reset:b}
+.biblio li{padding:10px 0 10px 40px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.biblio li::before{counter-increment:b;content:counter(b);position:absolute;left:0;top:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.note-box{margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:8px;max-width:76ch}
+.note-box h3{font-size:17px;margin-bottom:6px}
+
+/* ───────── Placas de propuesta: cada una con su propio mundo ───────── */
+.plate{--p-bg:#111;--p-surface:#1b1b1b;--p-ink:#eee;--p-muted:#aaa;--p-line:#333;--p-acc:#f80;--p-acc-ink:#111;--p-acc2:#0af;
+  --p-display:var(--display);--p-body:var(--body);--p-radius:6px;
+  background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);padding:96px 0 88px;border-bottom:1px solid var(--line)}
+.plate ::selection{background:var(--p-acc);color:var(--p-acc-ink)}
+.plate a{color:var(--p-acc2)}
+.plate :focus-visible{outline-color:var(--p-acc)}
+.plate h2,.plate h3,.plate h4{font-family:var(--p-display)}
+.plate-head{display:grid;gap:24px}
+@media (min-width:960px){.plate-head{grid-template-columns:1.1fr 1fr;align-items:end}}
+.plate-head h2{font-size:clamp(40px,6vw,76px)}
+.plate-head .sum{color:var(--p-muted);font-size:18px;max-width:56ch}
+.plate-head .sum strong{color:var(--p-ink);font-weight:600}
+.blk{margin-top:72px}
+.blk > h3{font-size:24px;margin-bottom:8px}
+.blk > .sub{color:var(--p-muted);max-width:64ch;margin-bottom:28px}
+.p-muted{color:var(--p-muted)}
+.facts{display:grid;gap:0;border-top:1px solid var(--p-line)}
+.facts > div{display:grid;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--p-line)}
+@media (min-width:760px){.facts > div{grid-template-columns:200px 1fr}}
+.facts dt{color:var(--p-muted);font-size:14px}
+.facts dd{margin:0}
+
+/* paleta */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--p-line);border-radius:10px;overflow:hidden}
+.sw{padding:14px 14px 12px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:13px}
+.sw b{font-size:15px;font-weight:600}
+.sw code{font-family:ui-monospace,Consolas,monospace;font-size:12px;opacity:.85}
+
+/* tipografía */
+.type-spec{display:grid;gap:28px}
+@media (min-width:900px){.type-spec{grid-template-columns:1.3fr 1fr}}
+.spec-row{border-top:1px solid var(--p-line);padding-top:12px}
+.spec-row small{display:block;color:var(--p-muted);font-size:13px;margin-bottom:6px;font-family:var(--body)}
+
+/* componentes genéricos dentro de placas */
+.row-c{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{appearance:none;cursor:pointer;font:600 16px/1 var(--p-body);padding:14px 20px;border-radius:var(--p-radius);border:1px solid transparent;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.plate .btn-p{background:var(--p-acc);color:var(--p-acc-ink)}
+.plate .btn-s{background:transparent;color:var(--p-ink);border-color:var(--p-line)}
+@media (hover:hover){.btn-s:hover{border-color:var(--p-muted)}}
+.btn svg{width:18px;height:18px}
+.comp-grid{display:grid;gap:28px}
+@media (min-width:900px){.comp-grid{grid-template-columns:1fr 1fr}}
+.comp-cell{border-top:1px solid var(--p-line);padding-top:14px}
+.comp-cell > small{display:block;color:var(--p-muted);font-size:13px;margin-bottom:14px;font-family:var(--body)}
+
+/* maquetas escaladas */
+.mocks{display:grid;gap:24px;align-items:start}
+@media (min-width:900px){.mocks{grid-template-columns:1fr 260px}}
+.mock{position:relative;width:100%;overflow:hidden;border:1px solid var(--p-line);border-radius:10px;background:var(--p-bg)}
+.mock.d{aspect-ratio:1200/760}
+.mock.m{aspect-ratio:390/800;max-width:260px;justify-self:center}
+.canvas{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--s,.5))}
+.mock.d .canvas{width:1200px;height:760px}
+.mock.m .canvas{width:390px;height:800px}
+.mock-cap{font-size:13px;color:var(--p-muted);margin-top:8px}
+
+/* recorrido */
+.route{list-style:none;padding:0;margin:0;border-top:1px solid var(--p-line)}
+.route li{display:grid;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--p-line)}
+@media (min-width:760px){.route li{grid-template-columns:220px 1fr}}
+.route b{font-family:var(--p-display);font-weight:600}
+
+/* listas de movimiento y pros/contras */
+.motion{display:grid;gap:0;border-top:1px solid var(--p-line)}
+.motion div{display:grid;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--p-line)}
+@media (min-width:760px){.motion div{grid-template-columns:220px 1fr 190px}}
+.motion code{font-size:12px;color:var(--p-muted);font-family:ui-monospace,Consolas,monospace}
+.pc{display:grid;gap:32px;margin-top:16px}
+@media (min-width:860px){.pc{grid-template-columns:1fr 1fr}}
+.pc h4{font-size:18px;margin-bottom:8px}
+.pc ul{margin:0;padding-left:18px}
+.pc li+li{margin-top:6px}
+
+/* demo genérica */
+.demo{border:1px solid var(--p-line);border-radius:12px;padding:28px;background:var(--p-surface)}
+@media (max-width:600px){.demo{padding:18px}}
+.cite{max-width:100%;text-align:left;font:inherit;font-size:.92em;background:none;border:0;padding:0;color:var(--p-acc2);cursor:pointer;text-decoration:underline dotted;text-underline-offset:.2em}
+.char{width:100%;height:100%;display:block;color:var(--p-ink)}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.state{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--p-muted)}
+.state .slot{width:100%;aspect-ratio:120/140;display:grid;place-items:center}
+.state .slot img{width:100%;height:100%;object-fit:contain}
+.sounds{display:flex;flex-wrap:wrap;gap:8px}
+.snd{appearance:none;cursor:pointer;font:500 14px var(--p-body);display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--p-radius);border:1px solid var(--p-line);background:transparent;color:var(--p-ink);transition:transform .16s var(--ease-out),border-color .15s}
+.snd:active{transform:scale(.97)}
+.snd svg{width:14px;height:14px}
+.snd.playing{border-color:var(--p-acc)}
+.file-in{font-size:13px;color:var(--p-muted)}
+.file-in input{font:inherit;color:inherit;max-width:100%}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ════════ A · CARTA DE AGUDEZA ════════ */
+.plate.a{--p-bg:#111416;--p-surface:#171B1E;--p-ink:#F2EFE6;--p-muted:#9AA2A8;--p-line:#2A3034;--p-acc:#F2EFE6;--p-acc-ink:#111416;--p-acc2:#E9B85C;
+  --red:#E0533F;--green:#4FA97A;--p-display:"Archivo",sans-serif;--p-body:"Atkinson Hyperlegible Next",sans-serif;--mono:"Atkinson Hyperlegible Mono",monospace;--p-radius:2px}
+:root[data-theme="light"] .plate.a{--p-bg:#F2EFE6;--p-surface:#E9E5DA;--p-ink:#121517;--p-muted:#545B60;--p-line:#CFCAC0;--p-acc:#121517;--p-acc-ink:#F2EFE6;--p-acc2:#8A5A00;--red:#B83423;--green:#24724A}
+.plate.a h2,.plate.a h3,.plate.a h4{font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+.plate.a .blk>h3{font-size:22px}
+.plate.a .cite{font-family:var(--mono);font-size:.85em;color:var(--p-acc2)}
+.chart{display:grid;gap:.18em;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 120;font-weight:800;text-transform:uppercase;line-height:1}
+.chart .ln{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:24px}
+.chart .ln span:last-child:not(:first-child){font:600 12px var(--mono);color:var(--p-muted);text-transform:none;letter-spacing:0}
+.chart .ln span:first-child{letter-spacing:.06em}
+.a-lens{display:flex;gap:14px;flex-wrap:wrap}
+.lens{appearance:none;cursor:pointer;width:118px;height:118px;border-radius:50%;border:2px solid var(--p-line);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--p-ink) 6%,transparent) 0 58%,transparent 59%);color:var(--p-ink);font:700 13px/1.2 var(--p-body);display:grid;place-items:center;text-align:center;padding:10px;transition:transform .16s var(--ease-out),border-color .2s,box-shadow .2s}
+.lens:active{transform:scale(.97)}
+.lens[aria-pressed="true"]{border-color:var(--p-ink);box-shadow:inset 0 3px 6px rgb(0 0 0 / .45)}
+.lens small{display:block;font-weight:400;color:var(--p-muted);font-size:11px;margin-top:2px}
+.a-screen{margin-top:20px;border:1px solid var(--p-line);padding:16px 18px;font-size:15px;display:grid;gap:6px;max-width:520px}
+.a-screen .kbd{font-family:var(--mono);font-size:13px}
+.kbd-state{display:inline-flex;align-items:center;gap:8px}
+.kbd-state i{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block}
+.kbd-state.lock i{background:var(--red)}
+.landolt{width:22px;height:22px}
+.a-demo-wrap{display:grid;gap:28px}
+@media (min-width:900px){.a-demo-wrap{grid-template-columns:1.2fr 1fr;align-items:center}}
+.a-demo-chart .ln span:first-child{transition:filter .9s var(--ease-io),opacity .9s var(--ease-io)}
+.a-demo-chart.far .ln span:first-child{filter:blur(var(--b,4px));opacity:.55}
+.ticks{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.ticks i{width:16px;height:16px;display:grid;place-items:center;transition:opacity .3s ease}
+.ticks i svg{width:16px;height:16px}
+.ticks i.gone{opacity:.15}
+.duo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--p-line)}
+.duo > div{padding:20px}
+.duo .r{background:color-mix(in srgb,var(--red) 16%,transparent)}
+.duo .g{background:color-mix(in srgb,var(--green) 16%,transparent)}
+.duo h4{font-size:15px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.duo ul{margin:0;padding-left:18px;font-size:15px}
+.duo li+li{margin-top:8px}
+@media (max-width:700px){.duo{grid-template-columns:1fr}}
+.ficha{margin-top:14px;border:1px solid var(--p-line);font-size:14px}
+.ficha div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--p-line)}
+.ficha div:last-child{border-bottom:0}
+.ficha dt,.ficha dd{margin:0;padding:8px 12px}
+.ficha dt{color:var(--p-muted);font-family:var(--mono);font-size:12px}
+.ev{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--mono)}
+.ev svg{width:var(--sz,14px);height:var(--sz,14px)}
+.frame-trial{display:grid;gap:28px}
+@media (min-width:900px){.frame-trial{grid-template-columns:280px 1fr}}
+.trial{position:relative;aspect-ratio:1;margin:24px;max-width:260px;justify-self:center;width:calc(100% - 48px);border-radius:50%;border:10px solid var(--p-line);display:grid;place-items:center;padding:36px}
+.trial::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px dashed var(--p-line)}
+.set-picker{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.set-btn{appearance:none;cursor:pointer;font:600 14px var(--p-body);padding:9px 14px;border-radius:var(--p-radius);border:1px solid var(--p-line);background:transparent;color:var(--p-ink);transition:transform .16s var(--ease-out),background-color .2s,color .2s}
+.set-btn:active{transform:scale(.97)}
+.set-btn[aria-pressed="true"]{background:var(--p-ink);color:var(--p-bg)}
+
+/* ════════ B · MIRAR LEJOS ════════ */
+.plate.b{--p-bg:#12161D;--p-surface:#1A2029;--p-ink:#EEE8DC;--p-muted:#93A4B6;--p-line:#29313D;--p-acc:#F2A65A;--p-acc-ink:#1A1206;--p-acc2:#F2A65A;--blush:#E07A63;--far1:#2A3442;--far2:#36414F;--far3:#465264;
+  --p-display:"Bricolage Grotesque",sans-serif;--p-body:"Figtree",sans-serif;--p-radius:999px}
+:root[data-theme="light"] .plate.b{--p-bg:#EEF1F3;--p-surface:#E3E8EC;--p-ink:#151A22;--p-muted:#4F5D6C;--p-line:#C9D1D8;--p-acc:#B4570E;--p-acc-ink:#FFF8F0;--p-acc2:#9C4A08;--blush:#B5432C;--far1:#C3CDD6;--far2:#AFBBC6;--far3:#98A6B3}
+.plate.b h2,.plate.b h3{font-weight:300;font-variation-settings:"opsz" 96;letter-spacing:-.035em}
+.plate.b .blk>h3{font-size:30px}
+.plate.b h4{font-weight:500}
+.horizon-svg{display:block;width:100%;height:auto}
+.hz-line{stroke:var(--p-acc);stroke-width:1.5}
+.b-demo{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--p-line);aspect-ratio:16/9;background:var(--p-bg)}
+@media (max-width:700px){.b-demo{aspect-ratio:4/5}.b-near{width:auto;right:6%}}
+.b-far{position:absolute;inset:0;transition:filter 1s var(--ease-io)}
+.b-near{position:absolute;left:6%;bottom:8%;width:min(52%,420px);background:var(--p-surface);border:1px solid var(--p-line);border-radius:12px;padding:18px 20px;transition:filter 1s var(--ease-io),opacity 1s var(--ease-io)}
+.b-near p{font-size:15px}
+.b-near .bar{height:8px;border-radius:4px;background:var(--p-line);margin-top:8px}
+.b-demo[data-focus="near"] .b-far{filter:blur(6px)}
+.b-demo[data-focus="far"] .b-near{filter:blur(5px);opacity:.6}
+.b-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+.b-timer{font-variant-numeric:tabular-nums;color:var(--p-muted);font-size:15px}
+.b-tags{position:absolute;right:5%;top:8%;font-size:13px;color:var(--p-muted);text-align:right;display:grid;gap:4px}
+.dist{font-variant-numeric:tabular-nums}
+.timeline{position:relative;padding-top:40px}
+.timeline svg{position:absolute;left:0;right:0;top:56px;width:100%;height:2px;overflow:visible}
+.tl-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tl-steps li{padding-top:34px;position:relative;font-size:14px}
+.tl-steps li::before{content:"";position:absolute;top:10px;left:0;width:9px;height:9px;border-radius:50%;background:var(--p-bg);border:1.5px solid var(--p-acc)}
+.tl-steps b{display:block;font-variant-numeric:tabular-nums;color:var(--p-acc);font-weight:600;margin-bottom:4px}
+.tl-steps span{color:var(--p-muted)}
+@media (max-width:860px){.tl-steps{grid-template-columns:1fr 1fr}.timeline svg{display:none}}
+.seg{display:inline-flex;border:1px solid var(--p-line);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{appearance:none;cursor:pointer;border:0;background:transparent;color:var(--p-muted);font:500 15px var(--p-body);padding:9px 16px;border-radius:999px;transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-pressed="true"]{background:var(--p-ink);color:var(--p-bg)}
+.lvl-out{margin-top:14px;color:var(--p-ink);font-size:16px;min-height:2.6em}
+.sill{display:grid;gap:32px}
+@media (min-width:900px){.sill{grid-template-columns:320px 1fr}}
+.sill-frame{position:relative;border:1px solid var(--p-line);border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(var(--p-bg),var(--p-bg))}
+.sill-frame .horizon-svg{position:absolute;left:0;right:0;top:18%;filter:blur(3px);opacity:.9}
+.sill-frame .ledge{position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--p-surface);border-top:1px solid var(--p-line)}
+.sill-frame .who{position:absolute;left:50%;bottom:14%;width:46%;transform:translateX(-50%);aspect-ratio:120/140}
+.sill-frame .who > *{transition:opacity .2s ease,filter .2s ease}
+.sill-frame .who.swap > *{opacity:0;filter:blur(2px)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.ba > div{border:1px solid var(--p-line);border-radius:12px;padding:14px;font-size:14px}
+.ba .slot{aspect-ratio:120/140;max-width:110px;margin:8px auto 0}
+.four{display:grid;gap:0;border-top:1px solid var(--p-line)}
+@media (min-width:900px){.four{grid-template-columns:repeat(4,1fr)}.four > div{border-right:1px solid var(--p-line);padding-right:22px}.four > div+div{padding-left:22px}.four > div:last-child{border-right:0}}
+.four > div{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--p-line)}
+@media (min-width:900px){.four > div{border-bottom:0}}
+.four h4{font-size:19px;margin-bottom:8px}
+.four p{font-size:15px;color:var(--p-muted)}
+.four p+p{margin-top:8px}
+.four .fix{color:var(--p-ink)}
+sup.fn{font-size:.7em;line-height:0}
+sup.fn button{appearance:none;border:0;background:none;color:var(--p-acc);font:600 1em var(--p-body);cursor:pointer;padding:0 1px}
+.pop{position:absolute;z-index:20;width:min(340px,calc(100vw - 32px));background:var(--p-surface);border:1px solid var(--p-line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 12px 32px rgb(0 0 0 / .35);transform-origin:var(--ox,0) 0;transition:opacity .16s var(--ease-out),transform .16s var(--ease-out)}
+.pop[hidden]{display:block;opacity:0;transform:scale(.96);pointer-events:none;visibility:hidden}
+.pop b{display:block;margin-bottom:4px}
+.pop p{color:var(--p-muted)}
+.pop a{display:inline-block;margin-top:8px}
+.b-quote{font-family:var(--p-display);font-weight:300;font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.02em;max-width:30ch}
+
+/* ════════ C · LA AGENDA DEL DÍA ════════ */
+.plate.c{--p-bg:#1A1917;--p-surface:#23211E;--p-ink:#F1ECE2;--p-muted:#B3AC9F;--p-line:#3B3732;--p-acc:#F07B64;--p-acc-ink:#23211E;--p-acc2:#9DBBEA;--grid:#34393F;
+  --p-display:"Bricolage Grotesque",sans-serif;--p-body:"Figtree",sans-serif;--p-radius:8px}
+:root[data-theme="light"] .plate.c{--p-bg:#E4DCCB;--p-surface:#FFFDF8;--p-ink:#1C1B19;--p-muted:#5F5A52;--p-line:#DCD2C0;--p-acc:#C23B27;--p-acc-ink:#FFFDF8;--p-acc2:#2F5FA7;--grid:#C6D3E0}
+.plate.c h2,.plate.c h3{font-weight:700;font-variation-settings:"opsz" 40;letter-spacing:-.025em}
+.hand{font-family:var(--hand);font-size:20px;line-height:1.2;color:var(--p-acc)}
+.page{background:var(--p-surface);border:1px solid var(--p-line);border-radius:10px;position:relative;
+  background-image:radial-gradient(circle,var(--grid) 1px,transparent 1.4px);background-size:20px 20px;background-position:10px 10px}
+.c-day{display:grid;grid-template-columns:64px 1fr;font-size:14px}
+.c-day .h{color:var(--p-muted);font-variant-numeric:tabular-nums;padding:6px 10px 0 0;text-align:right;border-right:2px solid var(--p-acc)}
+.c-day .cells{display:flex;gap:4px;padding:8px 0 8px 12px;flex-wrap:wrap;align-items:center;min-height:36px}
+.c-day .w{height:16px;border-radius:3px;background:var(--p-ink);opacity:.85}
+.c-day .r{height:16px;width:6px;border-radius:3px;background:var(--p-acc)}
+.c-sum{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px}
+.c-sum b{display:block;font-family:var(--p-display);font-size:30px;font-variant-numeric:tabular-nums;font-weight:700}
+.c-sum span{font-size:13px;color:var(--p-muted)}
+.range{display:grid;gap:6px;flex:1 1 200px;max-width:320px}
+.range label{font-size:14px;display:flex;justify-content:space-between}
+.range input{accent-color:var(--p-acc);width:100%}
+.tabs-c{display:flex;gap:4px;border-bottom:1px solid var(--p-line);flex-wrap:wrap}
+.tabs-c button{appearance:none;cursor:pointer;border:1px solid var(--p-line);border-bottom:0;background:var(--p-bg);color:var(--p-muted);font:600 14px var(--p-body);padding:10px 16px;border-radius:8px 8px 0 0;transform:translateY(1px);transition:color .2s,background-color .2s}
+.tabs-c button[aria-pressed="true"]{background:var(--p-surface);color:var(--p-ink)}
+.tab-panel{background:var(--p-surface);border:1px solid var(--p-line);border-top:0;padding:18px 20px;border-radius:0 0 8px 8px;min-height:84px}
+.stickers{display:grid;gap:28px}
+@media (min-width:900px){.stickers{grid-template-columns:1fr 1.3fr}}
+.sheet{display:flex;flex-wrap:wrap;gap:14px;padding:18px}
+.stk{appearance:none;cursor:pointer;width:92px;aspect-ratio:120/140;border-radius:14px;border:2px dashed transparent;background:var(--p-bg);padding:6px;transition:transform .2s var(--ease-out),border-color .2s}
+.stk:active{transform:scale(.96)}
+.stk[aria-pressed="true"]{border-color:var(--p-acc)}
+.margin-note{position:relative;padding-left:150px;min-height:60px}
+.margin-note .hand{position:absolute;left:0;top:0;width:130px;font-size:17px}
+@media (max-width:700px){.margin-note{padding-left:0}.margin-note .hand{position:static;width:auto;display:block;margin-bottom:6px}}
+.idx{display:grid;gap:12px;margin-top:20px}
+@media (min-width:760px){.idx{grid-template-columns:1fr 1fr}}
+.idx div{background:var(--p-surface);border:1px solid var(--p-line);border-radius:6px;padding:14px 16px;font-size:14px}
+.idx b{display:block;margin-bottom:4px;font-family:var(--p-display)}
+.now-line{position:absolute;left:64px;right:0;height:2px;background:var(--p-acc)}
+.now-line::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--p-acc)}
+
+/* ───────── Comparativa / recomendación ───────── */
+.score{display:inline-flex;gap:3px;vertical-align:middle}
+.score i{width:9px;height:9px;border-radius:50%;border:1px solid var(--muted)}
+.score i.on{background:var(--ink);border-color:var(--ink)}
+.declined{margin-top:40px;border-top:1px solid var(--line)}
+.declined div{display:grid;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media (min-width:860px){.declined div{grid-template-columns:240px 110px 1fr}}
+.reco{margin-top:32px;display:grid;gap:40px}
+@media (min-width:900px){.reco{grid-template-columns:1.2fr 1fr}}
+.reco h3{font-size:22px;margin-bottom:10px}
+.decisions{counter-reset:d;list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.decisions li{display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+.decisions li::before{counter-increment:d;content:counter(d);color:var(--muted);font-variant-numeric:tabular-nums}
+.decisions b{display:block;margin-bottom:4px}
+footer.doc-foot{padding:48px 0 64px;color:var(--muted);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#resumen">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Breaksy <span>· rediseño web</span></div>
+    <nav class="toc" aria-label="Secciones del documento">
+      <a href="#resumen">Resumen</a>
+      <a href="#proyecto">Proyecto</a>
+      <a href="#referencias">Referencias</a>
+      <a href="#ciencia">Ciencia</a>
+      <a href="#a">A · Carta</a>
+      <a href="#b">B · Mirar lejos</a>
+      <a href="#c">C · Agenda</a>
+      <a href="#comparar">Comparar</a>
+      <a href="#recomendacion">Recomendación</a>
+      <a href="#decisiones">Decisiones</a>
+      <a href="#fuentes">Fuentes</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-pressed="false">Tema claro</button>
+  </div>
+</header>
+
+<main>
+<!-- ═══════════ RESUMEN ═══════════ -->
+<section class="intro" id="resumen">
+  <div class="wrap">
+    <h1>Tres formas de contar por qué apartar la vista.</h1>
+    <p class="lede">Breaksy es una app para Windows que cuenta tu tiempo frente a la pantalla y, cuando toca descansar, <strong>avisa, insiste y, si hace falta, bloquea el teclado</strong> hasta que mires lejos. Este documento reúne el análisis de la web actual, la investigación visual y científica, y tres direcciones artísticas para rediseñarla. Nada de esto toca todavía <code>web/</code>.</p>
+    <dl class="answers" aria-label="Tus respuestas a la encuesta">
+      <div><dt>Relación con la app</dt><dd>Familia, no copia: el ADN Cuaderno se reinterpreta con libertad.</dd></div>
+      <div><dt>Personalidad</dt><dd>Calmada y cuidadosa.</dd></div>
+      <div><dt>Atrevimiento</dt><dd>Alto, con límites: 2–3 momentos interactivos fuertes, navegación clara.</dd></div>
+      <div><dt>Salud visual</dt><dd>Hilo conductor: la home va del problema a la solución y la evidencia se cuenta por el camino.</dd></div>
+      <div><dt>Restricciones fijas</dt><dd>Oscuro por defecto · solo español · sin los sprites del programa · personalización protagonista · citas verificables.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ═══════════ PROYECTO ═══════════ -->
+<section class="doc-sec" id="proyecto">
+  <div class="wrap">
+    <h2>Lo que hay hoy</h2>
+    <p class="lede">He leído <code>web/</code>, <code>PRODUCT.md</code>, la documentación en <code>docs/es</code> y el código de la app para separar lo que existe de lo que está por venir.</p>
+
+    <div class="scroll-x">
+    <table class="tbl">
+      <thead><tr><th>Funcionalidad</th><th>Estado</th><th>Qué se puede afirmar en la web</th></tr></thead>
+      <tbody>
+        <tr><td>Ciclo trabajo → aviso → bloqueo → descanso → espera</td><td><span class="tag ok">Implementada</span></td><td>20 min de trabajo, 1 min de aviso, 40 s de descanso por defecto; tras el descanso espera tu clic para no gastar tiempo si no estás.</td></tr>
+        <tr><td>Duraciones configurables</td><td><span class="tag ok">Implementada</span></td><td>Minutos de trabajo, minutos de aviso y segundos de descanso se cambian en Configuración → Aplicación.</td></tr>
+        <tr><td>Tres niveles de interrupción</td><td><span class="tag ok">Implementada</span></td><td>Ligero (solo avisos), Intermedio (bloquea el teclado, por defecto), Estricto (más un aviso central). El ratón nunca se bloquea.</td></tr>
+        <tr><td>«+5 minutos» una vez por ciclo</td><td><span class="tag ok">Implementada</span></td><td>Una sola prórroga; después, aviso serio y bloqueo definitivo.</td></tr>
+        <tr><td>Imágenes propias por estado</td><td><span class="tag ok">Implementada</span></td><td>10 estados, hasta 30 archivos por lista, PNG/JPG/GIF; si hay varios, elige uno al azar. Editor integrado o carpeta.</td></tr>
+        <tr><td>Sonidos propios por momento</td><td><span class="tag ok">Implementada</span></td><td>MP3/WAV en 17 momentos (empezar, avisos a 40 s y 20 s, bloqueos a 1 y 5 min, pausar…), silencio individual. Viene sin sonidos salvo la alarma.</td></tr>
+        <tr><td>Textos editables, temas claro/oscuro, inicio con Windows, actualizaciones automáticas</td><td><span class="tag ok">Implementada</span></td><td>Sí, todo documentado en la guía de usuario.</td></tr>
+        <tr><td>Logo definitivo, dominio, copy en inglés</td><td><span class="tag dev">Pendiente</span></td><td>No mostrar el icono morado actual como marca final.</td></tr>
+        <tr><td>Instalador firmado</td><td><span class="tag fut">No previsto</span></td><td>Hay que explicar el aviso de SmartScreen.</td></tr>
+        <tr><td>Licencia</td><td><span class="tag dev">Falta</span></td><td>El repositorio no tiene archivo LICENSE: hoy no se puede decir «código abierto», solo «código en GitHub».</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="cols">
+      <div class="prose">
+        <h3>La web actual</h3>
+        <p>Vite + React 19 + React Router, desplegada en Vercel. Tres zonas: <strong>Inicio</strong> (titular, descargas, ciclo con seis pasos ilustrados con los sprites, niveles, «Hazlo tuyo»), <strong>Saber más</strong> (problema, idea, regla 20-20-20, contribuir, historial desde <code>version.json</code>) y <strong>Documentación</strong> renderizada desde los Markdown de <code>docs/</code> con Mermaid bajo demanda.</p>
+        <p>Visualmente es el cuaderno rayado de 32 px con margen rojo y notas a mano. Es coherente, pero claro por defecto, muy cercano a la app y con la personalización reducida a un párrafo al final.</p>
+      </div>
+      <div class="prose">
+        <h3>Lo que condiciona el rediseño</h3>
+        <ul>
+          <li>Los pasos del ciclo de la home dependen de <code>characterSrc()</code> y los sprites: hay que sustituirlos por completo.</li>
+          <li>Sin librería de animación: todo con CSS, <code>@starting-style</code> y Web Animations API. No hace falta añadir dependencias.</li>
+          <li>Tipos ya instalados vía Fontsource (Bricolage, Figtree, Patrick Hand); añadir otro cuesta un paquete.</li>
+          <li>La documentación es modo lectura: el mundo visual debe ceder ahí ante la legibilidad.</li>
+          <li>Ya existe un sistema de contenido (<code>content/es.tsx</code>) que facilita reescribir el copy sin tocar estructura.</li>
+          <li>Vite debe ejecutarse con Node (no con el runtime de Bun).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted small" style="margin-top:32px">Público: personas que pasan horas frente a Windows (desarrollo, estudio, oficina, teletrabajo) y desarrolladores que quieran contribuir. La acción principal es descargar; la segunda, entender por qué descansar.</p>
+  </div>
+</section>
+
+<!-- ═══════════ REFERENCIAS VISUALES ═══════════ -->
+<section class="doc-sec" id="referencias">
+  <div class="wrap">
+    <h2>Referencias visuales</h2>
+    <p class="lede">Todas las he abierto en el navegador el 8 de diciembre de 2026. Las uso para extraer principios, no composiciones. Incluyo dos competidores directos para saber qué <strong>no</strong> hacer.</p>
+    <div class="refs">
+      <article class="ref"><div><h3><a href="https://ciechanow.ski/cameras-and-lenses/">Bartosz Ciechanowski — Cameras and Lenses</a></h3><span class="url">ciechanow.ski/cameras-and-lenses</span></div>
+        <p><b>Qué estudiar</b>Explicaciones con pequeñas simulaciones que el lector manipula, intercaladas en texto corto.</p>
+        <p><b>Qué nos inspira</b>Explicar el enfoque y el desenfoque (lo que hace el ojo al mirar lejos) con un control, no con un párrafo.</p>
+        <p><b>Qué evitar</b>La longitud: es un ensayo de miles de palabras; nosotros queremos una demo de 20 segundos.</p></article>
+      <article class="ref"><div><h3><a href="https://pudding.cool/">The Pudding</a></h3><span class="url">pudding.cool</span></div>
+        <p><b>Qué estudiar</b>Ensayos visuales donde los datos se cuentan como historia; cada pieza tiene su propio tratamiento.</p>
+        <p><b>Qué nos inspira</b>Convertir la evidencia en una narrativa breve con un gesto visual propio, no en una tabla.</p>
+        <p><b>Qué evitar</b>La portada en rejilla de tarjetas y la estética de fanzine ruidosa: va contra «calmada».</p></article>
+      <article class="ref"><div><h3><a href="https://ourworldindata.org/">Our World in Data</a></h3><span class="url">ourworldindata.org</span></div>
+        <p><b>Qué estudiar</b>Cómo cada dato lleva su fuente visible y enlazable sin romper la lectura.</p>
+        <p><b>Qué nos inspira</b>El rigor de las citas: afirmación → fuente → enlace, siempre a un clic.</p>
+        <p><b>Qué evitar</b>La densidad institucional y el tono de base de datos.</p></article>
+      <article class="ref"><div><h3><a href="https://teenage.engineering/">teenage engineering</a></h3><span class="url">teenage.engineering</span></div>
+        <p><b>Qué estudiar</b>Una identidad reconocible sin un solo adjetivo de marketing: objetos, rejilla y tipografía pequeña.</p>
+        <p><b>Qué nos inspira</b>Dejar que el objeto (aquí, el comportamiento del personaje) hable; navegación con etiquetas mínimas.</p>
+        <p><b>Qué evitar</b>El minimalismo de catálogo frío y los renders de producto, que no tenemos.</p></article>
+      <article class="ref"><div><h3><a href="https://play.date/">Playdate (Panic)</a></h3><span class="url">play.date</span></div>
+        <p><b>Qué estudiar</b>Humor y calidez en una web de producto técnico; el dispositivo ocupa el primer pantallazo con su propia pantalla hablando.</p>
+        <p><b>Qué nos inspira</b>Que la «pantalla dentro de la pantalla» diga algo: el personaje del usuario podría saludar desde la maqueta.</p>
+        <p><b>Qué evitar</b>El amarillo saturado y el tono de juguete; nuestra personalidad es más tranquila.</p></article>
+      <article class="ref"><div><h3><a href="https://endel.io/">Endel</a></h3><span class="url">endel.io</span></div>
+        <p><b>Qué estudiar</b>Sonido personalizado y bienestar presentados en oscuro, con mucha calma tipográfica.</p>
+        <p><b>Qué nos inspira</b>Mostrar que el sonido se adapta a ti; oscuro como escena, no como pose.</p>
+        <p><b>Qué evitar</b>El muro de logos de prensa y la promesa «backed by neuroscience»: nosotros no podemos prometer eso.</p></article>
+      <article class="ref"><div><h3><a href="https://mymind.com/">mymind</a></h3><span class="url">mymind.com</span></div>
+        <p><b>Qué estudiar</b>Titular de dos frases contrapuestas y palabras clave convertidas en pequeñas piezas dentro del texto.</p>
+        <p><b>Qué nos inspira</b>Un titular rotundo y corto; integrar elementos de la interfaz dentro de la frase.</p>
+        <p><b>Qué evitar</b>El halo degradado de fondo y la serif de alto contraste sobre crema: exactamente el cliché a esquivar.</p></article>
+      <article class="ref"><div><h3><a href="https://www.are.na/">Are.na</a></h3><span class="url">are.na</span></div>
+        <p><b>Qué estudiar</b>Una portada que es casi solo texto, en oscuro, con una lista que se explica sola.</p>
+        <p><b>Qué nos inspira</b>Valentía para quitar: un primer pantallazo sin ilustración puede funcionar si la frase es buena.</p>
+        <p><b>Qué evitar</b>La sequedad: necesitamos un momento visual que demuestre el mecanismo.</p></article>
+      <article class="ref"><div><h3><a href="https://klim.co.nz/">Klim Type Foundry</a></h3><span class="url">klim.co.nz</span></div>
+        <p><b>Qué estudiar</b>Campos de color plano que ocupan la pantalla entera y tipografía como protagonista.</p>
+        <p><b>Qué nos inspira</b>Comprometer el color a escala de sección en lugar de salpicar acentos.</p>
+        <p><b>Qué evitar</b>La navegación críptica de fundición; nuestro usuario no es diseñador.</p></article>
+      <article class="ref"><div><h3><a href="https://www.1101.com/store/techo/en/">Hobonichi Techo</a></h3><span class="url">1101.com/store/techo</span></div>
+        <p><b>Qué estudiar</b>La agenda como objeto cotidiano: una página por día, cuadrícula, pequeñas citas al pie.</p>
+        <p><b>Qué nos inspira</b>La propuesta C: la jornada como página, familia directa del Cuaderno.</p>
+        <p><b>Qué evitar</b>La saturación de producto y fotografía de tienda; el aviso de cookies que tapa todo.</p></article>
+      <article class="ref"><div><h3><a href="https://culturedcode.com/things/">Things (Cultured Code)</a></h3><span class="url">culturedcode.com/things</span></div>
+        <p><b>Qué estudiar</b>Funcionalidades presentadas en orden de uso, con el producto real y frases de una línea.</p>
+        <p><b>Qué nos inspira</b>Explicar el ciclo de Breaksy paso a paso, cada paso con su estado real.</p>
+        <p><b>Qué evitar</b>El tono genérico de app de Apple, centrado y simétrico.</p></article>
+      <article class="ref"><div><h3><a href="https://lookaway.com/">LookAway</a> <span class="muted small">(competidor)</span></h3><span class="url">lookaway.com</span></div>
+        <p><b>Qué estudiar</b>Cómo se posiciona una app de descansos de pago: «tu cuerpo te lo agradecerá».</p>
+        <p><b>Qué nos inspira</b>Poco: confirma que el sector se viste de bienestar genérico.</p>
+        <p><b>Qué evitar</b>Fondo oscuro con manchas de color difuminadas, icono de app gigante centrado, palabra en cursiva: la plantilla exacta.</p></article>
+      <article class="ref"><div><h3><a href="https://hovancik.net/stretchly/">Stretchly</a> <span class="muted small">(competidor)</span></h3><span class="url">hovancik.net/stretchly</span></div>
+        <p><b>Qué estudiar</b>Software libre de descansos que enseña su pantalla de descanso real nada más entrar.</p>
+        <p><b>Qué nos inspira</b>Mostrar el momento del descanso tal cual es.</p>
+        <p><b>Qué evitar</b>La página de enlaces sin jerarquía: no queda claro qué hacer primero.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CIENCIA ═══════════ -->
+<section class="doc-sec" id="ciencia">
+  <div class="wrap">
+    <h2>Lo que dice la investigación</h2>
+    <p class="lede">He leído los resúmenes de cada fuente (Europe PMC y la página de la AAO). <strong>Conclusión honesta:</strong> descansar de la pantalla alivia las molestias de forma temporal; la cifra exacta «20-20-20» no está demostrada como la óptima. La web puede decir lo primero con seguridad y debe matizar lo segundo.</p>
+
+    <h3 style="margin-top:44px;font-size:22px">Cuatro problemas distintos, no uno</h3>
+    <div class="claims">
+      <div class="claim"><div><b>Fatiga visual digital</b><p class="small" style="margin-top:4px">Parpadeamos menos y a veces a medias; la superficie del ojo se seca. Escozor, lagrimeo, visión borrosa pasajera, ojos cansados. Molesta, pero <strong>no daña la vista de forma permanente</strong>.</p></div>
+        <div class="src">AAO (2024): ~15 parpadeos/min normales frente a 5–7 con pantallas, y «no daña permanentemente». Portello et al. (2013): 11,6 parpadeos/min en lectura en ordenador; los parpadeos incompletos se asocian a más síntomas.</div>
+        <div class="kind"><span class="tag">Organismo profesional</span> <span class="tag">Estudio experimental, n = 21</span></div></div>
+      <div class="claim"><div><b>Esfuerzo de enfoque</b><p class="small" style="margin-top:4px">Mirar de cerca mucho rato mantiene el enfoque trabajando. Sus síntomas son una familia distinta de los de sequedad.</p></div>
+        <div class="src">Sheppard y Wolffsohn (2018): los síntomas se dividen en estrés acomodativo/binocular y síntomas externos de ojo seco; suelen ser transitorios; prevalencia estimada del 50 % o más.</div>
+        <div class="kind"><span class="tag">Revisión</span></div></div>
+      <div class="claim"><div><b>Molestias de postura</b><p class="small" style="margin-top:4px">Cuello, hombros y brazos. Causa distinta (postura, uso del ratón), remedio distinto (ergonomía, moverse, fortalecer).</p></div>
+        <div class="src">Rijal et al. (2026): usar ordenador o ratón más de 4 h/día se asocia a más molestias de brazo, cuello y hombro (RR 1,25). Pucker et al. (2024) incluyen dolor de cuello y hombros entre los síntomas frecuentes asociados.</div>
+        <div class="kind"><span class="tag">Metaanálisis de cohortes (asociación, no causa)</span></div></div>
+      <div class="claim"><div><b>Sedentarismo</b><p class="small" style="margin-top:4px">Estar sentado mucho tiempo es otro problema, con efectos generales de salud. Se combate levantándose, no mirando lejos.</p></div>
+        <div class="src">OMS (Bull et al., 2020): recomienda reducir el sedentarismo; la evidencia no permite fijar un umbral. Shrestha et al. (2018, Cochrane): pausas cortas cada media hora redujeron ~40 min/día de estar sentado frente a dos pausas largas (un estudio, evidencia de baja calidad). Leppe-Zamora et al. (2025): avisos en el ordenador redujeron ~12 min/día sentado y sumaron ~1000 pasos (certeza baja-moderada).</div>
+        <div class="kind"><span class="tag">Guía OMS</span> <span class="tag">Revisión Cochrane</span> <span class="tag">Metaanálisis</span></div></div>
+    </div>
+
+    <h3 style="margin-top:56px;font-size:22px">La regla 20-20-20: qué sabemos</h3>
+    <div class="claims">
+      <div class="claim"><div><b>Recordatorios 20-20-20 durante dos semanas</b><p class="small" style="margin-top:4px">Bajaron los síntomas de fatiga visual y de ojo seco. No cambiaron los signos medibles de la superficie ocular, y la mejora desapareció una semana después de dejar los recordatorios.</p></div>
+        <div class="src">Talens-Estarelles et al. (2023), <i>Contact Lens and Anterior Eye</i>. 29 usuarios con síntomas.</div>
+        <div class="kind"><span class="tag">Estudio experimental, sin grupo control</span></div></div>
+      <div class="claim"><div><b>Pausas de 20 s cada 5, 10, 20 o 40 min</b><p class="small" style="margin-top:4px">Los síntomas aumentaron en todas las condiciones; la frecuencia de las pausas no cambió síntomas, velocidad de lectura ni precisión. Los autores no apoyan las pausas de 20 s como tratamiento.</p></div>
+        <div class="src">Johnson y Rosenfield (2023), <i>Optometry and Vision Science</i>. 30 jóvenes, tarea de 40 min en tableta.</div>
+        <div class="kind"><span class="tag">Ensayo cruzado</span></div></div>
+      <div class="claim"><div><b>Sin pausas, una a los 20 min, una cada 10 min o a demanda</b><p class="small" style="margin-top:4px">Menos irritación y menos fatiga con pausas cada 10 min o a demanda que sin pausas. El retraso acomodativo no cambió. Sugieren pausas frecuentes e individualizadas.</p></div>
+        <div class="src">Redondo et al. (2025), <i>Experimental Eye Research</i>. 24 adultos jóvenes, lectura de 40 min.</div>
+        <div class="kind"><span class="tag">Ensayo cruzado</span></div></div>
+      <div class="claim"><div><b>Visión de conjunto</b><p class="small" style="margin-top:4px">Las pausas en el trabajo de cerca están entre los tratamientos más estudiados; el enfoque clínico sigue evolucionando.</p></div>
+        <div class="src">Pucker et al. (2024), <i>Clinical Optometry</i>: prevalencia entre 8,2 % y 100 % según método; síntomas de superficie ligados a menor parpadeo.</div>
+        <div class="kind"><span class="tag">Revisión</span></div></div>
+    </div>
+
+    <div class="cols">
+      <div class="note-box">
+        <h3>Lo que la web puede decir</h3>
+        <ul class="small" style="margin:0;padding-left:18px">
+          <li>Las pantallas hacen que parpadeemos menos y eso reseca y cansa los ojos (AAO, 2024).</li>
+          <li>La fatiga visual digital es molesta pero no causa daño permanente (AAO, 2024).</li>
+          <li>Recordatorios de descanso redujeron las molestias en un estudio de dos semanas (Talens-Estarelles et al., 2023).</li>
+          <li>La regla 20-20-20 es una recomendación fácil de recordar, no una dosis exacta.</li>
+          <li>Breaksy se inspira en ella; sus tiempos se ajustan, en línea con la idea de pausas individualizadas (Redondo et al., 2025).</li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <h3>Lo que no debe decir</h3>
+        <ul class="small" style="margin:0;padding-left:18px">
+          <li>«Está científicamente demostrado que 20-20-20 funciona».</li>
+          <li>«Breaksy previene la miopía / protege tu vista / cura el ojo seco».</li>
+          <li>Que los 40 s de Breaksy estén probados: ningún estudio de los revisados prueba esa duración; es una decisión de diseño razonada.</li>
+          <li>Que mirar lejos resuelva el cuello o el sedentarismo: para eso hay que levantarse.</li>
+          <li>Porcentajes de prevalencia sin contexto (el rango va del 8 % al 100 %).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:28px">
+      <h3>Guion narrativo común a las tres propuestas</h3>
+      <p class="small">1 · <b>Cerca</b>: horas a la distancia de un brazo sin apartar la vista. 2 · <b>Qué pasa</b>: ojos, enfoque, postura y sedentarismo, por separado. 3 · <b>Lejos</b>: la regla 20-20-20, para probarla aquí mismo. 4 · <b>Lo que sabemos y lo que no</b>: tres estudios, a favor y matices. 5 · <b>Breaksy</b>: recordarlo por ti, y que insista. Cada paso cabe en una pantalla y en menos de 60 palabras.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ A · CARTA DE AGUDEZA ═══════════ -->
+<section class="plate a" id="a" aria-labelledby="a-title">
+  <div class="wrap">
+    <div class="plate-head">
+      <h2 id="a-title">A · Carta de agudeza</h2>
+      <p class="sum"><strong>La web se lee como una carta de optometrista:</strong> lo importante, enorme arriba; el detalle, cada línea más pequeño. La sala en penumbra de la consulta justifica el oscuro por escena. La jerarquía de información <em>es</em> la carta.</p>
+    </div>
+
+    <div class="blk">
+      <h3>Identidad</h3>
+      <dl class="facts">
+        <div><dt>Idea creativa</dt><dd>El objeto que todo el mundo asocia a «revisarse la vista», convertido en sistema: escala tipográfica por líneas de agudeza, iconos hechos de optotipos (la «E» girada y el anillo de Landolt) y el test rojo/verde para separar «a favor» de «matices».</dd></div>
+        <div><dt>Personalidad</dt><dd>Precisa, honesta, serena; humor seco («lee la última línea»).</dd></div>
+        <div><dt>Por qué encaja</dt><dd>Habla de ojos sin decir «bienestar». La carta también sirve para graduar la evidencia: la letra grande es lo consolidado; la pequeña, el estudio piloto.</dd></div>
+        <div><dt>Relación con la app</dt><dd>La más lejana: conserva el papel cálido (la lámina) y el rojo, pero cambia la tipografía.</dd></div>
+      </dl>
+    </div>
+
+    <div class="blk">
+      <h3>Paleta</h3>
+      <p class="sub">Estrategia contenida: una sala casi negra y una sola superficie iluminada, la lámina. Rojo y verde solo en el test de evidencia, siempre con etiqueta (nunca el color solo).</p>
+      <div class="swatches">
+        <div class="sw" style="background:#111416;color:#F2EFE6;box-shadow:inset 0 0 0 1px #2A3034"><b>Sala</b><code>#111416</code>fondo</div>
+        <div class="sw" style="background:#F2EFE6;color:#111416"><b>Lámina</b><code>#F2EFE6</code>texto · botón · 16,4:1</div>
+        <div class="sw" style="background:#9AA2A8;color:#111416"><b>Consulta</b><code>#9AA2A8</code>secundario · 7,3:1</div>
+        <div class="sw" style="background:#E0533F;color:#111416"><b>Duocromo rojo</b><code>#E0533F</code>«matices»</div>
+        <div class="sw" style="background:#4FA97A;color:#111416"><b>Duocromo verde</b><code>#4FA97A</code>«a favor»</div>
+        <div class="sw" style="background:#E9B85C;color:#111416"><b>Piloto</b><code>#E9B85C</code>enlaces · estado</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Tipografía</h3>
+      <div class="type-spec">
+        <div>
+          <div class="chart" style="font-size:72px"><div class="ln"><span>E</span><span>6/60</span></div></div>
+          <div class="chart" style="font-size:44px;margin-top:6px"><div class="ln"><span>F P</span><span>6/36</span></div></div>
+          <div class="chart" style="font-size:28px;margin-top:6px"><div class="ln"><span>T O Z</span><span>6/18</span></div></div>
+          <div class="chart" style="font-size:18px;margin-top:6px"><div class="ln"><span>L P E D</span><span>6/9</span></div></div>
+        </div>
+        <div style="display:grid;gap:18px">
+          <div class="spec-row"><small>Archivo · ancho 120 · 800 — títulos como líneas de carta</small><div style="font:800 34px Archivo;font-variation-settings:'wdth' 120;text-transform:uppercase;letter-spacing:.04em">Mira lejos</div></div>
+          <div class="spec-row"><small>Atkinson Hyperlegible Next — texto (creada para lectores con baja visión)</small><p style="font-size:18px">Cada 20 minutos te pide 40 segundos mirando a algo lejano.</p></div>
+          <div class="spec-row"><small>Atkinson Hyperlegible Mono — cifras, citas y fracciones</small><p style="font:600 15px var(--mono)">(Talens-Estarelles et al., 2023) · 6/6 · 00:20:00</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Componentes</h3>
+      <div class="comp-grid">
+        <div class="comp-cell"><small>Botones: primario lámina, secundario filo; iconos de optotipo</small>
+          <div class="row-c">
+            <a class="btn btn-p" href="#a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M5 4v16M5 12h10M5 20h14" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(90 12 12)"/></svg>Descargar para Windows</a>
+            <a class="btn btn-s" href="#a-evid">Lo que dicen los estudios</a>
+            <button class="btn btn-s" disabled>Inglés: pronto</button>
+          </div></div>
+        <div class="comp-cell"><small>Citas: grado de evidencia por tamaño de optotipo</small>
+          <div class="row-c">
+            <span class="ev" style="--sz:20px"><svg viewBox="0 0 24 24"><path d="M4 3h16M4 3v18M4 12h12M4 21h16" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>Revisión u organismo</span>
+            <span class="ev" style="--sz:14px"><svg viewBox="0 0 24 24"><path d="M4 3h16M4 3v18M4 12h12M4 21h16" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>Ensayo</span>
+            <span class="ev" style="--sz:9px"><svg viewBox="0 0 24 24"><path d="M4 3h16M4 3v18M4 12h12M4 21h16" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>Estudio pequeño</span>
+          </div></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Primer pantallazo</h3>
+      <p class="sub">El titular es una carta: cinco líneas que menguan. Arriba, una palabra que se lee desde lejos; abajo, la letra pequeña (sistema, versión). Las fracciones de agudeza a la derecha hacen de índice. La lámina nunca ocupa más de dos tercios: el resto es sala vacía.</p>
+      <div class="mocks">
+        <div>
+          <div class="mock d"><div class="canvas" data-mock="a-desk"></div></div>
+          <p class="mock-cap">Escritorio, 1200 px</p>
+        </div>
+        <div>
+          <div class="mock m"><div class="canvas" data-mock="a-mob"></div></div>
+          <p class="mock-cap">Móvil, 390 px: la carta pasa a ancho completo, las fracciones bajo cada línea y el botón al pulgar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Funcionalidades: la prueba de lentes</h3>
+      <p class="sub">Los niveles de interrupción se presentan como lentes del foróptero. Cambiar de lente cambia lo que ocurre en la esquina de la pantalla.</p>
+      <div class="demo" data-levels="a">
+        <div class="a-lens" role="group" aria-label="Nivel de interrupción">
+          <button class="lens" type="button" data-l="0" aria-pressed="false">Ligero<small>solo avisa</small></button>
+          <button class="lens" type="button" data-l="1" aria-pressed="true">Intermedio<small>por defecto</small></button>
+          <button class="lens" type="button" data-l="2" aria-pressed="false">Estricto<small>aviso central</small></button>
+        </div>
+        <div class="a-screen" aria-live="polite">
+          <span data-lvl-text></span>
+          <span class="kbd kbd-state" data-lvl-kbd><i></i><span></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Personalización: la montura de pruebas</h3>
+      <p class="sub">Igual que el óptico cambia lentes en la montura, el visitante cambia el personaje y el sonido. Las figuras son ilustraciones de ejemplo hechas para la web; no son los sprites del programa.</p>
+      <div class="demo frame-trial" data-custom="a">
+        <div class="trial"><div class="slot" data-main style="width:100%;aspect-ratio:120/140"></div></div>
+        <div>
+          <div class="set-picker" role="group" aria-label="Elige un personaje de ejemplo">
+            <button class="set-btn" type="button" data-set="gato" aria-pressed="true">Gato</button>
+            <button class="set-btn" type="button" data-set="planta" aria-pressed="false">Planta</button>
+            <button class="set-btn" type="button" data-set="garabato" aria-pressed="false">Garabato</button>
+          </div>
+          <div class="states" data-states></div>
+          <p class="p-muted small" style="margin:22px 0 10px">Sonidos de ejemplo para cada momento (sintetizados en tu navegador):</p>
+          <div class="sounds" data-sounds></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk" id="a-evid">
+      <h3>Salud visual: 20 segundos a 6 metros</h3>
+      <p class="sub">Al mirar lejos, el ojo relaja el enfoque y lo cercano se desdibuja. La demo lo representa: pulsa, mira algo lejano de verdad, y la carta se desenfoca mientras caen las veinte «E».</p>
+      <div class="demo a-demo-wrap">
+        <div>
+          <div class="chart a-demo-chart" id="aChart">
+            <div class="ln" style="font-size:64px"><span>Mira</span><span>6/60</span></div>
+            <div class="ln" style="font-size:40px"><span>a 6 metros</span><span>6/36</span></div>
+            <div class="ln" style="font-size:26px"><span>durante 20 segundos</span><span>6/18</span></div>
+            <div class="ln" style="font-size:17px"><span>cada 20 minutos</span><span>6/9</span></div>
+          </div>
+          <div class="ticks" id="aTicks" aria-hidden="true"></div>
+        </div>
+        <div>
+          <p style="font-size:18px">Cada 20 minutos, mira algo a unos 6 metros durante al menos 20 segundos. Es fácil de recordar; no es una dosis exacta.</p>
+          <div class="row-c" style="margin-top:18px">
+            <button class="btn btn-p" type="button" id="aStart">Mirar lejos · 20 s</button>
+            <span class="p-muted tnum" id="aCount" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div class="duo" style="margin-top:28px">
+        <div class="g"><h4><span class="ev" style="--sz:14px"><svg viewBox="0 0 24 24"><path d="M4 3h16M4 3v18M4 12h12M4 21h16" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></span>A favor</h4>
+          <ul><li>Con recordatorios, bajaron las molestias en dos semanas <button class="cite" type="button" data-ficha="talens">(Talens-Estarelles et al., 2023)</button>.</li>
+            <li>Con pausas frecuentes o a demanda, menos irritación que sin pausas <button class="cite" type="button" data-ficha="redondo">(Redondo et al., 2025)</button>.</li></ul></div>
+        <div class="r"><h4><span class="ev" style="--sz:14px"><svg viewBox="0 0 24 24"><path d="M4 3h16M4 3v18M4 12h12M4 21h16" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></span>Matices</h4>
+          <ul><li>Pausas de 20 s no cambiaron los síntomas, sea cual fuera su frecuencia <button class="cite" type="button" data-ficha="johnson">(Johnson y Rosenfield, 2023)</button>.</li>
+            <li>La mejora no duró al dejar los recordatorios; los signos medibles no cambiaron.</li></ul></div>
+      </div>
+      <dl class="ficha" id="aFicha" hidden></dl>
+    </div>
+
+    <div class="blk">
+      <h3>Recorrido de la home</h3>
+      <ol class="route">
+        <li><b>Carta (hero)</b><span>Titular-carta, descarga, enlace a «Lo que dicen los estudios».</span></li>
+        <li><b>Cerca · 6/60</b><span>El problema en una línea enorme: «Ocho horas a un brazo de distancia».</span></li>
+        <li><b>Qué pasa · 6/36</b><span>Cuatro líneas de carta, una por problema (ojos, enfoque, postura, sedentarismo), cada una con su remedio.</span></li>
+        <li><b>Lejos · 6/18</b><span>La demo de 20 segundos.</span></li>
+        <li><b>Test rojo/verde</b><span>A favor y matices, con fichas desplegables.</span></li>
+        <li><b>Prueba de lentes</b><span>Niveles e insistencia del ciclo.</span></li>
+        <li><b>Montura de pruebas</b><span>Personalización de imagen y sonido.</span></li>
+        <li><b>Última línea · 6/6</b><span>Descarga, SmartScreen y fuentes completas, en letra pequeña pero legible.</span></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h3>Movimiento</h3>
+      <div class="motion">
+        <div><b>Entrada del hero</b><span>Las líneas de la carta pasan de desenfocadas a nítidas de arriba abajo, una sola vez: como el ojo que enfoca.</span><code>blur 8→0 · 600 ms · ease-out · +70 ms/línea</code></div>
+        <div><b>Demo 20 s</b><span>La carta se desenfoca; una «E» se apaga por segundo.</span><code>filter 900 ms · ease-in-out</code></div>
+        <div><b>Lentes</b><span>La lente activa se hunde en el foróptero; el texto cambia con un fundido breve.</span><code>inset shadow · scale .97 · 160 ms</code></div>
+        <div><b>Indicador de línea</b><span>En el margen izquierdo, la fracción de la sección en curso (6/60 → 6/6) como navegación.</span><code>IntersectionObserver · sin animación</code></div>
+        <div><b>Movimiento reducido</b><span>Sin desenfoques animados; la cuenta atrás sigue en texto.</span><code>prefers-reduced-motion</code></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Lo que aporta y lo que arriesga</h3>
+      <div class="pc">
+        <div><h4>Ventajas</h4><ul><li>Identidad inconfundible y ligada al tema: nadie confunde esto con una plantilla.</li><li>La jerarquía tipográfica comunica la importancia sin adornos.</li><li>Gradúa la evidencia de forma visual y honesta.</li><li>Iconografía propia (optotipos) sin coste de ilustración.</li></ul></div>
+        <div><h4>Riesgos</h4><ul><li>Tono clínico: puede sugerir una autoridad médica que el proyecto no tiene. Obliga a un aviso claro.</li><li>Es la más fría: choca con «calmada» si no se cuida el copy.</li><li>Se aleja del personaje y de la app; la personalización cuesta encajarla en la metáfora.</li><li>Mayúsculas anchas: hay que limitarlas a títulos para no cansar.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ B · MIRAR LEJOS ═══════════ -->
+<section class="plate b" id="b" aria-labelledby="b-title">
+  <div class="wrap">
+    <div class="plate-head">
+      <h2 id="b-title">B · Mirar lejos</h2>
+      <p class="sum"><strong>La web es una ventana.</strong> Cerca, la pantalla: texto nítido. Lejos, un horizonte siempre presente, desenfocado, esperando. Descansar es cambiar el foco al fondo. La profundidad de campo es el sistema visual entero.</p>
+    </div>
+
+    <div class="blk">
+      <h3>Identidad</h3>
+      <dl class="facts">
+        <div><dt>Idea creativa</dt><dd>Escena física: trabajas al anochecer con una ventana detrás del monitor. El oscuro es el crepúsculo, no una moda; el único acento es la luz ámbar del horizonte, y esa línea recorre la web como divisor, barra de progreso y temporizador.</dd></div>
+        <div><dt>Personalidad</dt><dd>Calmada, amable, contemplativa, con la ternura del personaje.</dd></div>
+        <div><dt>Por qué encaja</dt><dd>Representa literalmente la acción que pide la app: apartar la vista hacia algo lejano. El visitante la practica sin darse cuenta.</dd></div>
+        <div><dt>Relación con la app</dt><dd>Familia: Bricolage + Figtree, el papel como color de texto y el rojo del margen convertido en «rubor» para avisos.</dd></div>
+      </dl>
+    </div>
+
+    <div class="blk">
+      <h3>Paleta</h3>
+      <p class="sub">Estrategia contenida con un acento comprometido: azul noche tintado y un ámbar que solo marca el horizonte y la acción principal. El tema claro es el amanecer, no una inversión.</p>
+      <div class="swatches">
+        <div class="sw" style="background:#12161D;color:#EEE8DC;box-shadow:inset 0 0 0 1px #29313D"><b>Noche</b><code>#12161D</code>fondo</div>
+        <div class="sw" style="background:#1A2029;color:#EEE8DC;box-shadow:inset 0 0 0 1px #29313D"><b>Cristal</b><code>#1A2029</code>superficie cercana</div>
+        <div class="sw" style="background:#465264;color:#EEE8DC"><b>Lejanía</b><code>#2A3442 → #465264</code>planos del paisaje</div>
+        <div class="sw" style="background:#93A4B6;color:#12161D"><b>Bruma</b><code>#93A4B6</code>secundario · 7,6:1</div>
+        <div class="sw" style="background:#EEE8DC;color:#12161D"><b>Papel</b><code>#EEE8DC</code>texto · 15:1</div>
+        <div class="sw" style="background:#F2A65A;color:#1A1206"><b>Horizonte</b><code>#F2A65A</code>acción · línea · 9:1</div>
+        <div class="sw" style="background:#E07A63;color:#12161D"><b>Rubor</b><code>#E07A63</code>avisos y bloqueos</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Tipografía</h3>
+      <div class="type-spec">
+        <div>
+          <p style="font:300 64px/1 'Bricolage Grotesque';font-variation-settings:'opsz' 96;letter-spacing:-.04em">Mira algo lejano.</p>
+          <p style="font:300 64px/1 'Bricolage Grotesque';font-variation-settings:'opsz' 96;letter-spacing:-.04em;color:var(--p-muted);filter:blur(1.5px)">Luego vuelve.</p>
+        </div>
+        <div style="display:grid;gap:18px">
+          <div class="spec-row"><small>Bricolage Grotesque · 300 · opsz 96 — títulos ligeros y grandes, con aire</small><div style="font:300 30px 'Bricolage Grotesque';font-variation-settings:'opsz' 96">Lo que sabemos y lo que no</div></div>
+          <div class="spec-row"><small>Figtree · 400/600 — texto e interfaz, como en la app</small><p style="font-size:18px">Breaksy vive en una esquina de tu pantalla y cuenta por ti.</p></div>
+          <div class="spec-row"><small>Patrick Hand — solo la voz del personaje, nunca titulares</small><p style="font:22px var(--hand);color:var(--p-acc)">¿Ya has mirado por la ventana?</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Componentes</h3>
+      <div class="comp-grid">
+        <div class="comp-cell"><small>Botones en píldora: ámbar para la acción, filo para lo secundario</small>
+          <div class="row-c">
+            <a class="btn btn-p" href="#b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar para Windows</a>
+            <a class="btn btn-s" href="#b-salud">Por qué descansar</a>
+            <button class="btn btn-s" disabled>Inglés: pronto</button>
+          </div></div>
+        <div class="comp-cell"><small>Selector segmentado y cita con nota emergente</small>
+          <div class="seg" role="group" aria-label="Tema de ejemplo"><button type="button" aria-pressed="true">Oscuro</button><button type="button" aria-pressed="false">Claro</button></div>
+          <p style="margin-top:16px;font-size:15px">Con recordatorios, las molestias bajaron en dos semanas<sup class="fn"><button type="button" data-pop="talens" aria-label="Fuente: Talens-Estarelles et al., 2023">1</button></sup>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Primer pantallazo</h3>
+      <p class="sub">La frase y la descarga en primer plano, nítidas, abajo a la izquierda; el horizonte ocupa el resto, desenfocado. Al pasar por «Mirar lejos» el foco se desplaza al fondo. Sin tarjetas, sin degradados decorativos: el único degradado es el cielo, y representa algo.</p>
+      <div class="mocks">
+        <div>
+          <div class="mock d"><div class="canvas" data-mock="b-desk"></div></div>
+          <p class="mock-cap">Escritorio, 1200 px</p>
+        </div>
+        <div>
+          <div class="mock m"><div class="canvas" data-mock="b-mob"></div></div>
+          <p class="mock-cap">Móvil: la ventana se vuelve vertical; el horizonte arriba, la frase y el botón a la altura del pulgar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Funcionalidades: cómo insiste, sobre el horizonte</h3>
+      <p class="sub">El ciclo se cuenta sobre la misma línea del horizonte. Debajo, el nivel de insistencia con un selector segmentado.</p>
+      <div class="demo">
+        <div class="timeline">
+          <svg viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="1" x2="100" y2="1" class="hz-line" vector-effect="non-scaling-stroke"/></svg>
+          <ol class="tl-steps">
+            <li><b>00:00</b>Clic en el personaje<br><span>empieza a contar</span></li>
+            <li><b>20:00</b>Aviso amable<br><span>un minuto de margen</span></li>
+            <li><b>21:00</b>Primer bloqueo<br><span>descansar o +5 min, una vez</span></li>
+            <li><b>+5 min</b>Aviso serio<br><span>ya sin prórroga</span></li>
+            <li><b>40 s</b>Descanso<br><span>mira lejos</span></li>
+            <li><b>…</b>Espera tu clic<br><span>sin gastar tu tiempo</span></li>
+          </ol>
+        </div>
+        <div style="margin-top:36px" data-levels="b">
+          <div class="seg" role="group" aria-label="Nivel de interrupción">
+            <button type="button" data-l="0" aria-pressed="false">Ligero</button>
+            <button type="button" data-l="1" aria-pressed="true">Intermedio</button>
+            <button type="button" data-l="2" aria-pressed="false">Estricto</button>
+          </div>
+          <p class="lvl-out" aria-live="polite"><span data-lvl-text></span> <span class="p-muted" data-lvl-kbd><span></span></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Personalización: en tu ventana, quien tú quieras</h3>
+      <p class="sub">El alféizar es el sitio del personaje. El visitante elige uno de ejemplo o <strong>prueba con una imagen suya</strong> (se lee en su navegador; no se sube nada) y lo ve en los cuatro estados principales. Antes y después, lado a lado.</p>
+      <div class="demo sill" data-custom="b">
+        <div>
+          <div class="sill-frame">
+            <svg class="horizon-svg" viewBox="0 0 400 120" aria-hidden="true" data-horizon></svg>
+            <div class="ledge"></div>
+            <div class="who" data-main></div>
+          </div>
+        </div>
+        <div>
+          <div class="set-picker" role="group" aria-label="Elige un personaje">
+            <button class="set-btn seg-like" type="button" data-set="gato" aria-pressed="true">Gato</button>
+            <button class="set-btn seg-like" type="button" data-set="planta" aria-pressed="false">Planta</button>
+            <button class="set-btn seg-like" type="button" data-set="garabato" aria-pressed="false">Garabato</button>
+          </div>
+          <label class="file-in">Prueba con tu imagen (PNG, JPG o GIF): <input type="file" accept="image/png,image/jpeg,image/gif" data-file></label>
+          <div class="states" data-states style="margin-top:20px"></div>
+          <div class="ba">
+            <div><span class="p-muted">Sin personalizar</span><div class="slot" data-before></div></div>
+            <div><span class="p-muted">Con tus archivos</span><div class="slot" data-after></div></div>
+          </div>
+          <p class="p-muted small" style="margin:20px 0 10px">Y lo que suena en cada momento:</p>
+          <div class="sounds" data-sounds></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk" id="b-salud">
+      <h3>Salud visual: cerca, qué pasa, lejos</h3>
+      <p class="sub">El hilo conductor baja del primer plano al fondo. Cuatro problemas en una fila, cada uno con su causa y su remedio, porque no son lo mismo.</p>
+      <div class="four">
+        <div><h4>Ojos secos</h4><p>Frente a la pantalla parpadeamos menos, unas 5–7 veces por minuto en vez de 15<sup class="fn"><button type="button" data-pop="aao" aria-label="Fuente: AAO, 2024">2</button></sup>.</p><p class="fix">Remedio: parpadear, descansar.</p></div>
+        <div><h4>Enfoque cansado</h4><p>El trabajo de cerca mantiene el enfoque en tensión; son síntomas distintos a la sequedad<sup class="fn"><button type="button" data-pop="sheppard" aria-label="Fuente: Sheppard y Wolffsohn, 2018">3</button></sup>.</p><p class="fix">Remedio: mirar lejos.</p></div>
+        <div><h4>Cuello y hombros</h4><p>Más de 4 horas diarias de ordenador o ratón se asocian a más molestias<sup class="fn"><button type="button" data-pop="rijal" aria-label="Fuente: Rijal et al., 2026">4</button></sup>.</p><p class="fix">Remedio: postura y moverse.</p></div>
+        <div><h4>Demasiado sentado</h4><p>La OMS recomienda reducir el sedentarismo, aunque no fija un límite<sup class="fn"><button type="button" data-pop="who" aria-label="Fuente: Bull et al., 2020">5</button></sup>.</p><p class="fix">Remedio: levantarse.</p></div>
+      </div>
+      <p class="b-quote" style="margin-top:44px">No daña tu vista de forma permanente. Pero molesta, y tiene arreglo fácil<sup class="fn"><button type="button" data-pop="aao" aria-label="Fuente: AAO, 2024">2</button></sup>.</p>
+
+      <div class="b-demo" data-focus="near" id="bDemo" style="margin-top:44px">
+        <div class="b-far"><svg class="horizon-svg" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-horizon="tall" style="height:100%"></svg></div>
+        <div class="b-tags" aria-hidden="true"><span class="dist">≈ 6 m</span></div>
+        <div class="b-near">
+          <p>Cada 20 minutos, mira algo a unos 6 metros durante al menos 20 segundos.</p>
+          <div class="bar" style="width:92%"></div><div class="bar" style="width:74%"></div><div class="bar" style="width:83%"></div>
+        </div>
+      </div>
+      <div class="b-controls">
+        <button class="btn btn-p" type="button" id="bStart">Mirar lejos 20 segundos</button>
+        <span class="b-timer" id="bTimer" aria-live="polite">El horizonte también es la cuenta atrás.</span>
+      </div>
+
+      <div style="margin-top:56px;display:grid;gap:28px" class="pc">
+        <div><h4>Lo que sabemos</h4><p class="p-muted">Con recordatorios 20-20-20, las molestias bajaron en dos semanas<sup class="fn"><button type="button" data-pop="talens" aria-label="Fuente: Talens-Estarelles et al., 2023">1</button></sup>. Con pausas frecuentes o a demanda, menos irritación que sin pausas<sup class="fn"><button type="button" data-pop="redondo" aria-label="Fuente: Redondo et al., 2025">6</button></sup>.</p></div>
+        <div><h4>Lo que no está claro</h4><p class="p-muted">Pausas de 20 segundos no cambiaron los síntomas en otro estudio<sup class="fn"><button type="button" data-pop="johnson" aria-label="Fuente: Johnson y Rosenfield, 2023">7</button></sup>. Los números 20-20-20 son una regla para recordar, no una dosis. Por eso en Breaksy los tiempos se ajustan.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Recorrido de la home</h3>
+      <ol class="route">
+        <li><b>Ventana (hero)</b><span>Frase, descarga y el horizonte.</span></li>
+        <li><b>Cerca</b><span>Una frase sobre el problema, el horizonte se aleja un poco más.</span></li>
+        <li><b>Qué pasa</b><span>Cuatro problemas en fila con su remedio.</span></li>
+        <li><b>Lejos</b><span>La demo de 20 segundos con cambio de foco real.</span></li>
+        <li><b>Lo que sabemos</b><span>Dos columnas, notas al pie emergentes.</span></li>
+        <li><b>Cómo insiste</b><span>Ciclo sobre el horizonte y niveles.</span></li>
+        <li><b>Tu ventana</b><span>Personalización con imagen propia y sonidos.</span></li>
+        <li><b>Cierre</b><span>Descarga, nota de SmartScreen, enlace a fuentes y documentación.</span></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h3>Movimiento</h3>
+      <div class="motion">
+        <div><b>Horizonte al cargar</b><span>La línea ámbar se dibuja de izquierda a derecha una vez.</span><code>stroke-dashoffset · 1,2 s · ease-out</code></div>
+        <div><b>Cambio de foco</b><span>El primer plano se desenfoca y el fondo se aclara. Es el gesto de la marca y solo ocurre cuando el visitante lo pide.</span><code>filter 1 s · ease-in-out</code></div>
+        <div><b>Cuenta atrás</b><span>La propia línea del horizonte se llena en 20 s.</span><code>WAAPI · lineal</code></div>
+        <div><b>Cambio de personaje</b><span>Fundido con 2 px de desenfoque para que no parezcan dos objetos.</span><code>200 ms · ease-out</code></div>
+        <div><b>Notas al pie</b><span>Aparecen desde el número que las abre.</span><code>scale .96→1 · origen en el disparador · 160 ms</code></div>
+        <div><b>Movimiento reducido</b><span>El foco cambia sin transición; la cuenta atrás es texto.</span><code>prefers-reduced-motion</code></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Lo que aporta y lo que arriesga</h3>
+      <div class="pc">
+        <div><h4>Ventajas</h4><ul><li>La más calmada y la que mejor encarna lo que pide la app.</li><li>El oscuro nace de la escena: crepúsculo con la ventana detrás.</li><li>Un solo gesto de marca (cambio de foco) que sirve para explicar, no para adornar.</li><li>Familia clara con la app sin repetirla.</li><li>El alféizar es un sitio natural para el personaje de cada usuario.</li></ul></div>
+        <div><h4>Riesgos</h4><ul><li>Un paisaje mal resuelto cae en «app de meditación» genérica: exige ilustración propia cuidada, por planos.</li><li>El desenfoque cuesta en equipos modestos: limitarlo a zonas pequeñas y a momentos pedidos.</li><li>Menos humor que el personaje original; el copy debe aportarlo.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ C · LA AGENDA DEL DÍA ═══════════ -->
+<section class="plate c" id="c" aria-labelledby="c-title">
+  <div class="wrap">
+    <div class="plate-head">
+      <h2 id="c-title">C · La agenda del día</h2>
+      <p class="sum"><strong>Tu jornada como una página de agenda:</strong> horas en el margen rojo, bloques de 20 minutos entintados y los descansos como huecos. La web entera se organiza como un día, de la mañana (qué es) a la noche (por qué descansar y fuentes).</p>
+    </div>
+
+    <div class="blk">
+      <h3>Identidad</h3>
+      <dl class="facts">
+        <div><dt>Idea creativa</dt><dd>Del cuaderno rayado a la agenda: mismo papel, misma tinta, mismo margen rojo, pero con el tiempo como protagonista. Una línea roja de «ahora» cruza la página a la hora real del visitante.</dd></div>
+        <div><dt>Personalidad</dt><dd>Ordenada, cercana, práctica; el personaje deja notas a mano.</dd></div>
+        <div><dt>Por qué encaja</dt><dd>Breaksy organiza el día en ciclos. Una agenda lo enseña sin explicación, y permite calcular con el visitante cuántas pausas tendría su jornada.</dd></div>
+        <div><dt>Relación con la app</dt><dd>La más cercana: usa la paleta oscura del Cuaderno tal cual y las tres familias de la app.</dd></div>
+      </dl>
+    </div>
+
+    <div class="blk">
+      <h3>Paleta</h3>
+      <p class="sub">Exactamente la paleta oscura de la app, para que web y programa se reconozcan.</p>
+      <div class="swatches">
+        <div class="sw" style="background:#1A1917;color:#F1ECE2;box-shadow:inset 0 0 0 1px #3B3732"><b>Escritorio</b><code>#1A1917</code>fondo</div>
+        <div class="sw" style="background:#23211E;color:#F1ECE2;box-shadow:inset 0 0 0 1px #3B3732"><b>Papel noche</b><code>#23211E</code>página</div>
+        <div class="sw" style="background:#F1ECE2;color:#1A1917"><b>Tinta</b><code>#F1ECE2</code>texto · 14:1</div>
+        <div class="sw" style="background:#B3AC9F;color:#1A1917"><b>Lápiz</b><code>#B3AC9F</code>secundario</div>
+        <div class="sw" style="background:#F07B64;color:#1A1917"><b>Margen</b><code>#F07B64</code>acento · ahora</div>
+        <div class="sw" style="background:#34393F;color:#F1ECE2"><b>Cuadrícula</b><code>#34393F</code>puntos</div>
+        <div class="sw" style="background:#9DBBEA;color:#1A1917"><b>Bolígrafo</b><code>#9DBBEA</code>enlaces · foco</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Tipografía</h3>
+      <div class="type-spec">
+        <div>
+          <p style="font:700 58px/1.02 'Bricolage Grotesque';font-variation-settings:'opsz' 40;letter-spacing:-.03em">Tu jornada,<br>con pausas dentro.</p>
+          <p class="hand" style="margin-top:12px">← esta soy yo avisándote</p>
+        </div>
+        <div style="display:grid;gap:18px">
+          <div class="spec-row"><small>Bricolage Grotesque SemiBold/Bold — títulos (como la app)</small><div style="font:700 30px 'Bricolage Grotesque'">Pégale tus pegatinas</div></div>
+          <div class="spec-row"><small>Figtree — texto e interfaz</small><p style="font-size:18px">Ocho horas de trabajo son veinticuatro ciclos.</p></div>
+          <div class="spec-row"><small>Figtree tabular — horas del margen</small><p class="tnum" style="font-size:18px">09:00 · 09:20 · 09:40 · 10:00</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Componentes</h3>
+      <div class="comp-grid">
+        <div class="comp-cell"><small>Botón tinta (como «Descansar» en la app) y secundario</small>
+          <div class="row-c">
+            <a class="btn" style="background:var(--p-ink);color:var(--p-bg)" href="#c">Descargar para Windows</a>
+            <a class="btn btn-s" href="#c-salud">Por qué descansar</a>
+            <button class="btn btn-s" disabled>Inglés: pronto</button>
+          </div></div>
+        <div class="comp-cell"><small>Separadores (continúan la cabecera actual) y nota al margen</small>
+          <div class="tabs-c" role="group" aria-label="Separadores de ejemplo"><button type="button" aria-pressed="true">Inicio</button><button type="button" aria-pressed="false">Por qué</button><button type="button" aria-pressed="false">Docs</button></div>
+          <div class="tab-panel"><div class="margin-note"><span class="hand">dicen que ayuda</span>Con recordatorios, las molestias bajaron en dos semanas (Talens-Estarelles et al., 2023).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Primer pantallazo</h3>
+      <p class="sub">La página de hoy: las horas en el margen, los ciclos entintados y una línea roja en la hora real. El titular está escrito encima de la página; a la derecha, cuánto falta para tu próxima pausa si hubieras empezado a las 9.</p>
+      <div class="mocks">
+        <div>
+          <div class="mock d"><div class="canvas" data-mock="c-desk"></div></div>
+          <p class="mock-cap">Escritorio, 1200 px</p>
+        </div>
+        <div>
+          <div class="mock m"><div class="canvas" data-mock="c-mob"></div></div>
+          <p class="mock-cap">Móvil: la agenda se reduce a la mañana y el contador pasa arriba.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Funcionalidades: entradas de la agenda</h3>
+      <p class="sub">El ciclo, como entradas con hora; el nivel, con separadores.</p>
+      <div class="demo" data-levels="c">
+        <div class="tabs-c" role="group" aria-label="Nivel de interrupción">
+          <button type="button" data-l="0" aria-pressed="false">Ligero</button>
+          <button type="button" data-l="1" aria-pressed="true">Intermedio</button>
+          <button type="button" data-l="2" aria-pressed="false">Estricto</button>
+        </div>
+        <div class="tab-panel" aria-live="polite"><p data-lvl-text></p><p class="p-muted" data-lvl-kbd style="margin-top:6px"><span></span></p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Personalización: pégale tus pegatinas</h3>
+      <p class="sub">Una hoja de pegatinas con personajes de ejemplo; al elegir una, se pega en todos los estados de la página.</p>
+      <div class="demo stickers" data-custom="c">
+        <div class="page sheet" role="group" aria-label="Hoja de pegatinas">
+          <button class="stk" type="button" data-set="gato" aria-pressed="true" aria-label="Gato"></button>
+          <button class="stk" type="button" data-set="planta" aria-pressed="false" aria-label="Planta"></button>
+          <button class="stk" type="button" data-set="garabato" aria-pressed="false" aria-label="Garabato"></button>
+          <p class="hand" style="flex-basis:100%;font-size:18px">o tus propias fotos, gifs, dibujos…</p>
+        </div>
+        <div>
+          <div class="states" data-states></div>
+          <p class="p-muted small" style="margin:22px 0 10px">Sonidos de ejemplo:</p>
+          <div class="sounds" data-sounds></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk" id="c-salud">
+      <h3>Salud visual: calcula tu jornada</h3>
+      <p class="sub">La regla 20-20-20 en tres cifras escritas a mano y, debajo, una agenda que responde: cuánto trabajas, cuántas pausas te tocarían y cuánto tiempo suman.</p>
+      <div class="demo">
+        <div class="row-c" style="gap:40px;align-items:flex-end;margin-bottom:28px">
+          <div><b style="font:700 56px/1 'Bricolage Grotesque'">20</b><p class="hand" style="font-size:18px">minutos de trabajo</p></div>
+          <div><b style="font:700 56px/1 'Bricolage Grotesque'">6 m</b><p class="hand" style="font-size:18px">(20 pies) de distancia</p></div>
+          <div><b style="font:700 56px/1 'Bricolage Grotesque'">20</b><p class="hand" style="font-size:18px">segundos mirando</p></div>
+        </div>
+        <div class="row-c" style="gap:28px;align-items:flex-start">
+          <div class="range"><label for="cWork">Trabajo entre pausas <span class="tnum" id="cWorkV">20 min</span></label><input type="range" id="cWork" min="10" max="60" step="5" value="20"></div>
+          <div class="range"><label for="cRest">Descanso <span class="tnum" id="cRestV">40 s</span></label><input type="range" id="cRest" min="20" max="120" step="10" value="40"></div>
+          <div class="range"><label for="cHours">Horas de pantalla <span class="tnum" id="cHoursV">8 h</span></label><input type="range" id="cHours" min="2" max="10" step="1" value="8"></div>
+        </div>
+        <div class="page" style="margin-top:24px;padding:10px 14px"><div id="cDay"></div></div>
+        <div class="c-sum" aria-live="polite">
+          <div><b id="cBreaks">24</b><span>pausas al día</span></div>
+          <div><b id="cTotal">16 min</b><span>mirando lejos en total</span></div>
+          <div><b id="cLonger">—</b><span>respecto a 20-20-20</span></div>
+        </div>
+      </div>
+      <div style="margin-top:36px" class="margin-note"><span class="hand">ojo, no todo está claro</span>Otro estudio no encontró diferencias con pausas de 20 segundos, fueran cada 5 o cada 40 minutos (Johnson y Rosenfield, 2023). Por eso Breaksy deja cambiar los tiempos.</div>
+      <div class="idx">
+        <div><b>Talens-Estarelles et al., 2023</b>29 usuarios, dos semanas de recordatorios: menos molestias, sin cambios en los signos. <a href="https://doi.org/10.1016/j.clae.2022.101744">Leer el estudio</a></div>
+        <div><b>Johnson y Rosenfield, 2023</b>30 jóvenes, pausas de 20 s cada 5–40 min: sin diferencias. <a href="https://doi.org/10.1097/OPX.0000000000001971">Leer el estudio</a></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Recorrido de la home</h3>
+      <ol class="route">
+        <li><b>Mañana · hoy</b><span>La página de hoy con la línea de «ahora» y la descarga.</span></li>
+        <li><b>Media mañana</b><span>Cómo funciona: entradas del ciclo y niveles en separadores.</span></li>
+        <li><b>Mediodía</b><span>Las pegatinas: personalización.</span></li>
+        <li><b>Tarde</b><span>Qué pasa tras horas de pantalla, en cuatro notas separadas.</span></li>
+        <li><b>Atardecer</b><span>La calculadora de jornada y la regla 20-20-20.</span></li>
+        <li><b>Noche</b><span>Lo que sabemos y lo que no; índice de fuentes al pie de la página.</span></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h3>Movimiento</h3>
+      <div class="motion">
+        <div><b>Tinta al cargar</b><span>El subrayado del titular se escribe una vez.</span><code>stroke-dashoffset · 700 ms · ease-out</code></div>
+        <div><b>Línea de ahora</b><span>Se coloca en la hora real y avanza cada minuto, sin animación.</span><code>setInterval 60 s</code></div>
+        <div><b>Pegatinas</b><span>Se «pegan» con un pequeño asentamiento.</span><code>scale .96→1 · 200 ms</code></div>
+        <div><b>Calculadora</b><span>Los bloques se redistribuyen al mover los deslizadores, sin transición (es una acción repetida).</span><code>sin animación</code></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h3>Lo que aporta y lo que arriesga</h3>
+      <div class="pc">
+        <div><h4>Ventajas</h4><ul><li>Continuidad total con la app y con la web actual: menor coste de implementación.</li><li>La calculadora hace tangible el valor del programa con datos del visitante.</li><li>La hora real vuelve la página viva sin animación constante.</li></ul></div>
+        <div><h4>Riesgos</h4><ul><li>Es la menos nueva: puede sentirse como un retoque del sitio actual.</li><li>La cuadrícula de puntos y las notas a mano pueden volverse cursis.</li><li>«Calmada» se resiente con tanta información en la página.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COMPARAR ═══════════ -->
+<section class="doc-sec" id="comparar">
+  <div class="wrap">
+    <h2>Comparativa</h2>
+    <p class="lede">Puntuación orientativa de 1 a 5, pensada para decidir, no para sumar.</p>
+    <div class="scroll-x">
+    <table class="tbl" id="cmp">
+      <thead><tr><th>Criterio</th><th>A · Carta</th><th>B · Mirar lejos</th><th>C · Agenda</th></tr></thead>
+      <tbody>
+        <tr><td>Se entiende qué es en segundos</td><td data-s="4"></td><td data-s="4"></td><td data-s="4"></td></tr>
+        <tr><td>Calma</td><td data-s="3"></td><td data-s="5"></td><td data-s="3"></td></tr>
+        <tr><td>Identidad propia</td><td data-s="5"></td><td data-s="4"></td><td data-s="3"></td></tr>
+        <tr><td>Familia con la app</td><td data-s="2"></td><td data-s="4"></td><td data-s="5"></td></tr>
+        <tr><td>Protagonismo de la personalización</td><td data-s="3"></td><td data-s="5"></td><td data-s="4"></td></tr>
+        <tr><td>Hilo de salud visual</td><td data-s="5"></td><td data-s="5"></td><td data-s="3"></td></tr>
+        <tr><td>Riesgo de malinterpretar (autoridad médica, cursilería)</td><td data-s="2" data-inv></td><td data-s="4" data-inv></td><td data-s="3" data-inv></td></tr>
+        <tr><td>Esfuerzo de implementación (más puntos = menos esfuerzo)</td><td data-s="3"></td><td data-s="2"></td><td data-s="4"></td></tr>
+        <tr><td>Móvil</td><td data-s="4"></td><td data-s="4"></td><td data-s="3"></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="muted small" style="margin-top:12px">En «riesgo», más puntos significa menos riesgo.</p>
+
+    <h3 style="margin-top:48px;font-size:22px">Otras direcciones que descarté, y lo que dejaron</h3>
+    <p class="muted small" style="max-width:70ch;margin-top:6px">Para no caer en lo previsible, comparé también seis mundos ajenos al sector. Ninguno superó a las tres propuestas en identificación del público y claridad, pero cada uno aporta una disciplina.</p>
+    <div class="declined">
+      <div><b>Teletexto</b><span class="muted">descartada</span><span>Se queda: cada fuente tiene una dirección corta y enlazable, como las páginas 3xx.</span></div>
+      <div><b>Arreglo ikebana (ma)</b><span class="muted">descartada</span><span>Se queda: el vacío activo; al menos un tercio de cada pantalla sin nada.</span></div>
+      <div><b>Mapa del tesoro</b><span class="muted">descartada</span><span>Se queda: la procedencia; cada afirmación deja rastro hasta su DOI.</span></div>
+      <div><b>Escena en caracteres ASCII</b><span class="muted">descartada</span><span>Se queda: la jerarquía solo por tamaño, nunca por colores añadidos.</span></div>
+      <div><b>Tormenta de letras</b><span class="muted">descartada</span><span>Se queda: el texto como materia que enfoca y desenfoca, única gramática de movimiento.</span></div>
+      <div><b>Interfaz de CD-ROM</b><span class="muted">descartada</span><span>Se queda: controles que se hunden al activarse (estado físico, sin biseles).</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ RECOMENDACIÓN ═══════════ -->
+<section class="doc-sec" id="recomendacion">
+  <div class="wrap">
+    <h2>Recomendación: B · Mirar lejos</h2>
+    <p class="lede">Es la única en la que la identidad <strong>es</strong> la acción que pide el programa. Cumple «calmada» sin esfuerzo, justifica el oscuro por escena, mantiene la familia con la app y da al personaje de cada usuario un sitio natural en el alféizar.</p>
+    <div class="reco">
+      <div class="prose">
+        <h3>Qué tomaría de las otras, sin romper la coherencia</h3>
+        <ul>
+          <li><strong>De A, la escala de evidencia.</strong> En «Lo que sabemos», el peso de cada estudio se expresa por tamaño tipográfico (revisión grande, estudio pequeño), con la tipografía de B. No traería las mayúsculas anchas ni los optotipos.</li>
+          <li><strong>De C, la calculadora de jornada,</strong> dibujada sobre la línea del horizonte en lugar de en una agenda, como cierre de la sección «Cómo insiste».</li>
+        </ul>
+        <h3 style="margin-top:28px">Qué no mezclaría</h3>
+        <ul>
+          <li>El test rojo/verde de A: es fuerte, pero introduce un segundo sistema de color.</li>
+          <li>La cuadrícula de puntos y las notas a mano de C fuera de la voz del personaje.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>Por qué no las otras</h3>
+        <p><strong>A</strong> es la más original, pero su tono clínico roza la autoridad médica que el proyecto no debe arrogarse, y es la menos «calmada».</p>
+        <p><strong>C</strong> es la más barata y coherente con la app, pero se parece demasiado a la web que pediste replantear.</p>
+        <h3 style="margin-top:28px">Lo que B exige para salir bien</h3>
+        <ul>
+          <li>Un paisaje propio, en tres planos, dibujado para Breaksy (no fotografía de banco).</li>
+          <li>Desenfoque solo bajo demanda y en zonas acotadas.</li>
+          <li>Copy con humor para que no se vuelva otra app de meditación.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DECISIONES ═══════════ -->
+<section class="doc-sec" id="decisiones">
+  <div class="wrap">
+    <h2>Decisiones pendientes</h2>
+    <ol class="decisions">
+      <li><div><b>Dirección</b>A, B, C o B con los dos préstamos propuestos.</div></li>
+      <li><div><b>Selector de tema</b>Propongo mantenerlo (oscuro al entrar, claro opcional, recordado en el navegador).</div></li>
+      <li><div><b>Personajes de ejemplo</b>¿Te valen ilustraciones propias (gato, planta, garabato) para la demo de personalización, o prefieres otro tipo de muestra?</div></li>
+      <li><div><b>«Prueba con tu imagen»</b>La demo lee un archivo del visitante en su navegador, sin subirlo. ¿La incluimos?</div></li>
+      <li><div><b>Sonidos en la web</b>¿Demos de sonido sintetizado, o grabaciones cortas reales?</div></li>
+      <li><div><b>Página «Por qué descansar»</b>Hilo resumido en la home y una página con el contenido y la bibliografía completos. ¿De acuerdo?</div></li>
+      <li><div><b>Licencia</b>El repositorio no tiene LICENSE. Sin ella no conviene decir «código abierto».</div></li>
+      <li><div><b>Guía Anti-AI-Slop</b>Tu mensaje traía el marcador «[INCLUIR AQUÍ LA GUÍA…]» sin el texto. He aplicado la lista del apartado 4 y la guía de la sesión anterior; si hay reglas extra, pásamelas.</div></li>
+      <li><div><b>Paisaje (si eliges B)</b>¿Lo dibujo en SVG por planos, o quieres encargar o aportar una ilustración?</div></li>
+      <li><div><b>Documentación</b>Propongo que herede la paleta y la tipografía pero sin paisaje ni desenfoques: es para leer.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ FUENTES ═══════════ -->
+<section class="doc-sec" id="fuentes">
+  <div class="wrap">
+    <h2>Fuentes científicas</h2>
+    <p class="lede">Resúmenes comprobados el 8 de diciembre de 2026 en Europe PMC; la página de la AAO, en el navegador. Antes de publicar hay que volver a comprobar los enlaces.</p>
+    <ol class="biblio">
+      <li>American Academy of Ophthalmology (2024). <i>Computers, Digital Devices, and Eye Strain</i>. Revisado por J. M. Huffman. <a href="https://www.aao.org/eye-health/glasses-contacts/computer-usage">aao.org</a> <span class="muted">· Recomendación profesional. No menciona la regla 20-20-20 por su nombre: aconseja mirar a lo lejos de vez en cuando.</span></li>
+      <li>Talens-Estarelles, C., Cerviño, A., García-Lázaro, S., Fogelton, A., Sheppard, A. y Wolffsohn, J. S. (2023). The effects of breaks on digital eye strain, dry eye and binocular vision: Testing the 20-20-20 rule. <i>Contact Lens and Anterior Eye, 46</i>(2), 101744. <a href="https://doi.org/10.1016/j.clae.2022.101744">doi:10.1016/j.clae.2022.101744</a></li>
+      <li>Johnson, S. y Rosenfield, M. (2023). 20-20-20 Rule: Are These Numbers Justified? <i>Optometry and Vision Science, 100</i>(1), 52–56. <a href="https://doi.org/10.1097/OPX.0000000000001971">doi:10.1097/OPX.0000000000001971</a></li>
+      <li>Redondo, B., Jiménez, R., Vera, J. y Rosenfield, M. (2025). The impact of break schedules on digital eye strain symptoms and ocular accommodation during prolonged near work. <i>Experimental Eye Research, 258</i>, 110463. <a href="https://doi.org/10.1016/j.exer.2025.110463">doi:10.1016/j.exer.2025.110463</a></li>
+      <li>Pucker, A. D., Kerr, A. M., Sanderson, J. y Lievens, C. (2024). Digital Eye Strain: Updated Perspectives. <i>Clinical Optometry, 16</i>, 233–246. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11416787/">PMC11416787</a></li>
+      <li>Sheppard, A. L. y Wolffsohn, J. S. (2018). Digital eye strain: prevalence, measurement and amelioration. <i>BMJ Open Ophthalmology, 3</i>, e000146. <a href="https://doi.org/10.1136/bmjophth-2018-000146">doi:10.1136/bmjophth-2018-000146</a></li>
+      <li>Portello, J. K., Rosenfield, M. y Chu, C. A. (2013). Blink rate, incomplete blinks and computer vision syndrome. <i>Optometry and Vision Science</i>. <a href="https://doi.org/10.1097/OPX.0b013e31828f09a7">doi:10.1097/OPX.0b013e31828f09a7</a></li>
+      <li>Bull, F. C. et al. (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <i>British Journal of Sports Medicine, 54</i>, 1451–1462. <a href="https://doi.org/10.1136/bjsports-2020-102955">doi:10.1136/bjsports-2020-102955</a></li>
+      <li>Shrestha, N. et al. (2018). Workplace interventions for reducing sitting at work. <i>Cochrane Database of Systematic Reviews</i>, CD010912. <a href="https://doi.org/10.1002/14651858.CD010912.pub5">doi:10.1002/14651858.CD010912.pub5</a></li>
+      <li>Leppe-Zamora, J. et al. (2025). The effect of computer prompt in breaks of sedentary behaviour among office workers: a systematic review and meta-analysis. <i>International Journal of Behavioral Nutrition and Physical Activity</i>. <a href="https://doi.org/10.1186/s12966-025-01781-0">doi:10.1186/s12966-025-01781-0</a></li>
+      <li>Rijal, R., Lin, J. J., Adhitya, I. P. G. S. y Chai, H. M. (2026). Computer use duration and body mass index as risk factors for arm, neck, and shoulder complaints among regular computer-using workers. <i>Work</i>. <a href="https://doi.org/10.1177/10519815261454977">doi:10.1177/10519815261454977</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="doc-foot">
+  <div class="wrap">Documento de exploración para Breaksy · 8 de diciembre de 2026 · Las figuras de personaje son ilustraciones de ejemplo, no los recursos del programa. Los sonidos se sintetizan en el navegador.</div>
+</footer>
+
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ── Tema ── */
+const root = document.documentElement, themeBtn = $('#themeBtn');
+const setTheme = t => { root.dataset.theme = t; themeBtn.textContent = t === 'dark' ? 'Tema claro' : 'Tema oscuro'; themeBtn.setAttribute('aria-pressed', String(t === 'light')); };
+let saved = null; try { saved = localStorage.getItem('bk-proposals-theme'); } catch (e) {}
+setTheme(saved === 'light' ? 'light' : 'dark');
+themeBtn.addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t); try { localStorage.setItem('bk-proposals-theme', t); } catch (e) {} });
+
+/* ── Índice activo ── */
+const tocLinks = $$('.toc a');
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { tocLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id))); } }); }, { rootMargin: '-45% 0px -50% 0px' });
+$$('main > section[id]').forEach(s => io.observe(s));
+
+/* ── Personajes de ejemplo (SVG propio) ── */
+const STATES = [['trabajando', 'Trabajando'], ['aviso', 'Aviso'], ['bloqueo', 'Bloqueo'], ['durmiendo', 'Durmiendo']];
+function face(st) {
+  let eyes = '', brows = '', mouth = '', extra = '';
+  if (st === 'durmiendo') { eyes = '<path d="M43 70q5 4 10 0M67 70q5 4 10 0"/>'; mouth = '<path d="M55 86q5 3 10 0"/>'; extra = '<text x="88" y="46" font-size="14" font-family="Figtree" fill="currentColor" stroke="none">z</text><text x="97" y="34" font-size="10" font-family="Figtree" fill="currentColor" stroke="none">z</text>'; }
+  else {
+    const r = st === 'aviso' ? 4.2 : 3.6;
+    eyes = `<circle cx="48" cy="70" r="${r}" fill="currentColor" stroke="none"/><circle cx="72" cy="70" r="${r}" fill="currentColor" stroke="none"/>`;
+    if (st === 'trabajando') mouth = '<path d="M51 83q9 8 18 0"/>';
+    if (st === 'aviso') { brows = '<path d="M41 60l12-4M79 60l-12-4"/>'; mouth = '<circle cx="60" cy="87" r="3.4"/>'; }
+    if (st === 'bloqueo') { brows = '<path d="M41 57l13 6M79 57l-13 6" stroke-width="3.4"/>'; mouth = '<path d="M51 88h18"/>'; }
+  }
+  return eyes + brows + mouth + extra;
+}
+function charSVG(set, st) {
+  const acc = 'var(--p-acc)';
+  let body = '', dy = 0;
+  if (set === 'gato') body = `<path d="M30 62 34 26 53 43q7-2 14 0L86 26l4 36q2 42-30 44-32-2-30-44z" fill="color-mix(in srgb, ${acc} 14%, transparent)"/><path d="M24 76l14 2M24 84l14-1M96 76l-14 2M96 84l-14-1" stroke-width="1.6"/>`;
+  if (set === 'planta') {
+    const droop = st === 'bloqueo' ? 38 : st === 'aviso' ? 18 : st === 'durmiendo' ? 26 : 0;
+    body = `<g transform="rotate(${-droop * .3} 60 84)"><path d="M60 84V40"/><path d="M60 58c-16-4-26-16-24-26 14 0 24 12 24 26zM60 48c14-6 24-18 20-30-14 2-22 16-20 30z" fill="color-mix(in srgb, ${acc} 22%, transparent)" transform="rotate(${droop} 60 58)"/></g><path d="M36 84h48l-7 44H43z" fill="color-mix(in srgb, ${acc} 10%, transparent)"/><path d="M33 84h54"/>`;
+    dy = 34;
+  }
+  if (set === 'garabato') body = `<path d="M60 32c22-3 35 13 34 34 0 26-15 40-36 39-22 0-33-14-32-36 1-22 12-34 34-37z" fill="color-mix(in srgb, ${acc} 14%, transparent)"/><path d="M58 32c-2-8 4-14 10-12" />`;
+  const f = set === 'planta' ? `<g transform="translate(0 ${dy}) scale(1)" transform-origin="60 78"><g transform="translate(12 7) scale(.8)">${face(st)}</g></g>` : face(st);
+  return `<svg class="char" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${set}, ${st}">${body}${f}</svg>`;
+}
+function placeholderSVG() {
+  return `<svg class="char" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" role="img" aria-label="Personaje sin personalizar"><rect x="22" y="22" width="76" height="100" rx="12" opacity=".5"/><path d="M50 64h20M60 54v20" opacity=".5"/></svg>`;
+}
+
+/* ── Sonidos sintetizados ── */
+let actx = null;
+const MOMENTS = [['aviso', 'Al avisar'], ['q20', 'Quedan 20 s'], ['bloqueo', 'Al bloquear'], ['despertar', 'Tras el descanso']];
+const TIMBRE = { gato: 'triangle', planta: 'sine', garabato: 'square', imagen: 'sine' };
+const NOTES = { aviso: [660, 880], q20: [880, 880, 880], bloqueo: [520, 390, 260], despertar: [440, 554, 660, 880] };
+function play(set, m, btn) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = actx.currentTime + .02, step = m === 'q20' ? .13 : .17;
+    NOTES[m].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = TIMBRE[set] || 'sine';
+      o.frequency.setValueAtTime(f * (set === 'planta' ? .5 : 1), t0 + i * step);
+      if (set === 'gato') o.frequency.exponentialRampToValueAtTime(f * 1.25, t0 + i * step + step * .9);
+      g.gain.setValueAtTime(0, t0 + i * step);
+      g.gain.linearRampToValueAtTime(set === 'garabato' ? .03 : .08, t0 + i * step + .015);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + i * step + step * .95);
+      o.connect(g).connect(actx.destination); o.start(t0 + i * step); o.stop(t0 + i * step + step);
+    });
+    if (btn) { btn.classList.add('playing'); setTimeout(() => btn.classList.remove('playing'), NOTES[m].length * step * 1000 + 60); }
+  } catch (e) {}
+}
+const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+
+/* ── Demos de personalización ── */
+$$('[data-custom]').forEach(box => {
+  let set = 'gato', img = null;
+  const statesEl = $('[data-states]', box), mainEl = $('[data-main]', box), soundsEl = $('[data-sounds]', box);
+  const before = $('[data-before]', box), after = $('[data-after]', box);
+  const visual = st => img ? `<img src="${img}" alt="Tu imagen, estado ${st}">` : charSVG(set, st);
+  function render() {
+    statesEl.innerHTML = STATES.map(([k, l]) => `<div class="state"><div class="slot">${visual(k)}</div>${l}</div>`).join('');
+    if (mainEl) {
+      const swap = () => { mainEl.innerHTML = visual('trabajando'); };
+      if (mainEl.classList.contains('who') && !RM.matches && mainEl.innerHTML) { mainEl.classList.add('swap'); setTimeout(() => { swap(); mainEl.classList.remove('swap'); }, 180); } else swap();
+    }
+    if (before) before.innerHTML = placeholderSVG();
+    if (after) after.innerHTML = visual('aviso');
+  }
+  soundsEl.innerHTML = MOMENTS.map(([k, l]) => `<button class="snd" type="button" data-m="${k}">${playIcon}${l}</button>`).join('');
+  soundsEl.addEventListener('click', e => { const b = e.target.closest('.snd'); if (b) play(img ? 'imagen' : set, b.dataset.m, b); });
+  const pickers = $$('[data-set]', box);
+  pickers.forEach(b => {
+    if (b.classList.contains('stk')) b.innerHTML = charSVG(b.dataset.set, 'trabajando');
+    b.addEventListener('click', () => { set = b.dataset.set; img = null; const fi = $('[data-file]', box); if (fi) fi.value = ''; pickers.forEach(p => p.setAttribute('aria-pressed', String(p === b))); render(); });
+  });
+  const file = $('[data-file]', box);
+  if (file) file.addEventListener('change', () => { const f = file.files && file.files[0]; if (!f) return; if (img) URL.revokeObjectURL(img); img = URL.createObjectURL(f); pickers.forEach(p => p.setAttribute('aria-pressed', 'false')); render(); });
+  render();
+});
+
+/* ── Niveles de interrupción ── */
+const LEVELS = [
+  ['Ligero: te avisa y suena, pero nunca bloquea.', 'Teclado libre', false],
+  ['Intermedio (por defecto): bloquea el teclado en los bloqueos y durante el descanso.', 'Teclado bloqueado · el ratón sigue libre para pulsar «Descansar»', true],
+  ['Estricto: además, un aviso grande en el centro de la pantalla.', 'Teclado bloqueado y aviso central · el ratón sigue libre', true]
+];
+$$('[data-levels]').forEach(box => {
+  const btns = $$('[data-l]', box), txt = $('[data-lvl-text]', box), kbd = $('[data-lvl-kbd]', box);
+  const show = i => { btns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.l === i))); txt.textContent = LEVELS[i][0]; $('span', kbd).textContent = LEVELS[i][1]; kbd.classList.toggle('lock', LEVELS[i][2]); };
+  btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.l)));
+  show(1);
+});
+$$('.seg, .tabs-c').forEach(g => { if (g.closest('[data-levels]')) return; const bs = $$('button', g); bs.forEach(b => b.addEventListener('click', () => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))))); });
+
+/* ── Fichas / notas de citas ── */
+const REFS = {
+  talens: { a: 'Talens-Estarelles et al., 2023', d: 'Estudio experimental · 29 usuarios con síntomas · 2 semanas', r: 'Con recordatorios 20-20-20 bajaron los síntomas de fatiga visual y de ojo seco.', l: 'La mejora no se mantuvo una semana después; los signos medibles no cambiaron.', u: 'https://doi.org/10.1016/j.clae.2022.101744' },
+  johnson: { a: 'Johnson y Rosenfield, 2023', d: 'Ensayo cruzado · 30 jóvenes · tarea de 40 min en tableta', r: 'Pausas de 20 s cada 5, 10, 20 o 40 min: sin efecto en síntomas, velocidad ni precisión.', l: 'Solo probó pausas de 20 segundos y sesiones cortas.', u: 'https://doi.org/10.1097/OPX.0000000000001971' },
+  redondo: { a: 'Redondo et al., 2025', d: 'Ensayo cruzado · 24 adultos jóvenes · lectura de 40 min', r: 'Menos irritación y fatiga con pausas cada 10 min o a demanda que sin pausas.', l: 'El retraso acomodativo no cambió; muestra pequeña.', u: 'https://doi.org/10.1016/j.exer.2025.110463' },
+  aao: { a: 'American Academy of Ophthalmology, 2024', d: 'Recomendación profesional', r: 'Con pantallas parpadeamos unas 5–7 veces por minuto en lugar de 15. La fatiga visual molesta pero no daña permanentemente.', l: 'Página divulgativa, no un estudio.', u: 'https://www.aao.org/eye-health/glasses-contacts/computer-usage' },
+  sheppard: { a: 'Sheppard y Wolffsohn, 2018', d: 'Revisión', r: 'Síntomas de enfoque/visión binocular y síntomas de ojo seco son dos familias distintas; suelen ser transitorios.', l: 'Revisión narrativa.', u: 'https://doi.org/10.1136/bmjophth-2018-000146' },
+  rijal: { a: 'Rijal et al., 2026', d: 'Revisión sistemática y metaanálisis de cohortes', r: 'Usar ordenador o ratón más de 4 h/día se asocia a más molestias de brazo, cuello y hombro (RR 1,25).', l: 'Asociación, no causa.', u: 'https://doi.org/10.1177/10519815261454977' },
+  who: { a: 'Bull et al., 2020 (OMS)', d: 'Guía de la Organización Mundial de la Salud', r: 'Recomienda reducir el sedentarismo en todas las edades.', l: 'La evidencia no permite fijar un umbral de tiempo sentado.', u: 'https://doi.org/10.1136/bjsports-2020-102955' }
+};
+// A: ficha desplegable
+const aF = $('#aFicha');
+$$('#a [data-ficha]').forEach(b => b.addEventListener('click', () => {
+  const r = REFS[b.dataset.ficha], same = !aF.hidden && aF.dataset.k === b.dataset.ficha;
+  if (same) { aF.hidden = true; return; }
+  aF.dataset.k = b.dataset.ficha;
+  aF.innerHTML = `<div><dt>Fuente</dt><dd>${r.a}</dd></div><div><dt>Diseño</dt><dd>${r.d}</dd></div><div><dt>Resultado</dt><dd>${r.r}</dd></div><div><dt>Límite</dt><dd>${r.l}</dd></div><div><dt>Enlace</dt><dd><a href="${r.u}">${r.u.replace('https://', '')}</a></dd></div>`;
+  aF.hidden = false;
+}));
+// B: nota emergente anclada
+const pop = document.createElement('div'); pop.className = 'pop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Fuente');
+$('#b').appendChild(pop); $('#b').style.position = 'relative';
+let popFor = null;
+function closePop() { pop.hidden = true; if (popFor) popFor.setAttribute('aria-expanded', 'false'); popFor = null; }
+$$('#b [data-pop]').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.addEventListener('click', e => {
+  e.stopPropagation();
+  if (popFor === b) { closePop(); return; }
+  const r = REFS[b.dataset.pop], host = $('#b').getBoundingClientRect(), br = b.getBoundingClientRect();
+  pop.innerHTML = `<b>${r.a}</b><p>${r.r}</p><p style="margin-top:6px">${r.d}. ${r.l}</p><a href="${r.u}">Leer la fuente</a>`;
+  const w = Math.min(340, innerWidth - 32);
+  let left = br.left - host.left - 12; left = Math.max(16, Math.min(left, host.width - w - 16));
+  pop.style.left = left + 'px'; pop.style.top = (br.bottom - host.top + 8) + 'px';
+  pop.style.setProperty('--ox', (br.left - host.left - left + 6) + 'px');
+  if (popFor) popFor.setAttribute('aria-expanded', 'false');
+  popFor = b; b.setAttribute('aria-expanded', 'true'); pop.hidden = false;
+}); });
+document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) closePop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { const f = popFor; closePop(); f && f.focus(); } });
+
+/* ── Paisaje por planos (B) ── */
+function horizon(svg, tall) {
+  const H = tall ? 225 : 120, base = tall ? 130 : 60;
+  const ridge = (y, amp, seed) => { let d = `M0 ${H} L0 ${y}`; for (let x = 0; x <= 400; x += 20) { d += ` L${x} ${(y - amp * (Math.sin(x / 37 + seed) * .6 + Math.sin(x / 13 + seed * 2) * .25)).toFixed(1)}`; } return d + ` L400 ${H} Z`; };
+  svg.setAttribute('viewBox', `0 0 400 ${H}`);
+  svg.innerHTML = `<defs><linearGradient id="sky${tall ? 't' : 's'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--p-bg)"/><stop offset="1" stop-color="color-mix(in srgb, var(--p-acc) 22%, var(--p-bg))"/></linearGradient></defs>
+  <rect width="400" height="${base + 2}" fill="url(#sky${tall ? 't' : 's'})"/>
+  <line x1="0" y1="${base}" x2="400" y2="${base}" class="hz-line" vector-effect="non-scaling-stroke" ${tall ? 'id="bHz"' : ''}/>
+  <path d="${ridge(base + 6, 8, 1)}" fill="var(--far3)"/><path d="${ridge(base + 26, 12, 3)}" fill="var(--far2)"/><path d="${ridge(base + 52, 16, 5)}" fill="var(--far1)"/>`;
+}
+$$('[data-horizon]').forEach(s => horizon(s, s.dataset.horizon === 'tall'));
+
+/* ── Demo A ── */
+const aTicks = $('#aTicks'), eSvg = '<svg viewBox="0 0 24 24"><path d="M4 3h16M4 3v18M4 12h12M4 21h16" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>';
+aTicks.innerHTML = Array.from({ length: 20 }, () => `<i>${eSvg}</i>`).join('');
+let aRun = null;
+$('#aStart').addEventListener('click', () => {
+  const chart = $('#aChart'), btn = $('#aStart'), out = $('#aCount'), ticks = $$('i', aTicks);
+  if (aRun) { clearInterval(aRun); aRun = null; chart.classList.remove('far'); ticks.forEach(t => t.classList.remove('gone')); btn.textContent = 'Mirar lejos · 20 s'; out.textContent = ''; return; }
+  let s = 20; chart.classList.add('far'); btn.textContent = 'Parar'; out.textContent = 'Quedan 20 s: mira algo lejano';
+  aRun = setInterval(() => { s--; ticks[19 - s] && ticks[19 - s].classList.add('gone'); out.textContent = s > 0 ? `Quedan ${s} s` : 'Listo. Vuelve a la pantalla.';
+    if (s <= 0) { clearInterval(aRun); aRun = null; chart.classList.remove('far'); btn.textContent = 'Otra vez'; setTimeout(() => ticks.forEach(t => t.classList.remove('gone')), 1200); } }, 1000);
+});
+
+/* ── Demo B ── */
+let bRun = null, bAnim = null;
+$('#bStart').addEventListener('click', () => {
+  const demo = $('#bDemo'), btn = $('#bStart'), out = $('#bTimer'), hz = $('#bHz');
+  const stop = msg => { clearInterval(bRun); bRun = null; demo.dataset.focus = 'near'; btn.textContent = 'Mirar lejos 20 segundos'; out.textContent = msg; if (bAnim) { bAnim.cancel(); bAnim = null; } };
+  if (bRun) { stop('Puedes volver a intentarlo cuando quieras.'); return; }
+  demo.dataset.focus = 'far'; btn.textContent = 'Parar'; let s = 20; out.textContent = 'Quedan 20 s';
+  if (hz && hz.animate) { const L = 400; hz.style.strokeDasharray = L; bAnim = hz.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 20000, easing: 'linear', fill: 'forwards' }); }
+  bRun = setInterval(() => { s--; out.textContent = `Quedan ${s} s`; if (s <= 0) stop('Listo. ¿Ves cómo vuelve el foco?'); }, 1000);
+});
+
+/* ── Calculadora C ── */
+const cW = $('#cWork'), cR = $('#cRest'), cH = $('#cHours');
+function cCalc() {
+  const w = +cW.value, r = +cR.value, h = +cH.value, breaks = Math.floor(h * 60 / w), total = Math.round(breaks * r / 60);
+  $('#cWorkV').textContent = w + ' min'; $('#cRestV').textContent = r + ' s'; $('#cHoursV').textContent = h + ' h';
+  $('#cBreaks').textContent = breaks; $('#cTotal').textContent = total + ' min';
+  const ref = Math.floor(h * 3) * 20 / 60, diff = (breaks * r / 60) - ref;
+  $('#cLonger').textContent = Math.abs(diff) < .5 ? 'igual' : (diff > 0 ? '+' : '−') + Math.round(Math.abs(diff)) + ' min';
+  const perH = 60 / w; let html = '';
+  for (let i = 0; i < h; i++) {
+    const n = Math.max(1, Math.round(perH)); let cells = '';
+    for (let j = 0; j < n; j++) cells += `<span class="w" style="width:${Math.max(10, w * 3.2)}px"></span><span class="r" title="pausa"></span>`;
+    html += `<div class="c-day"><div class="h tnum">${String(9 + i).padStart(2, '0')}:00</div><div class="cells">${perH < 1 && i % Math.round(1 / perH) ? '<span class="w" style="width:200px"></span>' : cells}</div></div>`;
+  }
+  $('#cDay').innerHTML = html;
+}
+[cW, cR, cH].forEach(i => i.addEventListener('input', cCalc)); cCalc();
+
+/* ── Maquetas del primer pantallazo ── */
+const now = new Date(), hh = now.getHours(), mm = now.getMinutes();
+const nextPause = (() => { const m = mm % 20; return 20 - m; })();
+const MOCKS = {
+  'a-desk': `<div style="width:1200px;height:760px;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);position:relative">
+    <div style="display:flex;align-items:center;gap:36px;padding:28px 56px;font:700 14px var(--p-body)"><span style="font:800 22px Archivo;font-variation-settings:'wdth' 120;letter-spacing:.08em">BREAKSY</span><span style="color:var(--p-muted)">Por qué descansar</span><span style="color:var(--p-muted)">Personalizar</span><span style="color:var(--p-muted)">Documentación</span><span style="margin-left:auto;border:1px solid var(--p-line);padding:9px 14px">Descargar</span></div>
+    <div style="position:absolute;left:56px;top:120px;width:760px">
+      <div class="chart" style="font-size:150px;line-height:.9"><div class="ln"><span>Lejos</span><span>6/60</span></div></div>
+      <div class="chart" style="font-size:62px;margin-top:18px"><div class="ln"><span>cada 20 min</span><span>6/36</span></div></div>
+      <div class="chart" style="font-size:31px;margin-top:16px"><div class="ln"><span>Breaksy te lo recuerda</span><span>6/18</span></div></div>
+      <div class="chart" style="font-size:19px;margin-top:14px"><div class="ln"><span>y si lo ignoras, insiste hasta que descanses</span><span>6/9</span></div></div>
+      <div class="chart" style="font-size:12px;margin-top:12px"><div class="ln"><span style="color:var(--p-muted)">Windows 10 y 11 · gratis · v0.2</span><span>6/6</span></div></div>
+      <div style="display:flex;gap:16px;margin-top:40px"><span class="btn btn-p" style="font-size:17px">Descargar para Windows</span><span class="btn btn-s" style="font-size:17px">Lo que dicen los estudios</span></div>
+    </div>
+    <div style="position:absolute;right:56px;bottom:56px;width:250px;font-size:14px;color:var(--p-muted);border-top:1px solid var(--p-line);padding-top:12px">Tu personaje en la esquina de la pantalla. Cuenta, avisa y, si hace falta, bloquea el teclado.</div>
+  </div>`,
+  'a-mob': `<div style="width:390px;height:800px;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);padding:22px 20px;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;font:800 16px Archivo;font-variation-settings:'wdth' 120;letter-spacing:.08em">BREAKSY<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 3h16M4 3v18M4 12h12M4 21h16" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+    <div class="chart" style="font-size:80px;margin-top:70px;line-height:.9"><div class="ln" style="grid-template-columns:1fr"><span>Lejos</span></div></div>
+    <div style="font:600 11px var(--mono);color:var(--p-muted)">6/60</div>
+    <div class="chart" style="font-size:36px;margin-top:16px"><div class="ln" style="grid-template-columns:1fr"><span>cada 20 min</span></div></div>
+    <div class="chart" style="font-size:20px;margin-top:12px"><div class="ln" style="grid-template-columns:1fr"><span>Breaksy te lo recuerda</span></div></div>
+    <div class="chart" style="font-size:14px;margin-top:10px"><div class="ln" style="grid-template-columns:1fr"><span>y si lo ignoras, insiste</span></div></div>
+    <div style="position:absolute;left:20px;right:20px;bottom:36px"><span class="btn btn-p" style="width:100%;justify-content:center">Descargar para Windows</span><p style="text-align:center;font-size:12px;color:var(--p-muted);margin-top:12px">Windows 10 y 11 · gratis · v0.2</p></div>
+  </div>`,
+  'b-desk': `<div style="width:1200px;height:760px;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);position:relative;overflow:hidden">
+    <svg data-horizon-mock style="position:absolute;left:0;top:0;width:1200px;height:520px;filter:blur(5px)" preserveAspectRatio="none"></svg>
+    <div style="position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:32px;padding:26px 56px;font-size:15px"><b style="font:600 22px 'Bricolage Grotesque'">Breaksy</b><span style="color:var(--p-muted)">Por qué descansar</span><span style="color:var(--p-muted)">Personalizar</span><span style="color:var(--p-muted)">Documentación</span><span style="color:var(--p-muted)">GitHub</span><span class="btn btn-p" style="margin-left:auto;padding:11px 18px;font-size:15px">Descargar</span></div>
+    <div style="position:absolute;right:70px;top:300px;font-size:14px;color:var(--p-muted)">≈ 6 m</div>
+    <div style="position:absolute;left:56px;bottom:64px;width:640px">
+      <p style="font:300 92px/0.98 'Bricolage Grotesque';font-variation-settings:'opsz' 96;letter-spacing:-.045em">Mira algo lejano.<br><span style="color:var(--p-muted)">Luego vuelve.</span></p>
+      <p style="font-size:19px;color:var(--p-muted);margin-top:22px;max-width:520px">Breaksy vive en una esquina de tu pantalla de Windows. Cada 20 minutos te pide 40 segundos mirando lejos, y si no le haces caso, insiste.</p>
+      <div style="display:flex;gap:14px;margin-top:28px;align-items:center"><span class="btn btn-p" style="font-size:17px">Descargar para Windows</span><span class="btn btn-s" style="font-size:17px">Por qué descansar</span><span style="font-size:13px;color:var(--p-muted);margin-left:8px">Windows 10 y 11 · v0.2</span></div>
+    </div>
+    <div style="position:absolute;right:120px;bottom:120px;width:120px;height:140px" data-mock-char></div>
+  </div>`,
+  'b-mob': `<div style="width:390px;height:800px;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);position:relative;overflow:hidden">
+    <svg data-horizon-mock style="position:absolute;left:0;top:0;width:390px;height:380px;filter:blur(4px)" preserveAspectRatio="none"></svg>
+    <div style="position:absolute;left:20px;right:20px;top:20px;display:flex;justify-content:space-between;align-items:center"><b style="font:600 20px 'Bricolage Grotesque'">Breaksy</b><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div style="position:absolute;left:20px;right:20px;bottom:40px">
+      <p style="font:300 50px/1 'Bricolage Grotesque';letter-spacing:-.04em">Mira algo lejano.<br><span style="color:var(--p-muted)">Luego vuelve.</span></p>
+      <p style="font-size:16px;color:var(--p-muted);margin-top:16px">Cada 20 minutos, 40 segundos mirando lejos. Si no le haces caso, insiste.</p>
+      <span class="btn btn-p" style="width:100%;justify-content:center;margin-top:22px">Descargar para Windows</span>
+      <p style="text-align:center;font-size:12px;color:var(--p-muted);margin-top:10px">Windows 10 y 11 · v0.2</p>
+    </div>
+  </div>`,
+  'c-desk': `<div style="width:1200px;height:760px;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);position:relative;padding:0 56px">
+    <div style="display:flex;gap:6px;padding-top:22px"><span style="background:var(--p-surface);border:1px solid var(--p-line);border-bottom:0;padding:10px 18px;border-radius:8px 8px 0 0;font-weight:600">Inicio</span><span style="border:1px solid var(--p-line);border-bottom:0;padding:10px 18px;border-radius:8px 8px 0 0;color:var(--p-muted)">Por qué descansar</span><span style="border:1px solid var(--p-line);border-bottom:0;padding:10px 18px;border-radius:8px 8px 0 0;color:var(--p-muted)">Documentación</span><span class="btn" style="margin-left:auto;background:var(--p-ink);color:var(--p-bg);padding:10px 16px;font-size:15px">Descargar</span></div>
+    <div class="page" style="height:660px;border-radius:0 10px 10px 10px;position:relative;padding:36px 40px">
+      <p style="font:700 64px/1.02 'Bricolage Grotesque';letter-spacing:-.03em;max-width:620px">Tu jornada,<br>con pausas dentro.</p>
+      <p style="font-size:18px;color:var(--p-muted);margin-top:16px;max-width:520px">Breaksy cuenta tu trabajo en ciclos de 20 minutos y te pide 40 segundos mirando lejos. Si no paras, insiste.</p>
+      <div style="display:flex;gap:14px;margin-top:24px"><span class="btn" style="background:var(--p-ink);color:var(--p-bg)">Descargar para Windows</span><span class="btn btn-s">Por qué descansar</span></div>
+      <div style="position:absolute;left:40px;right:360px;top:400px" data-mock-day></div>
+      <div style="position:absolute;right:40px;top:60px;width:280px;text-align:right"><p class="hand" style="font-size:22px">si empezaste a las 9:00,<br>tu próxima pausa es en</p><p style="font:700 72px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;margin-top:6px">${nextPause} min</p></div>
+    </div>
+  </div>`,
+  'c-mob': `<div style="width:390px;height:800px;background:var(--p-bg);color:var(--p-ink);font-family:var(--p-body);padding:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:700 20px 'Bricolage Grotesque'">Breaksy</b><span style="font-size:13px;color:var(--p-muted)">Menú</span></div>
+    <div class="page" style="margin-top:16px;padding:22px 18px;height:720px;position:relative">
+      <p class="hand" style="font-size:18px">próxima pausa en <b style="font-family:'Bricolage Grotesque'">${nextPause} min</b></p>
+      <p style="font:700 40px/1.02 'Bricolage Grotesque';letter-spacing:-.03em;margin-top:14px">Tu jornada, con pausas dentro.</p>
+      <p style="font-size:15px;color:var(--p-muted);margin-top:12px">Ciclos de 20 minutos y 40 segundos mirando lejos.</p>
+      <div style="margin-top:22px" data-mock-day="4"></div>
+      <span class="btn" style="position:absolute;left:18px;right:18px;bottom:22px;justify-content:center;background:var(--p-ink);color:var(--p-bg)">Descargar para Windows</span>
+    </div>
+  </div>`
+};
+$$('[data-mock]').forEach(c => {
+  c.innerHTML = MOCKS[c.dataset.mock];
+  $$('[data-horizon-mock]', c).forEach(s => horizon(s, false));
+  const ch = $('[data-mock-char]', c); if (ch) ch.innerHTML = charSVG('gato', 'trabajando');
+  const d = $('[data-mock-day]', c);
+  if (d) { const rows = +(d.dataset.mockDay || 3); let h = ''; for (let i = 0; i < rows; i++) { h += `<div class="c-day"><div class="h tnum">${String(9 + i).padStart(2, '0')}:00</div><div class="cells">${'<span class="w" style="width:64px"></span><span class="r"></span>'.repeat(3)}</div></div>`; } const mins = (hh - 9) * 60 + mm, inside = mins >= 0 && mins < rows * 60, pos = inside ? mins : 80;
+    h += `<div class="now-line" style="top:${(pos / 60) * 36 + 6}px" title="${inside ? 'ahora' : 'ahora (ejemplo)'}"></div>`;
+    d.innerHTML = h; if (!d.style.position) d.style.position = 'relative'; }
+});
+const fit = () => $$('.mock').forEach(m => { const c = $('.canvas', m), w = m.classList.contains('m') ? 390 : 1200; c.style.setProperty('--s', m.clientWidth / w); });
+new ResizeObserver(fit).observe(document.body); fit();
+
+/* ── Puntos de la comparativa ── */
+$$('#cmp td[data-s]').forEach(td => { const s = +td.dataset.s; td.innerHTML = `<span class="score" role="img" aria-label="${s} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</span> <span class="vh">${s}</span>`; });
+})();
+</script>
+</body>
+</html>

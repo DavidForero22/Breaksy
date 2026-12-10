@@ -1,0 +1,59 @@
+/* Identidad Cuaderno: los mismos colores que src/Themes/Cuaderno.*.xaml de la app. */
+:root {
+  --paper: #FFFDF8;
+  --paper-2: #F6F1E6;
+  --desk: #E4DCCB;
+  --hover: #E9E4DA;
+  --border: #DCD2C0;
+  --border-strong: #999286;
+  --ink: #1C1B19;
+  --ink-hover: #403F3D;
+  --on-ink: #FFFDF8;
+  --muted: #5F5A52;
+  --accent: #C23B27;
+  --margin: #D9604C;
+  --rule: #C6D3E0;
+  --calm: #2F5FA7;
+  --warn: #B57F0E;
+  --rest: #4F6787;
+  --idle: #7A746A;
+  --char-filter: none;
+  --shadow: rgb(0 0 0 / .2);
+
+  /* Ritmo: todo el texto vive sobre un rayado de 32 px. */
+  --line: 32px;
+  /* El margen rojo se desplaza en pantallas anchas para centrar la composición. */
+  --mcol: clamp(260px, calc((100vw - 920px) / 2), 520px);
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Figtree Variable", "Figtree", system-ui, sans-serif;
+  --font-hand: "Patrick Hand", "Segoe Print", cursive;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #23211E; --paper-2: #1A1917; --desk: #121110; --hover: #2D2A26;
+    --border: #3B3732; --border-strong: #8A857E; --ink: #F1ECE2; --ink-hover: #D0CCC3;
+    --on-ink: #23211E; --muted: #B3AC9F; --accent: #F07B64; --margin: #8E3B30;
+    --rule: #34393F; --calm: #7FA6E8; --warn: #E8B44A; --rest: #93A6C2; --idle: #9A948A;
+    --char-filter: brightness(.9);
+    --shadow: rgb(0 0 0 / .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #23211E; --paper-2: #1A1917; --desk: #121110; --hover: #2D2A26;
+  --border: #3B3732; --border-strong: #8A857E; --ink: #F1ECE2; --ink-hover: #D0CCC3;
+  --on-ink: #23211E; --muted: #B3AC9F; --accent: #F07B64; --margin: #8E3B30;
+  --rule: #34393F; --calm: #7FA6E8; --warn: #E8B44A; --rest: #93A6C2; --idle: #9A948A;
+  --char-filter: brightness(.9);
+  --shadow: rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+
+@media (max-width: 760px) {
+  :root { --mcol: 34px; }
+}

@@ -2,18 +2,31 @@
     {
         "version": 0.2,
         "date": "08/25/2026",
-        "changes": [
-            "Developer options added",
-            "Fallback images added"
-        ]
+        "changes": {
+            "en": [
+                "Developer options added",
+                "Fallback images added"
+            ],
+            "es": [
+                "Opciones de desarrollador",
+                "Imágenes por defecto para cada estado"
+            ]
+        }
     },
     {
         "version": 0.1,
         "date": "08/24/2026",
-        "changes": [
-            "Basic system operation",
-            "Settings window with an option to mute sounds",
-            "WIP Interface"
-        ]
+        "changes": {
+            "en": [
+                "Basic system operation",
+                "Settings window with an option to mute sounds",
+                "WIP Interface"
+            ],
+            "es": [
+                "Funcionamiento básico del sistema",
+                "Ventana de configuración con opción para silenciar sonidos",
+                "Interfaz en desarrollo"
+            ]
+        }
     }
 ]

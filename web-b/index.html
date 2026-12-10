@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Breaksy · Mira algo lejano. Luego vuelve.</title>
+    <meta name="description" content="Breaksy vive en una esquina de tu pantalla de Windows. Cada 20 minutos te pide 40 segundos mirando lejos, y si no le haces caso, insiste." />
+    <meta name="theme-color" content="#12161D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Aplica el tema guardado antes de pintar para evitar un destello.
+      try { var t = localStorage.getItem("breaksy.theme"); if (t === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

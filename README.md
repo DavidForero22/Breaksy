@@ -107,7 +107,8 @@ Breaksy/
 │   ├── ViewModels/             # Presentation logic (MVVM)
 │   └── Views/                  # XAML windows and controls
 ├── Breaksy.sln
-└── version.json                # Release history for the public website
+├── version.json                # Release history for the public website
+└── web/                        # Public website (React + Vite, Bun, Vercel)
 ```
 
 Each piece is described in [Architecture](docs/en/architecture.md).
