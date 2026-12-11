@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaksy · Propuestas para «Saber más»</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque Variable"; src: url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Figtree Variable"; src: url(fonts/figtree-latin-wght-normal.woff2) format("woff2-variations"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Patrick Hand"; src: url(fonts/patrick-hand-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #12161D; --surface: #1A2029; --line: #29313D;
+  --far1: #2A3442; --far2: #36414F; --far3: #465264;
+  --muted: #93A4B6; --ink: #EEE8DC;
+  --acc: #F2A65A; --acc-ink: #1A1206; --acc-text: #F2A65A; --blush: #E07A63;
+  --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --body: "Figtree Variable", system-ui, sans-serif;
+  --hand: "Patrick Hand", "Comic Sans MS", cursive;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --gutter: clamp(20px, 5vw, 64px); --max: 1200px;
+  --shadow: 0 14px 36px rgb(0 0 0 / .4);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #EEF1F3; --surface: #E3E8EC; --line: #C9D1D8;
+  --far1: #C3CDD6; --far2: #AFBBC6; --far3: #98A6B3;
+  --muted: #4F5D6C; --ink: #151A22;
+  --acc: #B4570E; --acc-ink: #FFF8F0; --acc-text: #9C4A08; --blush: #B5432C;
+  --shadow: 0 14px 36px rgb(21 26 34 / .14);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 96; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(46px, 7.6vw, 100px); letter-spacing: -.045em; line-height: .98; }
+h2 { font-size: clamp(30px, 4vw, 52px); }
+h3 { font-size: clamp(21px, 2.1vw, 27px); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+p { text-wrap: pretty; }
+a { color: var(--acc-text); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+::selection { background: var(--acc); color: var(--acc-ink); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.hand { font-family: var(--hand); letter-spacing: 0; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.btn { appearance: none; cursor: pointer; display: inline-flex; align-items: center; font: 600 15px/1 var(--body); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; }
+.icon-btn { appearance: none; cursor: pointer; width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; }
+.btn-p { background: var(--acc); color: var(--acc-ink); border-color: transparent; }
+
+/* ── Cabecera de la web (simulada) ───────────────────────────────────── */
+.sh { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.sh .row { display: flex; align-items: center; gap: 28px; padding-block: 18px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 23px/1 var(--display); letter-spacing: -.03em; }
+.logo svg { width: 28px; height: 20px; }
+.sh nav { display: flex; gap: 26px; font-size: 15px; }
+.sh nav a { color: var(--muted); text-decoration: none; }
+.sh nav a[aria-current] { color: var(--ink); }
+.sh .tools { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+@media (max-width: 760px) { .sh nav { display: none; } }
+
+/* ── Capa de propuesta (no forma parte de la web) ────────────────────── */
+.chrome { border-bottom: 1px dashed var(--far3); background: color-mix(in srgb, var(--surface) 60%, var(--bg)); }
+.chrome .wrap { padding-block: 28px 32px; display: grid; gap: 10px; }
+.chrome .tag { font: 400 22px/1 var(--hand); color: var(--acc-text); }
+.chrome h2 { font-size: clamp(28px, 3vw, 38px); }
+.chrome p { color: var(--muted); max-width: 70ch; font-size: 16px; }
+.chrome dl { display: grid; gap: 4px 40px; margin-top: 8px; font-size: 15px; }
+.chrome dt { color: var(--muted); font-size: 13px; }
+@media (min-width: 900px) { .chrome dl { grid-template-columns: 1fr 1fr; } }
+.switch { position: fixed; z-index: 50; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border: 1px solid var(--far3); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+.switch button { appearance: none; cursor: pointer; border: 0; background: transparent; color: var(--muted); padding: 10px 16px; border-radius: 999px; font: 500 14px/1 var(--body); white-space: nowrap; transition: background-color .2s, color .2s; }
+.switch button b { font-family: var(--hand); font-weight: 400; font-size: 18px; margin-right: 6px; color: var(--acc-text); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.switch button[aria-pressed="true"] b { color: var(--bg); }
+@media (max-width: 640px) { .switch button span { display: none; } .switch button b { margin: 0; } }
+.research { border-top: 1px dashed var(--far3); margin-top: clamp(80px, 10vw, 140px); background: color-mix(in srgb, var(--surface) 60%, var(--bg)); padding-block: 56px 120px; }
+.research h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 8px; }
+.research > .wrap > p { color: var(--muted); max-width: 66ch; }
+.research ul { display: grid; margin-top: 28px; border-top: 1px solid var(--line); }
+.research li { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; gap: 4px 32px; font-size: 15px; }
+.research li span { color: var(--muted); }
+@media (min-width: 900px) { .research li { grid-template-columns: 340px 1fr; } }
+
+/* ── Cabecera de la página ───────────────────────────────────────────── */
+.hero { padding-block: clamp(40px, 6vw, 80px) 0; }
+.hero .lead { margin-top: 24px; font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 54ch; }
+
+/* ── Piezas de contenido (iguales en todas las propuestas) ───────────── */
+sup.fn { line-height: 0; }
+sup.fn a, sup.fn button { appearance: none; border: 0; background: none; cursor: pointer; color: var(--acc-text); font: 600 .72em/1 var(--body); padding: 2px 3px; margin-left: 1px; border-radius: 4px; text-decoration: none; }
+.two { display: grid; gap: 36px; }
+.two p { color: var(--muted); max-width: 52ch; }
+.two h3 { margin-bottom: 12px; }
+@media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.quote { font: 300 clamp(22px, 2.6vw, 30px)/1.25 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.02em; max-width: 34ch; margin-top: clamp(36px, 5vw, 56px); color: var(--muted); }
+.ico { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--acc-text); flex: none; }
+.prob dl { display: grid; }
+.prob dt { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.prob dd { color: var(--muted); font-size: 16px; }
+.prob .help dd { color: var(--ink); }
+.r3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--acc); position: relative; margin-bottom: 28px; }
+.r3 > div { position: relative; padding: 26px 12px 0 0; display: grid; justify-items: start; }
+.r3 > div::before { content: ""; position: absolute; top: -7px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--acc); }
+.r3 small { font-size: 15px; color: var(--muted); }
+.r3 b { font: 300 clamp(64px, 11vw, 148px)/1 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.r3 span { font-size: 17px; font-weight: 600; }
+.r3 i { font-style: normal; font-weight: 400; color: var(--muted); display: block; font-size: 15px; }
+.r-text { max-width: 62ch; color: var(--muted); }
+.ticks li { position: relative; padding-left: 24px; color: var(--muted); max-width: 52ch; }
+.ticks li + li { margin-top: 12px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .78em; width: 11px; height: 1.5px; background: var(--acc); }
+.ticks.q li::before { top: .35em; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--far3); background: none; }
+.facts > div { padding-block: 18px; border-bottom: 1px solid var(--line); display: grid; gap: 4px 28px; }
+.facts { border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: 15px; }
+.facts dd { max-width: 64ch; }
+@media (min-width: 760px) { .facts > div { grid-template-columns: 220px 1fr; } }
+.disclaimer { margin-top: 32px; padding: 20px 22px; border-left: 2px solid var(--blush); background: var(--surface); border-radius: 0 14px 14px 0; max-width: 72ch; font-size: 16px; }
+.steps { display: grid; gap: 0; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.steps b { color: var(--acc-text); }
+.more-link { margin-top: 28px; }
+.doc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.doc-links a { display: inline-flex; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.refs { display: grid; gap: 14px; padding-left: 1.6em; font-size: 15px; color: var(--muted); list-style: decimal; max-width: 90ch; }
+.refs li { padding-left: 6px; scroll-margin-top: 110px; }
+.refs li::marker { color: var(--acc-text); font-variant-numeric: tabular-nums; }
+.refs li:target { color: var(--ink); }
+.refs a { overflow-wrap: anywhere; }
+.chip { display: inline-block; font: 600 12px/1 var(--body); padding: 5px 10px; border-radius: 999px; margin-bottom: 8px; }
+.chip.up { background: var(--acc); color: var(--acc-ink); }
+.chip.nil { border: 1px solid var(--far3); color: var(--muted); }
+.sec { scroll-margin-top: 96px; }
+
+/* ═══ A · Índice vivo ═══════════════════════════════════════════════════ */
+[data-v="a"] .shell { display: grid; gap: 0; padding-top: clamp(48px, 7vw, 96px); }
+@media (min-width: 960px) { [data-v="a"] .shell { grid-template-columns: 200px minmax(0, 1fr); gap: clamp(48px, 7vw, 112px); align-items: start; } }
+[data-v="a"] .rail { display: none; }
+@media (min-width: 960px) { [data-v="a"] .rail { display: block; position: sticky; top: 108px; } }
+.rail-t { font: 400 20px/1 var(--hand); color: var(--muted); margin-bottom: 14px; }
+.rail-track { position: relative; }
+.rail ol { border-left: 2px solid var(--line); }
+.rail li a { display: flex; gap: 12px; padding: 7px 0 7px 18px; color: var(--muted); font-size: 15px; text-decoration: none; transition: color .25s; line-height: 1.35; }
+.rail li a b { font-weight: 600; font-size: 13px; color: var(--far3); width: 20px; flex: none; padding-top: 1px; transition: color .25s; }
+.rail li.on a { color: var(--ink); }
+.rail li.on a b { color: var(--acc-text); }
+@media (hover: hover) { .rail li a:hover { color: var(--ink); } }
+.rail-fill { position: absolute; left: 0; top: 0; width: 2px; background: var(--acc); height: 0; transition: height .5s var(--ease-out); }
+.rail-sun { position: absolute; left: -6px; top: 0; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px var(--bg); transition: top .5s var(--ease-out); }
+[data-v="a"] .mbar { position: sticky; top: 77px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * var(--gutter)); padding: 10px var(--gutter); font-size: 14px; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.mbar b { color: var(--acc-text); }
+.mbar em { font-style: normal; color: var(--ink); }
+@media (min-width: 960px) { .mbar { display: none !important; } }
+[data-v="a"] .sec + .sec { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+[data-v="a"] .sec-h { display: flex; align-items: baseline; gap: 18px; margin-bottom: 20px; }
+[data-v="a"] .sec-h .n { font: 600 14px var(--body); color: var(--acc-text); }
+[data-v="a"] .intro { color: var(--muted); max-width: 62ch; font-size: 18px; margin-bottom: 36px; }
+[data-v="a"] .probs { display: grid; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+@media (min-width: 700px) { [data-v="a"] .probs { grid-template-columns: 1fr 1fr; } }
+[data-v="a"] .prob { padding: 28px 28px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
+[data-v="a"] .prob-h { display: flex; align-items: center; gap: 14px; }
+[data-v="a"] .prob dl { gap: 14px; }
+[data-v="a"] .prob .help { border-left: 2px solid var(--acc); padding-left: 14px; }
+[data-v="a"] .study { display: grid; gap: 10px 40px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+[data-v="a"] .studies { border-top: 1px solid var(--line); }
+@media (min-width: 800px) { [data-v="a"] .study { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } [data-v="a"] .study-h { grid-column: 1; } [data-v="a"] .study dl { grid-column: 2; grid-row: 1 / span 2; } }
+[data-v="a"] .study dl { display: grid; gap: 12px; }
+[data-v="a"] .study dl > div { display: grid; gap: 2px 20px; }
+@media (min-width: 560px) { [data-v="a"] .study dl > div { grid-template-columns: 84px 1fr; } }
+[data-v="a"] .study dt { color: var(--muted); font-size: 14px; }
+.study-src { font-size: 14px; color: var(--muted); }
+[data-v="a"] .unk { display: grid; gap: 40px; margin-top: 56px; }
+@media (min-width: 800px) { [data-v="a"] .unk { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.unk h3 { margin-bottom: 14px; }
+[data-v="a"] .steps3 { display: grid; gap: 0; }
+@media (min-width: 800px) { [data-v="a"] .steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; border-top: 2px solid var(--acc); } [data-v="a"] .steps3 li { position: relative; padding-top: 26px !important; border-bottom: 0 !important; grid-template-columns: 1fr !important; } [data-v="a"] .steps3 li::before { content: ""; position: absolute; top: -7px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--acc); } }
+
+/* ═══ B · Títulos que se quedan ═════════════════════════════════════════ */
+[data-v="b"] .sec { padding-block: clamp(56px, 8vw, 112px); border-top: 1px solid var(--line); }
+[data-v="b"] .sec:first-of-type { margin-top: clamp(40px, 5vw, 64px); }
+[data-v="b"] .split { display: grid; gap: 32px; }
+@media (min-width: 900px) { [data-v="b"] .split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 112px); align-items: start; } [data-v="b"] .side { position: sticky; top: 108px; } }
+[data-v="b"] .side .n { display: block; font: 300 clamp(64px, 7vw, 96px)/1 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.05em; color: var(--far2); margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+[data-v="b"] .side h2 { margin-bottom: 16px; }
+[data-v="b"] .side h2::after { content: ""; display: block; width: 44px; height: 2px; background: var(--acc); margin-top: 22px; }
+[data-v="b"] .intro { color: var(--muted); max-width: 40ch; }
+[data-v="b"] .prob { padding-block: 28px; border-bottom: 1px solid var(--line); display: grid; gap: 14px; }
+[data-v="b"] .probs { border-top: 1px solid var(--line); }
+[data-v="b"] .prob-h { display: flex; align-items: center; gap: 14px; }
+[data-v="b"] .prob dl { gap: 10px; }
+[data-v="b"] .prob dl > div { display: grid; gap: 2px 20px; }
+@media (min-width: 560px) { [data-v="b"] .prob dl > div { grid-template-columns: 120px 1fr; } }
+[data-v="b"] .prob dt { padding-top: 3px; }
+[data-v="b"] .studies { border-top: 1px solid var(--line); }
+[data-v="b"] .study { padding-block: 28px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+[data-v="b"] .study dl { display: grid; gap: 10px; margin-top: 10px; }
+[data-v="b"] .study dl > div { display: grid; gap: 2px 20px; }
+@media (min-width: 560px) { [data-v="b"] .study dl > div { grid-template-columns: 96px 1fr; } }
+[data-v="b"] .study dt { color: var(--muted); font-size: 14px; }
+[data-v="b"] .unk { display: grid; gap: 40px; margin-top: 56px; }
+[data-v="b"] .r3 b { font-size: clamp(56px, 7vw, 100px); }
+[data-v="b"] .steps3 { border-top: 1px solid var(--line); }
+
+/* ═══ C · Cuaderno con notas al margen ══════════════════════════════════ */
+[data-v="c"] .paper { max-width: 1010px; margin-inline: auto; padding-top: clamp(40px, 5vw, 72px); }
+[data-v="c"] .col { width: 640px; max-width: 100%; font-size: 18px; line-height: 1.7; }
+[data-v="c"] .col p, [data-v="c"] .col dd, [data-v="c"] .col li { text-wrap: pretty; }
+[data-v="c"] .sec + .sec { margin-top: clamp(40px, 5vw, 64px); }
+[data-v="c"] .sep { display: flex; align-items: center; gap: 0; margin-bottom: clamp(40px, 5vw, 64px); color: var(--acc); }
+[data-v="c"] .sep::before { content: ""; width: 44px; height: 2px; background: currentColor; border-radius: 2px; }
+[data-v="c"] .sep::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin: 0 0 6px 10px; }
+[data-v="c"] .chap { font: 400 22px/1 var(--hand); color: var(--acc-text); display: block; margin-bottom: 10px; }
+[data-v="c"] .col h2 { margin-bottom: 22px; }
+[data-v="c"] .intro { color: var(--muted); margin-bottom: 30px; }
+[data-v="c"] .two { gap: 32px; }
+[data-v="c"] .two p { max-width: none; }
+@media (min-width: 900px) { [data-v="c"] .two { grid-template-columns: 1fr; } }
+[data-v="c"] .quote { font-size: 24px; margin-top: 36px; }
+[data-v="c"] .prob { margin-top: 44px; }
+[data-v="c"] .prob-h { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+[data-v="c"] .prob-h .ico { width: 26px; height: 26px; }
+[data-v="c"] .prob dl > div { display: block; margin-top: 8px; }
+[data-v="c"] .prob dt, [data-v="c"] .study dt { display: inline; font: 400 21px var(--hand); text-transform: none; letter-spacing: 0; color: var(--acc-text); margin-right: 8px; }
+[data-v="c"] .prob dd, [data-v="c"] .study dd { display: inline; font-size: inherit; color: var(--muted); }
+[data-v="c"] .prob .help dd { color: var(--ink); }
+[data-v="c"] .study { margin-top: 44px; }
+[data-v="c"] .study dl > div { display: block; margin-top: 8px; }
+[data-v="c"] .study dd { color: var(--muted); }
+[data-v="c"] .study-src { font-size: 16px; margin-top: 4px; }
+[data-v="c"] .unk { display: grid; gap: 36px; margin-top: 56px; }
+[data-v="c"] .r3 { margin-block: 12px 28px; }
+[data-v="c"] .r3 b { font-size: clamp(54px, 9vw, 84px); }
+[data-v="c"] .facts dt { font: 400 21px var(--hand); color: var(--acc-text); }
+@media (min-width: 760px) { [data-v="c"] .facts > div { grid-template-columns: 1fr; gap: 0; } }
+[data-v="c"] .facts { border-top: 0; }
+[data-v="c"] .facts > div { border-bottom: 0; padding-block: 14px 0; }
+[data-v="c"] .steps li { border-bottom: 0; padding-block: 8px; }
+.sn { display: none; font: 400 17px/1.3 var(--hand); color: var(--muted); letter-spacing: 0; }
+.sn b { color: var(--acc-text); font-weight: 400; margin-right: 4px; }
+.sn em { font-style: normal; display: block; color: var(--ink); }
+.sn a { font-size: 15px; }
+[data-v="c"] .sn.open { display: block; margin: 10px 0 14px; padding-left: 14px; border-left: 2px solid var(--acc); font-size: 17px; }
+@media (min-width: 1080px) {
+  [data-v="c"] .sn { display: block; float: right; clear: right; width: 290px; margin-right: -350px; margin-top: .2em; position: relative; padding-left: 14px; border-left: 2px solid var(--far2); }
+  [data-v="c"] .sn.open { float: right; margin: .2em -350px 0 0; padding-left: 14px; border-left: 2px solid var(--far2); }
+  [data-v="c"] sup.fn button { cursor: default; }
+  [data-v="c"] .paper { padding-right: 0; }
+}
+
+/* ═══ D · Lectura rápida ════════════════════════════════════════════════ */
+[data-v="d"] .sec { padding-block: clamp(48px, 7vw, 88px) 0; }
+[data-v="d"] .sec + .sec { border-top: 1px solid var(--line); margin-top: clamp(48px, 7vw, 88px); }
+[data-v="d"] .sec-h { display: grid; gap: 14px 64px; margin-bottom: 36px; align-items: end; }
+@media (min-width: 900px) { [data-v="d"] .sec-h { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+[data-v="d"] .sec-h h2 { display: flex; align-items: baseline; gap: 16px; }
+[data-v="d"] .sec-h .n { font: 600 14px var(--body); color: var(--acc-text); letter-spacing: 0; }
+[data-v="d"] .intro { color: var(--muted); max-width: 52ch; }
+.mx { width: 100%; border-collapse: collapse; font-size: 15px; }
+.mx th { font: 600 12px var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 12px 20px 12px 0; border-bottom: 1px solid var(--ink); background: var(--bg); position: sticky; top: 77px; z-index: 5; }
+.mx td { padding: 26px 20px 26px 0; vertical-align: top; border-bottom: 1px solid var(--line); color: var(--muted); }
+.mx td:last-child, .mx th:last-child { padding-right: 0; }
+.mx .who { display: flex; gap: 14px; align-items: flex-start; color: var(--ink); }
+.mx .who h3 { font-size: 24px; }
+.mx .who .ico { margin-top: 2px; }
+.mx td.fix { color: var(--ink); font-weight: 500; }
+.mx .src { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); font-weight: 400; }
+.mx tbody tr { transition: background-color .2s; }
+@media (hover: hover) { .mx tbody tr:hover td { background: color-mix(in srgb, var(--surface) 70%, transparent); } }
+.mx.m1 td:first-child { width: 22%; } .mx.m1 td:nth-child(2) { width: 34%; } .mx.m1 td:nth-child(3) { width: 18%; }
+.mx.m2 td:first-child { width: 24%; } .mx.m2 td:nth-child(2) { width: 18%; } .mx.m2 td:nth-child(3) { width: 30%; }
+@media (max-width: 859px) {
+  .mx, .mx tbody, .mx tr, .mx td { display: block; width: auto !important; }
+  .mx thead { display: none; }
+  .mx tr { padding-block: 26px; border-bottom: 1px solid var(--line); }
+  .mx td { padding: 0; border: 0; margin-top: 12px; }
+  .mx td:first-child { margin-top: 0; }
+  .mx td[data-l]::before { content: attr(data-l); display: block; font: 600 12px var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--far3); margin-bottom: 2px; }
+}
+[data-v="d"] .unk { display: grid; gap: 40px; margin-top: 56px; }
+@media (min-width: 800px) { [data-v="d"] .unk { grid-template-columns: 1fr 1fr; gap: 64px; } }
+[data-v="d"] .facts { display: grid; border-top: 0; gap: 0 56px; }
+@media (min-width: 900px) { [data-v="d"] .facts { grid-template-columns: 1fr 1fr; } [data-v="d"] .facts > div { grid-template-columns: 1fr; } }
+[data-v="d"] .facts > div { border-top: 1px solid var(--line); border-bottom: 0; padding-block: 22px 26px; }
+[data-v="d"] .facts dt { font: 400 22px/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); font-variation-settings: "opsz" 96; margin-bottom: 4px; }
+[data-v="d"] .facts dd { color: var(--muted); }
+[data-v="d"] .steps3 { display: grid; gap: 0; }
+@media (min-width: 800px) { [data-v="d"] .steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; border-top: 2px solid var(--acc); } [data-v="d"] .steps3 li { position: relative; padding-top: 26px !important; border-bottom: 0 !important; grid-template-columns: 1fr !important; } [data-v="d"] .steps3 li::before { content: ""; position: absolute; top: -7px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--acc); } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body data-v="a">
+
+<header class="sh"><div class="wrap row">
+  <span class="logo"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 13h26" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="14" cy="6.5" r="3.2" fill="var(--ink)"/></svg>Breaksy</span>
+  <nav aria-label="Principal"><a href="#">Inicio</a><a href="#">Personalización</a><a href="#" aria-current="page">Saber más</a><a href="#">Documentación</a></nav>
+  <div class="tools"><button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema">◐</button><span class="btn btn-p">Descargar</span></div>
+</div></header>
+
+<div id="chrome" class="chrome"></div>
+<main id="root"></main>
+
+<section class="research">
+  <div class="wrap">
+    <h2>Qué he mirado y qué me llevo</h2>
+    <p>Referencias de diseño consultadas para estas propuestas. Son guías de práctica y pequeñas pruebas, no estudios grandes: sirven para orientar, no para decidir solas.</p>
+    <ul>
+      <li><a href="https://www.nngroup.com/articles/table-of-contents/" target="_blank" rel="noreferrer">NN/g · Tabla de contenidos</a><span>En páginas largas, un índice «En esta página» en el lateral y fijo; no hace falta en páginas cortas. De aquí sale la propuesta A.</span></li>
+      <li><a href="https://css-tricks.com/sticky-table-of-contents-with-scrolling-active-states/" target="_blank" rel="noreferrer">CSS-Tricks · Índice fijo con estado activo</a><span>Resaltar la sección visible con IntersectionObserver. Es el mecanismo del índice de A.</span></li>
+      <li><a href="https://www.cdc.gov/wcms/4.0/cdc-wp/general-purpose/accordion-tab-set.html" target="_blank" rel="noreferrer">CDC · Acordeones y pestañas</a><span>Evitar esconder el contenido principal en pestañas o acordeones: se pasa por alto y no se imprime bien. Por eso ninguna propuesta pliega contenido.</span></li>
+      <li><a href="https://webplatform.healthsciences.ucla.edu/blog/retiring-the-tabs-component" target="_blank" rel="noreferrer">UCLA Health · Retirando las pestañas</a><span>Misma conclusión: las pestañas ocultan todo salvo un panel. Refuerza lo anterior.</span></li>
+      <li><a href="https://baymard.com/blog/accordion-and-tab-design" target="_blank" rel="noreferrer">Baymard · Diseño de acordeones y pestañas</a><span>Los pliegues sirven para contenido secundario (preguntas frecuentes), no para el central.</span></li>
+      <li><a href="https://distill.pub/guide" target="_blank" rel="noreferrer">Distill · Guía de maquetación</a><span>Columna de texto con notas, figuras y asides en el margen. Base de la propuesta C.</span></li>
+      <li><a href="https://gwern.net/sidenote" target="_blank" rel="noreferrer">Gwern · Notas laterales</a><span>Las notas al margen evitan saltar al final de la página; en pantallas estrechas pasan a ser plegables. No hay estudios sobre si mejoran la comprensión.</span></li>
+      <li><a href="https://training.cochrane.org/guidance-writing-cochrane-plain-language-summary" target="_blank" rel="noreferrer">Cochrane · Resúmenes en lenguaje sencillo</a><span>Encabezados que orientan, párrafos cortos, una idea por frase y primero lo esencial. Inspira los títulos fijos de B y la tabla de D.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="switch" role="group" aria-label="Propuesta">
+  <button type="button" data-v="a" aria-pressed="true"><b>A</b><span>Índice vivo</span></button>
+  <button type="button" data-v="b" aria-pressed="false"><b>B</b><span>Títulos que se quedan</span></button>
+  <button type="button" data-v="c" aria-pressed="false"><b>C</b><span>Cuaderno con notas</span></button>
+  <button type="button" data-v="d" aria-pressed="false"><b>D</b><span>Lectura rápida</span></button>
+</div>
+
+<script>
+/* ══ Contenido: el mismo texto que More.tsx y refs.ts, sin tocar ═════════ */
+const REFS = {
+  talens: { short: "Talens-Estarelles et al., 2023", design: "Estudio experimental · 29 usuarios con síntomas · 2 semanas de recordatorios", result: "Con recordatorios 20-20-20 bajaron los síntomas de fatiga visual y de ojo seco.", limit: "La mejora no se mantuvo una semana después de dejarlos; los signos medibles de la superficie del ojo no cambiaron.", url: "https://doi.org/10.1016/j.clae.2022.101744", full: "Talens-Estarelles, C., Cerviño, A., García-Lázaro, S., Fogelton, A., Sheppard, A. y Wolffsohn, J. S. (2023). The effects of breaks on digital eye strain, dry eye and binocular vision: Testing the 20-20-20 rule. Contact Lens and Anterior Eye, 46(2), 101744." },
+  aao: { short: "American Academy of Ophthalmology, 2024", design: "Página divulgativa de una sociedad médica", url: "https://www.aao.org/eye-health/glasses-contacts/computer-usage", full: "American Academy of Ophthalmology (2024). Computers, Digital Devices and Eye Strain. Revisado por J. M. Huffman." },
+  sheppard: { short: "Sheppard y Wolffsohn, 2018", design: "Revisión", url: "https://doi.org/10.1136/bmjophth-2018-000146", full: "Sheppard, A. L. y Wolffsohn, J. S. (2018). Digital eye strain: prevalence, measurement and amelioration. BMJ Open Ophthalmology, 3(1), e000146." },
+  rijal: { short: "Rijal et al., 2026", design: "Revisión sistemática y metaanálisis", url: "https://doi.org/10.1177/10519815261454977", full: "Rijal, R., Lin, J.-J., Adhitya, I. P. G. S. y Chai, H.-M. (2026). Computer use duration and body mass index as risk factors for arm, neck, and shoulder complaints among regular computer-using workers: A systematic review and meta-analysis. Work." },
+  who: { short: "Bull et al., 2020", design: "Guía de la Organización Mundial de la Salud", url: "https://doi.org/10.1136/bjsports-2020-102955", full: "Bull, F. C. et al. (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine, 54(24), 1451–1462." },
+  redondo: { short: "Redondo et al., 2025", design: "Ensayo cruzado · 24 adultos jóvenes · 40 minutos de lectura", result: "Con pausas cada 10 minutos o cuando cada uno quería hubo menos irritación y fatiga ocular que sin pausas.", limit: "Muestra pequeña y sesiones cortas; algunas medidas del enfoque no cambiaron.", url: "https://doi.org/10.1016/j.exer.2025.110463", full: "Redondo, B., Jiménez, R., Vera, J. y Rosenfield, M. (2025). The impact of break schedules on digital eye strain symptoms and ocular accommodation during prolonged near work. Experimental Eye Research, 258, 110463." },
+  johnson: { short: "Johnson y Rosenfield, 2023", design: "Ensayo · 30 jóvenes · tarea de 40 minutos en tableta", result: "Pausas de 20 segundos cada 5, 10, 20 o 40 minutos no cambiaron los síntomas, la velocidad ni la precisión.", limit: "Solo probó pausas de 20 segundos y una sesión corta.", url: "https://doi.org/10.1097/OPX.0000000000001971", full: "Johnson, S. y Rosenfield, M. (2023). 20-20-20 Rule: Are These Numbers Justified? Optometry and Vision Science, 100(1), 52–56." },
+  pucker: { short: "Pucker et al., 2024", design: "Revisión", url: "https://doi.org/10.2147/OPTO.S412382", full: "Pucker, A. D., Kerr, A. M., Sanderson, J. y Lievens, C. (2024). Digital Eye Strain: Updated Perspectives. Clinical Optometry, 16, 233–246." },
+  portello: { short: "Portello et al., 2013", design: "Estudio experimental · 21 personas · 15 minutos de lectura", url: "https://doi.org/10.1097/OPX.0b013e31828f09a7", full: "Portello, J. K., Rosenfield, M. y Chu, C. A. (2013). Blink rate, incomplete blinks and computer vision syndrome. Optometry and Vision Science, 90(5), 482–487." },
+  shrestha: { short: "Shrestha et al., 2018", design: "Revisión sistemática Cochrane", url: "https://doi.org/10.1002/14651858.CD010912.pub5", full: "Shrestha, N. et al. (2018). Workplace interventions for reducing sitting at work. Cochrane Database of Systematic Reviews, (12), CD010912." },
+  leppe: { short: "Leppe-Zamora et al., 2025", design: "Revisión sistemática y metaanálisis", url: "https://doi.org/10.1186/s12966-025-01781-0", full: "Leppe-Zamora, J. et al. (2025). The effect of computer prompt in breaks of sedentary behaviour among office workers: a systematic review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity, 22(1), 75." },
+};
+const ORDER = ["talens","aao","sheppard","rijal","who","redondo","johnson","pucker","portello","shrestha","leppe"];
+const N = (k) => ORDER.indexOf(k) + 1;
+
+const SEC = [
+  { id: "contexto", t: "De dónde viene", s: "De dónde viene" },
+  { id: "molestias", t: "Cuatro molestias distintas", s: "Cuatro molestias" },
+  { id: "regla", t: "La regla 20-20-20", s: "La regla 20-20-20" },
+  { id: "estudios", t: "Lo que dicen los estudios", s: "Los estudios" },
+  { id: "breaksy", t: "Dónde encaja Breaksy", s: "Dónde encaja Breaksy" },
+  { id: "contribuir", t: "Contribuir", s: "Contribuir" },
+  { id: "referencias", t: "Referencias", s: "Referencias" },
+];
+const INTRO = {
+  molestias: (c) => `Se suelen meter en el mismo saco, pero tienen causas distintas y no se alivian igual. Las dos primeras son fatiga visual: molesta, pero no daña la vista de forma permanente${c("aao")}.`,
+  regla: () => `Es una regla práctica, no una dosis medida.`,
+  estudios: () => `Tres experimentos recientes sobre pausas. Pequeños, con resultados que no siempre coinciden.`,
+  breaksy: () => `Breaksy es un recordatorio que insiste. No es un tratamiento.`,
+  contribuir: () => `El código está en GitHub. Para compilarlo necesitas Windows 10 u 11 y el <a href="#">SDK de .NET 8</a>.`,
+};
+const PROBLEMS = [
+  { id: "ojos-secos", name: "Ojos secos", what: (c) => `Al mirar una pantalla parpadeamos menos, unas 5–7 veces por minuto en lugar de unas 15${c("aao")}, y muchos parpadeos se quedan a medias. Esos parpadeos incompletos se han relacionado con más molestias${c("portello")}.`, feel: "Escozor, arenilla, ojos rojos o llorosos.", help: (c) => `Parpadear del todo de vez en cuando y hacer pausas. Ojo: en un estudio, parpadear más a menudo por sí solo no redujo los síntomas${c("portello")}.` },
+  { id: "enfoque", name: "Enfoque cansado", what: (c) => `Mirar de cerca mantiene en tensión el enfoque y la coordinación de los dos ojos. Las molestias de enfoque son una familia distinta de las de sequedad${c("sheppard")}.`, feel: "Visión borrosa al levantar la vista, pesadez, dolor de cabeza.", help: () => `Mirar lejos un rato. Es justo lo que pide la regla 20-20-20.` },
+  { id: "cuello", name: "Cuello y hombros", what: (c) => `Usar el ordenador o el ratón más de 4 horas al día se asocia a más molestias de brazo, cuello y hombro${c("rijal")}. Las revisiones sobre fatiga visual digital también las incluyen entre sus síntomas${c("pucker")}.`, feel: "Rigidez, carga en la nuca y los hombros.", help: (c) => `Mirar lejos no lo arregla. Ayudan la postura y moverse: la pantalla a un brazo de distancia y un poco por debajo de los ojos${c("aao")}.` },
+  { id: "sentado", name: "Demasiado sentado", what: (c) => `La OMS recomienda reducir el tiempo sentado, aunque la evidencia no permite fijar un límite${c("who")}.`, feel: "No siempre se nota en el momento.", help: (c) => `Levantarse. Las pausas cortas y frecuentes redujeron el tiempo sentado en algunos estudios${c("shrestha")}, y los avisos en el ordenador también, aunque poco${c("leppe")}.` },
+];
+const STUDIES = [
+  { k: "talens", title: "Recordatorios 20-20-20 durante dos semanas", verdict: ["up", "Menos síntomas"] },
+  { k: "johnson", title: "Pausas de 20 segundos a distintos intervalos", verdict: ["nil", "Sin cambios"] },
+  { k: "redondo", title: "Pausas cada 10 minutos o a demanda", verdict: ["up", "Menos síntomas"] },
+];
+const ICON = {
+  "ojos-secos": '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15s5-8 13-8 13 8 13 8-5 8-13 8S3 15 3 15z"/><circle cx="16" cy="15" r="3.6"/><path d="M16 26.5q2.4 2.6 0 4.2q-2.4-1.6 0-4.2z"/></svg>',
+  enfoque: '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11V5h6M27 11V5h-6M5 21v6h6M27 21v6h-6"/><circle cx="16" cy="16" r="4"/></svg>',
+  cuello: '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="4.6"/><path d="M5 28c0-6.2 4.7-9.6 11-9.6S27 21.8 27 28"/></svg>',
+  sentado: '<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4v14h13M9 18v10M22 18v10"/></svg>',
+};
+
+/* Citas: número que enlaza a la lista (A, B, D) o nota al margen (C) */
+let MODE = "a"; const SEEN = new Set();
+const cite = (k) => {
+  const n = N(k), r = REFS[k];
+  if (MODE === "c" && SEEN.has(k)) return `<sup class="fn"><button type="button" aria-label="Nota ${n}: ${r.short}">${n}</button></sup>`;
+  if (MODE === "c") { SEEN.add(k); return `<sup class="fn"><button type="button" aria-label="Nota ${n}: ${r.short}">${n}</button></sup><span class="sn"><b class="num">${n}</b>${r.short}. <em>${r.design}.</em><a href="${r.url}" target="_blank" rel="noreferrer">Leer la fuente ↗</a></span>`; }
+  return `<sup class="fn"><a href="#ref-${k}" aria-label="Nota ${n}: ${r.short}">${n}</a></sup>`;
+};
+
+/* ══ Bloques ═══════════════════════════════════════════════════════════ */
+const B = {
+  contexto: () => `
+    <div class="two">
+      <div><h3>El problema</h3><p>Es fácil perder la noción del tiempo y encadenar horas frente a la pantalla sin apartar la vista. Los temporizadores del móvil fallan porque hay que acordarse de volver a ponerlos después de cada descanso, y ese hábito se abandona enseguida.</p></div>
+      <div><h3>La idea</h3><p>Un personaje anclado en una esquina, siempre visible por encima del resto de ventanas. No hay que acordarse de nada: él cuenta, él avisa y, si hace falta, bloquea el teclado.</p></div>
+    </div>
+    <p class="quote">Tiene icono junto al reloj de Windows, puede arrancar con el sistema y su interfaz está en español y en inglés.</p>`,
+  molestias: (v) => v === "d" ? `
+    <table class="mx m1"><thead><tr><th>Molestia</th><th>Qué pasa</th><th>Cómo se nota</th><th>Qué ayuda</th></tr></thead><tbody>
+    ${PROBLEMS.map((p) => `<tr id="${p.id}"><td data-l="Molestia"><div class="who">${ICON[p.id]}<h3>${p.name}</h3></div></td><td data-l="Qué pasa">${p.what(cite)}</td><td data-l="Cómo se nota">${p.feel}</td><td class="fix" data-l="Qué ayuda">${p.help(cite)}</td></tr>`).join("")}
+    </tbody></table>` : `
+    <div class="probs">${PROBLEMS.map((p) => `
+      <article id="${p.id}" class="prob"><div class="prob-h">${ICON[p.id]}<h3>${p.name}</h3></div>
+        <dl><div><dt>Qué pasa</dt><dd>${p.what(cite)}</dd></div><div><dt>Cómo se nota</dt><dd>${p.feel}</dd></div><div class="help"><dt>Qué ayuda</dt><dd>${p.help(cite)}</dd></div></dl>
+      </article>`).join("")}</div>`,
+  regla: () => `
+    <div class="r3" role="group" aria-label="20 minutos, 20 pies, 20 segundos">
+      <div><small>Cada</small><b>20</b><span>minutos</span></div>
+      <div><small>mira algo a</small><b>20</b><span>pies <i>unos 6 metros</i></span></div>
+      <div><small>durante</small><b>20</b><span>segundos</span></div>
+    </div>
+    <p class="r-text">Es fácil de recordar, pero es una regla práctica, no una dosis medida: un estudio que puso a prueba esos números no encontró efecto con pausas de 20 segundos${cite("johnson")}.</p>`,
+  estudios: (v) => {
+    const unk = `
+    <div class="unk">
+      <div><h3>Lo que parece claro</h3><ul class="ticks">
+        <li>La fatiga visual digital es frecuente, aunque las cifras varían muchísimo entre estudios${cite("pucker")}.</li>
+        <li>Suele ser pasajera${cite("sheppard")} y no deja daño permanente${cite("aao")}.</li>
+        <li>Hacer pausas en el trabajo de cerca es de los remedios más estudiados${cite("pucker")}.</li></ul></div>
+      <div><h3>Lo que no sabemos</h3><ul class="ticks q">
+        <li>Cuál es el intervalo ideal entre pausas, ni si existe uno igual para todos${cite("redondo")}.</li>
+        <li>Cuánto debe durar cada pausa: las de 20 segundos no siempre funcionaron${cite("johnson")}.</li>
+        <li>Si la mejora dura: en un estudio desapareció una semana después de dejar los recordatorios${cite("talens")}.</li></ul></div>
+    </div>`;
+    if (v === "d") return `
+      <table class="mx m2"><thead><tr><th>Estudio</th><th>Diseño</th><th>Resultado</th><th>Límite</th></tr></thead><tbody>
+      ${STUDIES.map(({ k, title, verdict }) => { const r = REFS[k]; return `<tr><td data-l="Estudio"><div class="who"><div><h3>${title}</h3><span class="src">${r.short}${cite(k)}</span></div></div></td><td data-l="Diseño">${r.design}</td><td data-l="Resultado" class="fix"><span class="chip ${verdict[0]}">${verdict[1]}</span><br>${r.result}</td><td data-l="Límite">${r.limit}</td></tr>`; }).join("")}
+      </tbody></table>${unk}`;
+    if (v === "c") return `${STUDIES.map(({ k, title }) => { const r = REFS[k]; return `
+      <article class="study"><h3>${title}</h3><p class="study-src">${r.short}${cite(k)}</p>
+        <dl><div><dt>Resultado</dt><dd>${r.result}</dd></div><div><dt>Límite</dt><dd>${r.limit}</dd></div></dl></article>`; }).join("")}${unk}`;
+    return `<div class="studies">${STUDIES.map(({ k, title }) => { const r = REFS[k]; return `
+      <article class="study"><div class="study-h"><h3>${title}</h3><p class="study-src">${r.short}${cite(k)}</p></div>
+        <dl><div><dt>Diseño</dt><dd>${r.design}</dd></div><div><dt>Resultado</dt><dd>${r.result}</dd></div><div><dt>Límite</dt><dd>${r.limit}</dd></div></dl></article>`; }).join("")}</div>${unk}`;
+  },
+  breaksy: () => `
+    <dl class="facts">
+      <div><dt>Por qué 40 segundos</dt><dd>Breaksy se inspira en la regla 20-20-20, pero da 40 segundos de descanso porque los primeros se van en apartar la vista y buscar un punto lejano. Es una decisión de diseño: nadie ha probado que 40 sea mejor que 20.</dd></div>
+      <div><dt>Tus tiempos</dt><dd>Trabajo, aviso y descanso se cambian en Configuración → Aplicación. Si lo tuyo son pausas más frecuentes o más largas, ajústalo.</dd></div>
+      <div><dt>Para el cuello y la silla</dt><dd>Mirar lejos no basta. Alarga el descanso y úsalo para levantarte y moverte un poco.</dd></div>
+      <div><dt>Cuánto insiste</dt><dd>Elige entre Ligero (solo avisos), Intermedio (bloquea el teclado) y Estricto. El ratón nunca se bloquea. <a href="#">Ver el ciclo completo</a>.</dd></div>
+    </dl>
+    <p class="disclaimer">Esta página es divulgativa y no es consejo médico. Si las molestias son frecuentes, no se van al descansar o notas los ojos rojos, borrosos o doloridos de forma continua, consulta con un óptico-optometrista u oftalmólogo${cite("aao")}.</p>`,
+  contribuir: () => `
+    <ol class="steps steps3">
+      <li><b class="num">1</b><span>Abre un <a href="#">issue</a> contando qué quieres cambiar.</span></li>
+      <li><b class="num">2</b><span>Haz un fork y trabaja en una rama propia.</span></li>
+      <li><b class="num">3</b><span>Abre un pull request que enlace el issue.</span></li>
+    </ol>
+    <p class="more-link">Antes de tocar código, lee <a href="#">Desarrollo local</a> y <a href="#">Arquitectura</a>.</p>
+    <ul class="doc-links"><li><a href="#">Guía de usuario ↗</a></li><li><a href="#">Niveles de interrupción ↗</a></li><li><a href="#">Toda la documentación ↗</a></li></ul>`,
+  referencias: () => `<ol class="refs">${ORDER.map((k) => `<li id="ref-${k}">${REFS[k].full} <a href="${REFS[k].url}" target="_blank" rel="noreferrer">${REFS[k].url.replace("https://", "")}</a></li>`).join("")}</ol>`,
+};
+const body = (id, v) => (id === "molestias" || id === "estudios") ? B[id](v) : B[id]();
+const intro = (id) => INTRO[id] ? INTRO[id](cite) : "";
+const hero = () => `<section class="hero"><div class="wrap"><h1>Saber más.</h1><p class="lead">De dónde viene Breaksy, qué se sabe de la vista y las pausas, lo que no, y cómo echar una mano. Toca cualquier número para ver de dónde sale cada dato.</p></div></section>`;
+const pad = (i) => String(i + 1).padStart(2, "0");
+
+/* ══ Maquetaciones ═════════════════════════════════════════════════════ */
+const LAYOUT = {
+  a: () => `${hero()}
+    <div class="wrap shell">
+      <div class="mbar" aria-hidden="true"><b class="num">01</b><em>${SEC[0].s}</em></div>
+      <nav class="rail" aria-label="En esta página"><p class="rail-t">En esta página</p>
+        <div class="rail-track"><div class="rail-fill"></div><ol>${SEC.map((s, i) => `<li data-for="${s.id}"><a href="#${s.id}"><b class="num">${pad(i)}</b>${s.s}</a></li>`).join("")}</ol><i class="rail-sun"></i></div></nav>
+      <div class="col">${SEC.map((s, i) => `
+        <section class="sec" id="${s.id}" data-sec aria-labelledby="${s.id}-t">
+          <header class="sec-h"><span class="n num">${pad(i)}</span><h2 id="${s.id}-t">${s.t}</h2></header>
+          ${s.id === "molestias" || s.id === "regla" || s.id === "estudios" || s.id === "breaksy" || s.id === "contribuir" ? `<p class="intro">${intro(s.id)}</p>` : ""}
+          ${body(s.id, "a")}
+        </section>`).join("")}</div>
+    </div>`,
+  b: () => `${hero()}
+    <div class="wrap">${SEC.map((s, i) => `
+      <section class="sec" id="${s.id}" data-sec aria-labelledby="${s.id}-t"><div class="split">
+        <header class="side"><span class="n num">${pad(i)}</span><h2 id="${s.id}-t">${s.t}</h2>${INTRO[s.id] ? `<p class="intro">${intro(s.id)}</p>` : ""}</header>
+        <div class="body">${body(s.id, "b")}</div>
+      </div></section>`).join("")}</div>`,
+  c: () => `${hero()}
+    <div class="wrap paper"><div class="col">${SEC.map((s, i) => `
+      ${i ? '<div class="sep" aria-hidden="true"></div>' : ""}
+      <section class="sec" id="${s.id}" data-sec aria-labelledby="${s.id}-t">
+        <span class="chap">capítulo ${i + 1}</span><h2 id="${s.id}-t">${s.t}</h2>
+        ${INTRO[s.id] ? `<p class="intro">${intro(s.id)}</p>` : ""}
+        ${body(s.id, "c")}
+      </section>`).join("")}</div></div>`,
+  d: () => `${hero()}
+    <div class="wrap">${SEC.map((s, i) => `
+      <section class="sec" id="${s.id}" data-sec aria-labelledby="${s.id}-t">
+        <header class="sec-h"><h2 id="${s.id}-t"><span class="n num">${pad(i)}</span>${s.t}</h2>${INTRO[s.id] ? `<p class="intro">${intro(s.id)}</p>` : ""}</header>
+        ${body(s.id, "d")}
+      </section>`).join("")}</div>`,
+};
+
+const INFO = {
+  a: { n: "Índice vivo", d: "Un índice «En esta página» pegado al lateral. Una línea ámbar con el sol del logo baja por él al leer, y resalta la sección actual. En móvil pasa a una franja fija con el capítulo en curso. El contenido va en una columna ancha, con hilos finos en lugar de cajas.", g: "Orientarse en una página larga sin que el índice esté arriba como una fila de botones. Reutiliza la línea ámbar y los puntos de «Cómo insiste».", w: "Es un elemento más que mantener. Si prefieres la página sin ningún índice, esta es la que más lo muestra." },
+  b: { n: "Títulos que se quedan", d: "Cada apartado es una pareja: a la izquierda, el número, el título y su frase de entrada, que se queda fijo mientras lees; a la derecha, el contenido. Sin índice ni cajas: el orden lo da la propia página.", g: "La más limpia y la más editorial. Cada título conserva su contexto mientras lees el contenido de su apartado.", w: "Pierdes el 'dónde estoy' global. Con apartados cortos como Contribuir, el título fijo apenas tiene recorrido." },
+  c: { n: "Cuaderno con notas al margen", d: "Una sola columna de lectura, con las citas como notas en el margen derecho (tu hoja de cuaderno, con la fuente hecha a mano), números romanos reemplazados por «capítulo n». En pantallas estrechas la nota se abre al tocar el número.", g: "Es la que más se parece a una lectura. Las citas dejan de interrumpir: ya no hay que pulsar para ver de dónde sale el dato.", w: "El margen exige ancho (≥ 1080 px). En móvil pierde parte de la gracia. Las notas largas se apilan y pueden bajar más que su párrafo." },
+  d: { n: "Lectura rápida", d: "Para quien escanea. Las cuatro molestias y los tres estudios pasan a tablas comparables, con encabezado fijo; los estudios llevan una etiqueta del resultado (menos síntomas / sin cambios). El 20-20-20 y los pasos se leen de un vistazo.", g: "Comparar es inmediato: ves qué ayuda a cada molestia o qué probó cada estudio sin leer cuatro bloques en fila.", w: "Es la más densa. Las etiquetas «Menos síntomas / Sin cambios» son una lectura mía de los resultados: conviene revisarlas. En móvil cada fila se convierte en una ficha." },
+};
+
+/* ══ Motor ═════════════════════════════════════════════════════════════ */
+let io;
+function spy() {
+  io?.disconnect();
+  const secs = [...document.querySelectorAll("[data-sec]")];
+  const lis = [...document.querySelectorAll(".rail li")];
+  const sun = document.querySelector(".rail-sun"), fill = document.querySelector(".rail-fill"), mbar = document.querySelector(".mbar");
+  function mark(id) {
+    const i = SEC.findIndex((s) => s.id === id);
+    lis.forEach((li) => li.classList.toggle("on", li.dataset.for === id));
+    const li = lis[i];
+    if (li && sun) { const y = li.offsetTop + li.offsetHeight / 2; sun.style.top = y + "px"; fill.style.height = y + "px"; }
+    if (mbar) mbar.innerHTML = `<b class="num">${pad(i)}</b><em>${SEC[i].s}</em>`;
+  }
+  io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) mark(e.target.id); }); }, { rootMargin: "-30% 0px -60% 0px" });
+  secs.forEach((s) => io.observe(s));
+  mark(SEC[0].id);
+}
+function show(v) {
+  MODE = v; SEEN.clear();
+  document.body.dataset.v = v;
+  document.getElementById("root").innerHTML = LAYOUT[v]();
+  const i = INFO[v];
+  document.getElementById("chrome").innerHTML = `<div class="wrap"><span class="tag">Propuesta ${v.toUpperCase()}</span><h2>${i.n}</h2><p>${i.d}</p><dl><div><dt>Lo mejor</dt><dd>${i.g}</dd></div><div><dt>A vigilar</dt><dd>${i.w}</dd></div></dl></div>`;
+  document.querySelectorAll(".switch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+  const u = new URL(location.href); u.searchParams.set("v", v); history.replaceState(null, "", u);
+  spy();
+}
+document.querySelector(".switch").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  show(b.dataset.v); document.getElementById("chrome").scrollIntoView({ behavior: "instant", block: "start" });
+});
+document.getElementById("root").addEventListener("click", (e) => {
+  const b = e.target.closest("sup.fn button"); if (!b) return;
+  b.parentElement.nextElementSibling?.classList.toggle("open");
+});
+document.getElementById("theme").addEventListener("click", () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; });
+const v0 = new URLSearchParams(location.search).get("v");
+show(["a", "b", "c", "d"].includes(v0) ? v0 : "a");
+</script>
+</body>
+</html>

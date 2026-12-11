@@ -1,31 +1,53 @@
-import { useEffect } from "react";
+import { useLayoutEffect, useRef, ViewTransition } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { useReveal } from "../lib/reveal";
+
+// Orden del menú: decide si el cambio de página «avanza» (entra por la derecha)
+// o «retrocede» (entra por la izquierda).
+const ORDER = ["/", "/personalizacion", "/saber-mas", "/descargas"];
+const rank = (path: string) => { const i = ORDER.indexOf(path); return i < 0 ? ORDER.length : i; };
 
 // Lleva arriba al cambiar de página y resuelve las anclas (/saber-mas#referencias)
-// cuando el contenido ya está pintado.
-function ScrollManager() {
+// cuando el contenido ya está pintado. También deja dicha la dirección para la
+// transición (--vt-dir), antes de que el navegador la anime.
+function RouteEffects() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
+  const prev = useRef(pathname);
+
+  useLayoutEffect(() => {
+    if (prev.current !== pathname) {
+      const dir = rank(pathname) >= rank(prev.current) ? 1 : -1;
+      document.documentElement.style.setProperty("--vt-dir", String(dir));
+      prev.current = pathname;
+    }
     if (!hash) { window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }); return; }
     const id = decodeURIComponent(hash.slice(1));
     const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
     return () => cancelAnimationFrame(raf);
-  }, [pathname, hash]);
+  }, [pathname, hash, prev]);
+
+  useReveal(pathname);
   return null;
 }
 
 export function Layout() {
+  const { pathname } = useLocation();
   return (
     <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
-      <ScrollManager />
+      <RouteEffects />
       <SiteHeader />
-      <main id="contenido" tabIndex={-1}>
-        <Outlet />
-      </main>
-      <SiteFooter />
+      {/* La cabecera se queda quieta; lo de debajo sale y entra al cambiar de ruta. */}
+      <ViewTransition key={pathname} enter="page-in" exit="page-out" update="none" share="none" default="none">
+        <div className="page">
+          <main id="contenido" tabIndex={-1}>
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+      </ViewTransition>
     </>
   );
 }

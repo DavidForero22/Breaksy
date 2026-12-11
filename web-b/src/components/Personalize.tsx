@@ -1,112 +1,150 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Character } from "./Character";
-import { Horizon } from "./Horizon";
 import { STATE_LABEL, type AppState } from "../lib/characters";
-import { MOMENTS, playMoment, type Moment } from "../lib/sound";
+import { playSound, SOUNDS, type SoundId } from "../lib/sound";
 
 // Los primeros dibujos de la aplicación, antes del gato. Se leen del repositorio.
 import bocetoAwaken from "../../../assets/character/fallback/awaken.png";
 import bocetoWarning from "../../../assets/character/fallback/warning.png";
+import bocetoSerious from "../../../assets/character/fallback/serious_warning.png";
 import bocetoBlocked from "../../../assets/character/fallback/blocked_2.png";
 import bocetoSleeping from "../../../assets/character/fallback/sleeping.png";
+import bocetoWaiting from "../../../assets/character/fallback/idle.png";
+import bocetoPaused from "../../../assets/character/fallback/paused.png";
+import bocetoDisabled from "../../../assets/character/fallback/disabled.png";
 
-type Example = "gato" | "boceto";
-const EXAMPLES: [Example, string][] = [["gato", "Gato"], ["boceto", "Boceto"]];
+type Pack = "gato" | "boceto";
+const PACKS: { id: Pack; name: string }[] = [
+  { id: "gato", name: "Gato" },
+  { id: "boceto", name: "Boceto" },
+];
+
+// Los estados de la hoja, en el orden en que se viven.
+const SHEET: AppState[] = ["idle", "warning", "serious_warning", "blocked_1", "sleeping", "waiting", "paused", "disabled"];
+
 const BOCETO: Partial<Record<AppState, string>> = {
   idle: bocetoAwaken,
   warning: bocetoWarning,
+  serious_warning: bocetoSerious,
   blocked_1: bocetoBlocked,
   sleeping: bocetoSleeping,
+  waiting: bocetoWaiting,
+  paused: bocetoPaused,
+  disabled: bocetoDisabled,
 };
-const SHOWN: AppState[] = ["idle", "warning", "blocked_1", "sleeping"];
-const OK = ["image/png", "image/jpeg", "image/gif"];
+
+const WHEN: Partial<Record<AppState, string>> = {
+  idle: "Mientras corre el tiempo de trabajo. Es la que más vas a ver.",
+  warning: "El minuto de aviso antes del primer bloqueo.",
+  serious_warning: "El último minuto de aviso, tras los 5 minutos extra.",
+  blocked_1: "El primer bloqueo del teclado.",
+  sleeping: "Durante el descanso.",
+  waiting: "Al terminar el descanso, mientras espera a que vuelvas.",
+  paused: "Cuando pausas el tiempo.",
+  disabled: "Cuando has desactivado Breaksy.",
+};
+
+// Los momentos que aceptan un sonido propio, agrupados (ver la guía de personalización).
+const SOUND_GROUPS: { name: string; ids: SoundId[]; when: Partial<Record<SoundId, string>> }[] = [
+  {
+    name: "Avisos",
+    ids: ["aviso", "q40", "q20"],
+    when: { aviso: "Al empezar el aviso.", q40: "Cuando faltan 40 segundos para el bloqueo.", q20: "Cuando faltan 20 segundos para el bloqueo." },
+  },
+  {
+    name: "Bloqueos",
+    ids: ["bloqueo", "bloqueo1", "bloqueo5"],
+    when: { bloqueo: "Al empezar el bloqueo.", bloqueo1: "Si llevas 1 minuto bloqueado sin descansar.", bloqueo5: "Si llevas 5 minutos bloqueado sin descansar." },
+  },
+  {
+    name: "Y además",
+    ids: ["despertar", "pausa"],
+    when: { despertar: "Al empezar un nuevo ciclo después de descansar.", pausa: "Al pausar el tiempo." },
+  },
+];
 
 export function Personalize() {
-  const [example, setExample] = useState<Example>("gato");
-  const [image, setImage] = useState<string | null>(null);
-  const [fileName, setFileName] = useState("");
-  const [error, setError] = useState("");
+  const [pack, setPack] = useState<Pack>("gato");
   const [state, setState] = useState<AppState>("idle");
-  const [playing, setPlaying] = useState<Moment | null>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const [playing, setPlaying] = useState<SoundId | null>(null);
 
-  // La imagen se lee en este navegador con una URL local: no se sube a ningún sitio.
-  useEffect(() => () => { if (image) URL.revokeObjectURL(image); }, [image]);
+  const shownImage = (s: AppState) => (pack === "boceto" ? BOCETO[s] ?? null : null);
 
-  const onFile = (f: File | undefined) => {
-    if (!f) return;
-    if (!OK.includes(f.type)) { setError("Ese archivo no vale: Breaksy usa PNG, JPG o GIF."); return; }
-    setError("");
-    setFileName(f.name);
-    setImage(URL.createObjectURL(f));
-  };
-
-  const clearImage = () => {
-    setImage(null);
-    setFileName("");
-    if (input.current) input.current.value = "";
-  };
-
-  // Lo que se ve en cada estado: tu imagen, el boceto o el gato dibujado.
-  const shownImage = (s: AppState) => image ?? (example === "boceto" ? BOCETO[s] ?? null : null);
-  const imageName = image ? "Tu imagen" : "Boceto";
-
-  const play = (m: Moment) => {
-    setPlaying(m);
-    const ms = playMoment(image ? "imagen" : example, m);
-    window.setTimeout(() => setPlaying((p) => (p === m ? null : p)), ms + 60);
+  const play = (id: SoundId) => {
+    setPlaying(id);
+    const ms = playSound(pack, id);
+    window.setTimeout(() => setPlaying((p) => (p === id ? null : p)), ms + 60);
   };
 
   return (
-    <div className="custom">
-      <div className="sill">
-        <Horizon height={300} base={150} />
-        <div className="sill-ledge" />
-        <Character className="sill-who" state={state} image={shownImage(state)} imageName={imageName} />
+    <div className="model">
+      <div className="packs">
+        <div className="packs-text">
+          <h3>Viene con dos paquetes</h3>
+          <p>
+            Gato y Boceto, cada uno con sus imágenes y sus sonidos. Pero nada es fijo: puedes cambiar
+            cualquier imagen y cualquier sonido por los tuyos.
+          </p>
+        </div>
+        <div className="pack-list" role="group" aria-label="Paquete de ejemplo">
+          {PACKS.map((p) => (
+            <button key={p.id} type="button" className="pack" aria-pressed={pack === p.id} onClick={() => setPack(p.id)}>
+              <span className="pack-name">{p.name}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="custom-side">
-        <div className="seg" role="group" aria-label="Personaje de ejemplo">
-          {EXAMPLES.map(([k, name]) => (
-            <button key={k} type="button" aria-pressed={!image && example === k} onClick={() => { clearImage(); setExample(k); }}>{name}</button>
-          ))}
+      <div className="sheet">
+        <div className="sheet-main">
+          <p className="sheet-cap">Hoja de modelo</p>
+          <div className="sheet-grid" role="group" aria-label="Estados del personaje">
+            {SHEET.map((s, i) => (
+              <button key={s} type="button" className="tile" aria-pressed={state === s} onClick={() => setState(s)}>
+                <span className="tile-no num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <Character className="tile-sp" state={s} image={shownImage(s)} decorative />
+                {STATE_LABEL[s]}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="file">
-          <input
-            ref={input}
-            id="tu-imagen"
-            className="visually-hidden"
-            type="file"
-            accept="image/png,image/jpeg,image/gif"
-            onChange={(e) => onFile(e.target.files?.[0])}
-          />
-          <label htmlFor="tu-imagen" className="btn btn-s">Prueba con tu imagen</label>
-          {image
-            ? <p className="file-note">{fileName} · <button type="button" className="link-btn" onClick={clearImage}>Quitar</button></p>
-            : <p className="file-note muted">PNG, JPG o GIF. Se queda en tu navegador: no se sube nada.</p>}
-          {error && <p className="file-error" role="alert">{error}</p>}
-        </div>
+        <aside className="sheet-side" aria-live="polite">
+          <div className="sheet-big">
+            <Character state={state} image={shownImage(state)} imageName="Boceto" />
+          </div>
+          <h3>{STATE_LABEL[state]}</h3>
+          <p>{WHEN[state]}</p>
+          <p className="sheet-hint">Si dejas un estado vacío, Breaksy usa su imagen original.</p>
+        </aside>
 
-        <div className="states" role="group" aria-label="Ver un estado">
-          {SHOWN.map((s) => (
-            <button key={s} type="button" className="state" aria-pressed={state === s} onClick={() => setState(s)}>
-              <Character state={s} image={shownImage(s)} decorative />
-              <span>{STATE_LABEL[s]}</span>
-            </button>
-          ))}
+        <div className="sheet-sounds">
+          <h3>Un sonido por momento</h3>
+          <p>Cada momento acepta un MP3 o WAV tuyo; si no tiene archivo, se queda en silencio. Aquí suenan versiones de muestra.</p>
+          <div className="sound-groups">
+            {SOUND_GROUPS.map((g) => (
+              <div key={g.name} className="sound-group">
+                <p className="sheet-cap">{g.name}</p>
+                <div className="sound-list">
+                  {g.ids.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className="snd"
+                      title={g.when[id]}
+                      data-playing={playing === id || undefined}
+                      onClick={() => play(id)}
+                    >
+                      <svg className="snd-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+                      <span className="snd-eq" aria-hidden="true"><i /><i /><i /></span>
+                      {SOUNDS[id].label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-
-        <p className="sounds-title">Y lo que suena en cada momento:</p>
-        <div className="sounds">
-          {MOMENTS.map(([m, label]) => (
-            <button key={m} type="button" className="snd" data-playing={playing === m || undefined} onClick={() => play(m)}>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
-              {label}
-            </button>
-          ))}
-        </div>
-        <p className="muted small">Sonidos de ejemplo hechos en tu navegador. En la aplicación pones los tuyos.</p>
       </div>
     </div>
   );

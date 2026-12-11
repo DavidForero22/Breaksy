@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaksy · Propuestas de animación</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque Variable"; src: url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Figtree Variable"; src: url(fonts/figtree-latin-wght-normal.woff2) format("woff2-variations"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Patrick Hand"; src: url(fonts/patrick-hand-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #12161D; --surface: #1A2029; --line: #29313D;
+  --far1: #2A3442; --far2: #36414F; --far3: #465264;
+  --muted: #93A4B6; --ink: #EEE8DC;
+  --acc: #F2A65A; --acc-ink: #1A1206; --acc-text: #F2A65A; --blush: #E07A63;
+  --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --body: "Figtree Variable", system-ui, sans-serif;
+  --hand: "Patrick Hand", "Comic Sans MS", cursive;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --gutter: clamp(20px, 5vw, 64px); --max: 1200px;
+  --shadow: 0 14px 36px rgb(0 0 0 / .4);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #EEF1F3; --surface: #E3E8EC; --line: #C9D1D8;
+  --far1: #C3CDD6; --far2: #AFBBC6; --far3: #98A6B3;
+  --muted: #4F5D6C; --ink: #151A22;
+  --acc: #B4570E; --acc-ink: #FFF8F0; --acc-text: #9C4A08; --blush: #B5432C;
+  --shadow: 0 14px 36px rgb(21 26 34 / .14);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 96; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(46px, 7.6vw, 100px); letter-spacing: -.045em; line-height: .98; }
+h2 { font-size: clamp(30px, 4vw, 52px); }
+h3 { font-size: clamp(21px, 2.1vw, 27px); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+p { text-wrap: pretty; }
+a { color: var(--acc-text); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+::selection { background: var(--acc); color: var(--acc-ink); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.hand { font-family: var(--hand); letter-spacing: 0; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.btn { appearance: none; cursor: pointer; display: inline-flex; align-items: center; font: 600 15px/1 var(--body); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; }
+.icon-btn { appearance: none; cursor: pointer; width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; }
+.btn-p { background: var(--acc); color: var(--acc-ink); border-color: transparent; }
+
+/* ── Cabecera de la web (simulada) ───────────────────────────────────── */
+.sh { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.sh .row { display: flex; align-items: center; gap: 28px; padding-block: 18px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 23px/1 var(--display); letter-spacing: -.03em; }
+.logo svg { width: 28px; height: 20px; }
+.sh nav { display: flex; gap: 26px; font-size: 15px; }
+.sh nav a { color: var(--muted); text-decoration: none; }
+.sh nav a[aria-current] { color: var(--ink); }
+.sh .tools { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+@media (max-width: 760px) { .sh nav { display: none; } }
+
+/* ── Capa de propuesta (no forma parte de la web) ────────────────────── */
+.chrome { border-bottom: 1px dashed var(--far3); background: color-mix(in srgb, var(--surface) 60%, var(--bg)); }
+.chrome .wrap { padding-block: 28px 32px; display: grid; gap: 10px; }
+.chrome .tag { font: 400 22px/1 var(--hand); color: var(--acc-text); }
+.chrome h2 { font-size: clamp(28px, 3vw, 38px); }
+.chrome p { color: var(--muted); max-width: 70ch; font-size: 16px; }
+.chrome dl { display: grid; gap: 4px 40px; margin-top: 8px; font-size: 15px; }
+.chrome dt { color: var(--muted); font-size: 13px; }
+@media (min-width: 900px) { .chrome dl { grid-template-columns: 1fr 1fr; } }
+.switch { position: fixed; z-index: 50; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border: 1px solid var(--far3); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+.switch button { appearance: none; cursor: pointer; border: 0; background: transparent; color: var(--muted); padding: 10px 16px; border-radius: 999px; font: 500 14px/1 var(--body); white-space: nowrap; transition: background-color .2s, color .2s; }
+.switch button b { font-family: var(--hand); font-weight: 400; font-size: 18px; margin-right: 6px; color: var(--acc-text); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.switch button[aria-pressed="true"] b { color: var(--bg); }
+@media (max-width: 640px) { .switch button span { display: none; } .switch button b { margin: 0; } }
+.research { border-top: 1px dashed var(--far3); margin-top: clamp(80px, 10vw, 140px); background: color-mix(in srgb, var(--surface) 60%, var(--bg)); padding-block: 56px 120px; }
+.research h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 8px; }
+.research > .wrap > p { color: var(--muted); max-width: 66ch; }
+.research ul { display: grid; margin-top: 28px; border-top: 1px solid var(--line); }
+.research li { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; gap: 4px 32px; font-size: 15px; }
+.research li span { color: var(--muted); }
+@media (min-width: 900px) { .research li { grid-template-columns: 340px 1fr; } }
+
+
+/* ── Demo ─────────────────────────────────────────────────────────────── */
+.block { padding-top: clamp(48px, 7vw, 96px); }
+.blk-h { display: grid; gap: 10px; margin-bottom: 32px; max-width: 64ch; }
+.blk-h p { color: var(--muted); }
+.blk-h .n { font: 400 22px/1 var(--hand); color: var(--acc-text); }
+.sec-sub { font-size: clamp(26px, 3vw, 38px); }
+
+.rv-grid { display: grid; gap: 24px; }
+@media (min-width: 1000px) { .rv-grid { grid-template-columns: 1fr 1fr; } }
+.rv { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--bg); display: grid; grid-template-rows: auto 1fr auto; }
+.rv-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--line); }
+.rv-top b { font: 400 22px/1 var(--display); letter-spacing: -.02em; font-variation-settings: "opsz" 96; flex: 1; }
+.rv-top b span { font: 400 20px/1 var(--hand); color: var(--acc-text); margin-right: 10px; letter-spacing: 0; }
+.btn-o { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: 500 14px/1 var(--body); transition: border-color .2s, transform .16s var(--ease-out); }
+.btn-o:active { transform: scale(.97); } @media (hover: hover) { .btn-o:hover { border-color: var(--muted); } }
+.rv-scroll { height: 420px; overflow-y: auto; overscroll-behavior: contain; padding: 30px 26px 70px; scrollbar-width: thin; }
+.rv-meta { padding: 14px 20px 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+.rv-meta code { font: 500 13px var(--body); color: var(--ink); }
+.rv-warn { display: none; color: var(--blush); }
+
+/* Mini-página de muestra (con el contenido de Inicio) */
+.mp > * + * { margin-top: 28px; }
+.mp-eye { font: 400 20px/1 var(--hand); color: var(--acc-text); }
+.mp-h { font: 300 clamp(30px, 4vw, 40px)/1.02 var(--display); letter-spacing: -.035em; font-variation-settings: "opsz" 96; margin: 0; }
+.mp-p { color: var(--muted); font-size: 16px; }
+.mp-rule { height: 1px; background: var(--line); margin-block: 70px 0 !important; }
+.mp-four { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-top: 40px !important; }
+.mp-c { border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 6px; }
+.mp-c b { font: 400 19px/1.1 var(--display); letter-spacing: -.02em; }
+.mp-c span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.mp-sp { height: 60px; }
+.mp-tl { position: relative; list-style: none; margin: 0; padding: 22px 0 0; display: grid; gap: 16px; margin-top: 70px !important; }
+.mp-tl-line { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--acc); }
+.mp-tl li { display: grid; gap: 2px; padding-left: 0; font-size: 15px; }
+.mp-tl li b { font-variant-numeric: tabular-nums; color: var(--acc-text); }
+.mp-tl li span { color: var(--muted); }
+.mp-q { font: 300 22px/1.25 var(--display); letter-spacing: -.02em; font-variation-settings: "opsz" 96; color: var(--muted); max-width: 30ch; margin-top: 70px !important; }
+
+/* A · Aparece: se sube 14 px y se funde, con escalón de 60 ms */
+[data-fx="a"] [data-r] { opacity: 0; transform: translateY(14px); transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
+[data-fx="a"] [data-line] { opacity: 0; transition: opacity 450ms var(--ease-out); }
+[data-fx="a"] .in { opacity: 1 !important; transform: none !important; }
+
+/* B · Horizonte: las líneas se dibujan y el contenido llega después */
+[data-fx="b"] [data-r] { opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease-out) 120ms, transform 400ms var(--ease-out) 120ms; transition-delay: calc(120ms + var(--i, 0) * 70ms); }
+[data-fx="b"] [data-line] { transform: scaleX(0); transform-origin: left center; transition: transform 800ms var(--ease-out); }
+[data-fx="b"] .in { opacity: 1 !important; transform: none !important; }
+
+/* C · Enfocar: sale de un desenfoque suave y se hace nítido */
+[data-fx="c"] [data-r] { opacity: 0; filter: blur(8px); transform: scale(.985); transition: opacity 550ms var(--ease-out), filter 550ms var(--ease-out), transform 550ms var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
+[data-fx="c"] [data-line] { opacity: 0; transition: opacity 550ms var(--ease-out); }
+[data-fx="c"] .in { opacity: 1 !important; filter: none !important; transform: none !important; }
+
+/* D · Solo CSS: la animación va ligada a la posición del elemento al entrar */
+@keyframes rv-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rv-fade { from { opacity: 0; } }
+@keyframes rv-draw { from { transform: scaleX(0); } }
+@supports (animation-timeline: view()) {
+  [data-fx="d"] [data-r] { animation: rv-rise linear both; animation-timeline: view(); animation-range: entry 5% entry 60%; }
+  [data-fx="d"] [data-line] { transform-origin: left center; animation: rv-draw linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+}
+@supports not (animation-timeline: view()) { [data-fx="d"] ~ .rv-meta .rv-warn { display: block; } }
+
+/* «Reducir movimiento»: sin desplazamientos, sin desenfoque, solo un fundido corto */
+body.rm [data-fx] [data-r] { transform: none !important; filter: none !important; transition: opacity 250ms linear !important; transition-delay: 0s !important; }
+body.rm [data-fx="b"] [data-line] { transform: none !important; opacity: 0; transition: opacity 250ms linear !important; }
+body.rm [data-fx="b"] [data-line].in { opacity: 1; }
+body.rm [data-fx="d"] [data-r] { animation-name: rv-fade !important; }
+body.rm [data-fx="d"] [data-line] { animation-name: rv-fade !important; }
+
+/* ── Cambio de página: un navegador de mentira ────────────────────────── */
+.br { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--bg); max-width: 960px; }
+.br-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.br-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--far2); }
+.br-url { margin-left: 12px; flex: 1; max-width: 360px; padding: 6px 14px; border-radius: 99px; background: var(--surface); font-size: 13px; color: var(--muted); }
+.br-nav { position: relative; display: flex; align-items: center; gap: 26px; padding: 16px 24px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.br-nav .logo { margin-right: 14px; font-size: 20px; }
+.br-nav button { appearance: none; border: 0; background: none; padding: 4px 0; cursor: pointer; color: var(--muted); font: inherit; transition: color .2s; }
+.br-nav button[aria-current="page"] { color: var(--ink); }
+@media (hover: hover) { .br-nav button:hover { color: var(--ink); } }
+.br-ind { position: absolute; bottom: -1px; height: 2px; background: var(--acc); left: 0; width: 0; }
+.br[data-mode="hilo"] .br-ind { transition: left 280ms var(--ease-out), width 280ms var(--ease-out); }
+.br-view { position: relative; height: 380px; overflow: hidden; }
+.br-line { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: left center; opacity: 0; z-index: 2; }
+.pg { position: absolute; inset: 0; padding: 36px 32px; }
+.pg > * + * { margin-top: 18px; }
+.pg h4 { font: 300 clamp(34px, 5vw, 52px)/1 var(--display); letter-spacing: -.04em; font-variation-settings: "opsz" 96; margin: 0; }
+.pg p { color: var(--muted); max-width: 46ch; }
+.pg-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px !important; }
+.pg-row span { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+.pg-row span.a { background: var(--acc); color: var(--acc-ink); border-color: transparent; font-weight: 600; }
+.pg-bars { display: grid; gap: 10px; margin-top: 26px !important; max-width: 420px; }
+.pg-bars i { display: block; height: 8px; border-radius: 99px; background: var(--far1); }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.modes button { appearance: none; cursor: pointer; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 500 14px/1 var(--body); transition: border-color .2s, color .2s, transform .16s var(--ease-out); }
+.modes button b { font: 400 18px/1 var(--hand); color: var(--acc-text); margin-right: 8px; }
+.modes button[aria-pressed="true"] { border-color: var(--acc); color: var(--ink); }
+.modes button:active { transform: scale(.97); }
+.br-info { margin-top: 18px; display: grid; gap: 6px; max-width: 70ch; }
+.br-info p { color: var(--muted); font-size: 15px; }
+.br-info .t { color: var(--ink); font-weight: 600; }
+.br-info code { font: 500 13px var(--body); color: var(--ink); background: var(--surface); padding: 2px 8px; border-radius: 6px; }
+
+/* ── Recomendación y cómo se monta ────────────────────────────────────── */
+.rec { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.rec > div { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px 40px; }
+@media (min-width: 900px) { .rec > div { grid-template-columns: 240px 1fr; } }
+.rec dt { font: 400 21px/1.15 var(--display); letter-spacing: -.02em; font-variation-settings: "opsz" 96; }
+.rec dd { color: var(--muted); max-width: 68ch; }
+.rec dd b { color: var(--ink); font-weight: 600; }
+.rm-pill { position: fixed; z-index: 50; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px 18px; border: 1px solid var(--far3); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); font-size: 14px; color: var(--ink); cursor: pointer; user-select: none; white-space: nowrap; }
+.rm-pill input { appearance: none; width: 38px; height: 22px; border-radius: 99px; border: 1px solid var(--far3); background: transparent; position: relative; margin: 0; cursor: pointer; transition: background-color .2s; }
+.rm-pill input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--far3); transition: transform .25s var(--ease-out), background-color .2s; }
+.rm-pill input:checked { background: var(--surface); border-color: var(--acc); }
+.rm-pill input:checked::after { transform: translateX(16px); background: var(--acc); }
+@media (max-width: 560px) { .rm-pill { white-space: normal; font-size: 13px; width: calc(100% - 32px); } }
+</style>
+</head>
+<body>
+
+<header class="sh"><div class="wrap row">
+  <span class="logo"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 13h26" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="14" cy="6.5" r="3.2" fill="var(--ink)"/></svg>Breaksy</span>
+  <nav aria-label="Principal"><a href="#reveal">Al revelar</a><a href="#paginas">Al cambiar de página</a><a href="#montaje">Cómo se monta</a></nav>
+  <div class="tools"><button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema">◐</button></div>
+</div></header>
+
+<section class="chrome"><div class="wrap">
+  <span class="tag">Animaciones</span>
+  <h2>Que la web se mueva sin que se note el esfuerzo</h2>
+  <p>Hoy solo se anima la línea del primer pantallazo. Aquí hay cuatro formas de revelar el contenido al bajar y cuatro de cambiar de página, todas pensadas para ser cortas (entre 100 y 500 ms), suaves y fáciles de ignorar. Prueba cada una; el interruptor de abajo simula el ajuste «reducir movimiento» del sistema.</p>
+</div></section>
+
+<main class="wrap">
+  <section class="block" id="reveal">
+    <div class="blk-h"><span class="n">1</span><h2 class="sec-sub">Al revelar el contenido</h2>
+      <p>Desplaza dentro de cada recuadro: el contenido entra una sola vez, al llegar a la zona visible. «Repetir» lo reinicia. La mini-página usa el texto real de Inicio.</p></div>
+    <div class="rv-grid" id="rvgrid"></div>
+  </section>
+
+  <section class="block" id="paginas">
+    <div class="blk-h"><span class="n">2</span><h2 class="sec-sub">Al cambiar de página</h2>
+      <p>Elige una transición y navega por el menú del navegador de muestra. Cada una dura menos de 300 ms por lado, y la cabecera se queda quieta.</p></div>
+    <div class="modes" id="modes" role="group" aria-label="Transición de página"></div>
+    <div class="br" id="br" data-mode="fundido">
+      <div class="br-bar"><i></i><i></i><i></i><span class="br-url" id="url">breaksy.app/</span></div>
+      <div class="br-nav" id="brnav"><span class="logo"><svg viewBox="0 0 28 20" aria-hidden="true" width="24" height="17"><path d="M1 13h26" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="14" cy="6.5" r="3.2" fill="var(--ink)"/></svg>Breaksy</span>
+        <button type="button" data-p="0">Inicio</button><button type="button" data-p="1">Personalización</button><button type="button" data-p="2">Saber más</button><i class="br-ind" id="ind"></i></div>
+      <div class="br-view" id="view"><i class="br-line" id="bline"></i><div class="pg" id="pg"></div></div>
+    </div>
+    <div class="br-info" id="brinfo"></div>
+  </section>
+
+  <section class="block" id="montaje">
+    <div class="blk-h"><span class="n">3</span><h2 class="sec-sub">Cómo lo montaría</h2>
+      <p>Una combinación sobria, que se puede cambiar por cualquiera de las otras sin tocar el resto.</p></div>
+    <dl class="rec">
+      <div><dt>Revelado</dt><dd>Empezaría por <b>A</b> (sube 14 px y se funde, 450 ms, con escalón de 60 ms) y reservaría <b>B</b> para las líneas del horizonte y el ciclo de Inicio, que es donde la marca tiene sentido. Una sola vez por elemento, sin repetir al subir. <b>C</b> es bonita pero el desenfoque es más caro de pintar; solo la usaría en titulares.</dd></div>
+      <div><dt>Cambio de página</dt><dd><b>Fundido corto</b> (140 ms al salir, 220 ms al entrar) o <b>Hilo conductor</b>, que añade un subrayado que viaja por el menú. Con las dos, la cabecera no se mueve y el cambio se siente rápido.</dd></div>
+      <div><dt>Reducir movimiento</dt><dd>Quien pide menos movimiento al sistema verá solo un fundido de 250 ms: sin desplazamientos, desenfoque ni líneas que se dibujan. El contenido nunca queda oculto si falla el script: el estado oculto solo se aplica cuando el script ya está activo.</dd></div>
+      <div><dt>Qué se toca</dt><dd>Un componente <b>Reveal</b> con IntersectionObserver (y una clase <b>.js</b> en la raíz), y en <b>Layout.tsx</b> el <b>ViewTransition</b> de React 19.3 envolviendo el <b>Outlet</b>, que es lo que recomienda la documentación de React Router. Hay que comprobar que la versión instalada lo soporta y que atrás/adelante del navegador también anima. Solo se animan <b>transform</b> y <b>opacity</b>, salvo el desenfoque de C.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<section class="research">
+  <div class="wrap">
+    <h2>Qué he mirado y qué me llevo</h2>
+    <p>Documentación de navegadores, W3C y guías de práctica. Los consejos de escalonado y duración concretos son de guías de práctica, no de estudios.</p>
+    <ul>
+      <li><a href="https://nngroup.com/articles/animation-duration" target="_blank" rel="noreferrer">NN/g · Duración de las animaciones</a><span>La mayoría entre 100 y 500 ms, según su complejidad y recorrido; son mucho más frecuentes las demasiado largas que las demasiado cortas. De ahí los 140–450 ms de aquí.</span></li>
+      <li><a href="https://reactrouter.com/how-to/view-transitions" target="_blank" rel="noreferrer">React Router · View Transitions</a><span>Con React 19.3 o posterior se envuelve el Outlet en un ViewTransition de React; la prop <code>viewTransition</code> de los enlaces ya está en desuso. Puede que atrás/adelante del navegador no anime.</span></li>
+      <li><div><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document" target="_blank" rel="noreferrer">Chrome · View Transitions en el mismo documento</a> y <a href="https://developer.chrome.com/blog/view-transitions-in-2025" target="_blank" rel="noreferrer">novedades de 2025</a></div><span>El navegador fotografía los elementos con nombre de transición y anima entre las dos imágenes. Está a punto de ser «Baseline».</span></li>
+      <li><div><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations/Timelines" target="_blank" rel="noreferrer">MDN · Líneas de tiempo ligadas al scroll</a>, <a href="https://webkit.org/blog/17101/a-guide-to-scroll-driven-animations-with-just-css/" target="_blank" rel="noreferrer">WebKit</a> y <a href="https://developer.chrome.com/docs/css-ui/scroll-driven-animations" target="_blank" rel="noreferrer">Chrome</a></div><span><code>animation-timeline: view()</code> anima un elemento mientras entra, sin JavaScript y fuera del hilo principal. Chrome y Edge desde la 115 y Safari desde la 26; Firefox, no. Base de la propuesta D.</span></li>
+      <li><a href="https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects" target="_blank" rel="noreferrer">Chrome · Efectos de entrada y salida al hacer scroll</a><span>Guía de Chrome para revelar elementos al entrar en pantalla.</span></li>
+      <li><a href="https://camoa.github.io/dev-guides/css/css-craft/entrance-animations" target="_blank" rel="noreferrer">Guía de animaciones de entrada</a><span>Opinión de un autor: 250–350 ms con ease-out, escalón de 50–100 ms entre elementos y no más de unos 400 ms en total, disparar una sola vez y animar solo transform y opacity.</span></li>
+      <li><div><a href="https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions" target="_blank" rel="noreferrer">W3C · WCAG 2.3.3, animación por interacción</a> y <a href="https://web.dev/learn/accessibility/motion" target="_blank" rel="noreferrer">web.dev · Animación y movimiento</a></div><span>El movimiento que provoca el scroll puede marear a personas con trastornos vestibulares. Se resuelve respetando <code>prefers-reduced-motion</code>, sin impedir nunca el acceso al contenido.</span></li>
+    </ul>
+  </div>
+</section>
+
+<label class="rm-pill"><input type="checkbox" id="rm"><span>Simular «reducir movimiento»</span></label>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const body = document.body;
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { body.classList.add("rm"); $("#rm").checked = true; }
+$("#rm").addEventListener("change", (e) => { body.classList.toggle("rm", e.target.checked); showMode(MODE, true); });
+$("#theme").addEventListener("click", () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; });
+const rmOn = () => body.classList.contains("rm");
+
+/* ══ 1 · Revelado ═════════════════════════════════════════════════════ */
+const FX = [
+  { k: "a", n: "Aparece", t: "450 ms · ease-out · sube 14 px · escalón de 60 ms", d: "El baseline: lo más discreto y fácil de acertar.", s: "Solo transform y opacity. Se ve en cualquier navegador." },
+  { k: "b", n: "Horizonte", t: "400 ms por elemento · las líneas se dibujan en 800 ms", d: "Las líneas (divisor y línea del ciclo) se dibujan de izquierda a derecha y el contenido llega después.", s: "Usa la identidad de la marca y refuerza que es un ciclo." },
+  { k: "c", n: "Enfocar", t: "550 ms · de desenfoque 8 px a nítido", d: "El contenido sale de un desenfoque suave, como cuando los ojos enfocan al mirar de cerca.", s: "El desenfoque pinta más que un fundido: mejor solo en titulares." },
+  { k: "d", n: "Solo CSS", t: "ligada al scroll · sin JavaScript · fuera del hilo principal", d: "Misma idea que A, pero la animación avanza con la posición del elemento al entrar.", s: "Sin escalón entre elementos, y se deshace al subir. No funciona en Firefox: ahí todo aparece ya visible." },
+];
+$("#rvgrid").innerHTML = FX.map((f) => `
+  <article class="rv"><div class="rv-top"><b><span>${f.k.toUpperCase()}</span>${f.n}</b><button type="button" class="btn-o" data-rep="${f.k}">↻ Repetir</button></div>
+    <div class="rv-scroll" data-fx="${f.k}" id="sc-${f.k}">${mini()}</div>
+    <div class="rv-meta"><span class="muted">${f.d}</span><span><code>${f.t}</code></span><span>${f.s}</span><span class="rv-warn">Tu navegador no admite animation-timeline: aquí no se anima.</span></div></article>`).join("");
+function mini() {
+  return `<div class="mp">
+    <p class="mp-eye" data-r>Cómo funciona</p>
+    <h4 class="mp-h" data-r>Cómo insiste</h4>
+    <p class="mp-p" data-r>Los tiempos de serie. Todos se cambian en Configuración → Aplicación.</p>
+    <div class="mp-rule" data-line></div>
+    <div class="mp-four">
+      ${[["Ojos secos", "Frente a la pantalla parpadeamos menos: unas 5–7 veces por minuto en lugar de 15."], ["Enfoque cansado", "Mirar de cerca mucho rato cansa el enfoque."], ["Cuello y hombros", "Más de 4 horas al día con ordenador se asocian a más molestias."], ["Demasiado sentado", "La OMS recomienda pasar menos tiempo sentado."]].map((c, i) => `<div class="mp-c" data-r style="--i:${i}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}
+    </div>
+    <ol class="mp-tl"><i class="mp-tl-line" data-line></i>
+      ${[["20:00", "Aviso amable", "Cambia de cara y suena. Tienes un minuto."], ["21:00", "Primer bloqueo", "Descansar ya o pedir 5 minutos más."], ["40 s", "Descanso", "Duerme mientras miras lejos."]].map((c, i) => `<li data-r style="--i:${i}"><b>${c[0]}</b><strong>${c[1]}</strong><span>${c[2]}</span></li>`).join("")}
+    </ol>
+    <p class="mp-q" data-r>La fatiga visual no daña la vista de forma permanente. Pero molesta.</p>
+  </div>`;
+}
+const observers = {};
+function arm(k) {
+  const sc = $("#sc-" + k);
+  observers[k]?.disconnect();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: sc, rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+  observers[k] = io;
+  $$("[data-r], [data-line]", sc).forEach((el) => io.observe(el));
+}
+function reset(k) {
+  const sc = $("#sc-" + k);
+  $$(".in", sc).forEach((el) => el.classList.remove("in"));
+  sc.scrollTop = 0; void sc.offsetWidth;
+  requestAnimationFrame(() => arm(k));
+}
+FX.forEach((f) => arm(f.k));
+$("#rvgrid").addEventListener("click", (e) => { const b = e.target.closest("[data-rep]"); if (b) reset(b.dataset.rep); });
+
+/* ══ 2 · Cambio de página ═════════════════════════════════════════════ */
+const PAGES = [
+  { u: "breaksy.app/", h: "Mira algo lejano.", p: "Breaksy vive en una esquina de tu pantalla. Cada 20 minutos te pide 40 segundos mirando lejos.", row: ["Descargar para Windows", "Por qué descansar"] },
+  { u: "breaksy.app/personalizacion", h: "En tu ventana, quien tú quieras.", p: "Cada estado de Breaksy lleva la imagen y el sonido que elijas.", row: ["Gato", "Boceto"] },
+  { u: "breaksy.app/saber-mas", h: "Saber más.", p: "De dónde viene Breaksy, qué se sabe de la vista y las pausas, y cómo echar una mano.", row: ["Contexto", "Estudios", "Referencias"] },
+];
+const MODES = {
+  nada: { n: "Sin transición", t: "Cambio instantáneo", d: "Como es hoy: el contenido salta de golpe. Sirve de comparación." },
+  fundido: { n: "Fundido corto", t: "Sale en 140 ms · entra en 220 ms · solo opacidad", d: "Sin movimiento: lo más cómodo y rápido." },
+  direccional: { n: "Direccional", t: "Sale y entra 12 px · 140 + 240 ms · según el orden del menú", d: "Ir hacia delante entra desde la derecha y hacia atrás desde la izquierda: orienta sin esfuerzo." },
+  hilo: { n: "Hilo conductor", t: "Subrayado del menú 280 ms · fundido 140 + 220 ms", d: "El subrayado viaja de un enlace al otro y marca dónde estás, mientras el contenido se funde." },
+  horizonte: { n: "Horizonte", t: "Línea ámbar 380 ms · fundido 140 + 220 ms", d: "Una línea fina cruza la parte superior mientras cambia el contenido, como la del primer pantallazo." },
+};
+let MODE = "fundido", CUR = 0, busy = null;
+$("#modes").innerHTML = Object.entries(MODES).map(([k, m], i) => `<button type="button" data-m="${k}" aria-pressed="${k === MODE}"><b>${i}</b>${m.n}</button>`).join("");
+const pageHtml = (i) => { const p = PAGES[i]; return `<h4>${p.h}</h4><p>${p.p}</p><div class="pg-row">${p.row.map((r, j) => `<span class="${j === 0 ? "a" : ""}">${r}</span>`).join("")}</div><div class="pg-bars"><i style="width:90%"></i><i style="width:72%"></i><i style="width:82%"></i></div>`; };
+function placeInd(i, instant) {
+  const b = $(`#brnav [data-p="${i}"]`), ind = $("#ind"), nav = $("#brnav");
+  const r = b.getBoundingClientRect(), n = nav.getBoundingClientRect();
+  ind.style.transition = instant ? "none" : ""; ind.style.left = r.left - n.left + "px"; ind.style.width = r.width + "px";
+  if (instant) { void ind.offsetWidth; ind.style.transition = ""; }
+  $$("#brnav [data-p]").forEach((x) => x.toggleAttribute("aria-current", +x.dataset.p === i)); $$("#brnav [data-p]").forEach((x) => { if (+x.dataset.p === i) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
+}
+function showMode(m, silent) {
+  MODE = m; $("#br").dataset.mode = m;
+  $$("#modes button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === m));
+  const i = MODES[m];
+  $("#brinfo").innerHTML = `<p class="t">${i.n}</p><p>${i.d}</p><p><code>${rmOn() && m !== "nada" ? "Con «reducir movimiento»: solo fundido de 250 ms" : i.t}</code></p>`;
+}
+function swap(i) { CUR = i; $("#pg").innerHTML = pageHtml(i); $("#url").textContent = PAGES[i].u; }
+const E = "cubic-bezier(.23,1,.32,1)";
+async function go(i) {
+  if (i === CUR) return;
+  const dir = i > CUR ? 1 : -1, pg = $("#pg"), line = $("#bline");
+  busy?.forEach((a) => a.cancel()); busy = [];
+  const run = (el, kf, o) => { const a = el.animate(kf, { fill: "both", easing: E, ...o }); busy.push(a); return a.finished.catch(() => {}); };
+  placeInd(i);
+  if (MODE === "nada") { swap(i); return; }
+  const rm = rmOn(), mv = (MODE === "direccional" && !rm) ? 12 * dir : 0;
+  if (MODE === "horizonte" && !rm) {
+    run(line, [{ transform: "scaleX(0)", opacity: 1, offset: 0 }, { transform: "scaleX(1)", opacity: 1, offset: .75 }, { transform: "scaleX(1)", opacity: 0, offset: 1 }], { duration: 480 });
+  }
+  const out = rm ? 120 : 140, inn = rm ? 250 : (MODE === "direccional" ? 240 : 220);
+  await run(pg, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-mv}px)` }], { duration: out });
+  swap(i);
+  await run(pg, [{ opacity: 0, transform: `translateX(${mv}px)` }, { opacity: 1, transform: "none" }], { duration: inn });
+  pg.getAnimations().forEach((a) => a.cancel());
+}
+$("#brnav").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) go(+b.dataset.p); });
+$("#modes").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) showMode(b.dataset.m); });
+window.addEventListener("resize", () => placeInd(CUR, true));
+swap(0); showMode(MODE); document.fonts.ready.then(() => placeInd(0, true)); placeInd(0, true);
+</script>
+</body>
+</html>

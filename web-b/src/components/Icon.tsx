@@ -8,6 +8,10 @@ const paths = {
   external: <><path d="M14 5h5v5" /><path d="M19 5l-8 8" /><path d="M17 14v5H5V7h5" /></>,
   arrow: <><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></>,
   arrowLeft: <><path d="M20 12H5" /><path d="m11 6-6 6 6 6" /></>,
+  eye: <><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" /><circle cx="12" cy="12" r="2.8" /></>,
+  focus: <><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /><circle cx="12" cy="12" r="3" /></>,
+  person: <><circle cx="12" cy="8" r="3.6" /><path d="M4.5 21c0-4.6 3.4-7.2 7.5-7.2s7.5 2.6 7.5 7.2" /></>,
+  seat: <path d="M7 3v11h9M7 14v7M16 14v7" />,
 };
 
 export type IconName = keyof typeof paths;
