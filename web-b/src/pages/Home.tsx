@@ -100,7 +100,6 @@ export function Home() {
             </ol>
           </div>
           <div className="levels-wrap">
-            <h3>Tú decides cuánto insiste</h3>
             <Levels />
           </div>
         </div>

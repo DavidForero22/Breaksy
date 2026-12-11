@@ -220,7 +220,7 @@ sup.fn button {
   .timeline li::before { top: 4px; left: -8px; }
   .timeline li > b { grid-row: span 2; }
 }
-.levels-wrap { margin-top: clamp(56px, 7vw, 88px); display: grid; gap: 18px; }
+.levels-wrap { margin-top: clamp(56px, 7vw, 88px); }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; justify-self: start; }
 .seg button {
   appearance: none; cursor: pointer; border: 0; background: transparent; color: var(--muted);
@@ -230,7 +230,99 @@ sup.fn button {
 .seg button:active { transform: scale(.97); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 @media (hover: hover) { .seg button[aria-pressed="false"]:hover { color: var(--ink); } }
-.levels-out { font-size: 17px; max-width: 64ch; min-height: 3.2em; }
+.levels-out { font-size: 17px; max-width: 58ch; min-height: 3.4em; }
+
+/* ── Niveles: un escritorio al que cada nivel le suma una pieza ──────── */
+.levels { display: grid; gap: 40px; }
+@media (min-width: 960px) { .levels { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; } }
+.levels-side { display: grid; gap: 28px; align-content: start; }
+
+/* Selector: una línea ámbar que se rellena nivel a nivel */
+.lv-steps { list-style: none; display: grid; }
+.lv-steps li { position: relative; }
+.lv-steps li:not(:last-child)::before {
+  content: ""; position: absolute; left: 8px; top: 34px; bottom: -4px; width: 2px; background: var(--line);
+  transition: background-color 400ms ease;
+}
+.lv-steps li.link::before { background: var(--acc); }
+.lv-step {
+  appearance: none; cursor: pointer; width: 100%; text-align: left; background: none; border: 0; padding: 12px 0 26px;
+  display: grid; grid-template-columns: 18px 1fr auto; gap: 0 18px; align-items: start; color: var(--muted);
+  transition: color 250ms ease;
+}
+.lv-node {
+  width: 18px; height: 18px; margin-top: 6px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg);
+  transition: background-color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out), box-shadow 300ms ease;
+}
+.lv-step b { display: block; font: 400 26px/1.15 var(--display); letter-spacing: -.02em; font-variation-settings: "opsz" 96; }
+.lv-sub { display: block; margin-top: 3px; max-width: 34ch; font-size: 15px; }
+.lv-std { margin-left: 8px; font: 400 17px/1 var(--hand); letter-spacing: 0; color: var(--acc-text); vertical-align: .15em; }
+.lv-gl { width: 28px; height: 28px; margin-top: 4px; fill: none; stroke: var(--far3); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke 300ms ease; }
+.lv-gl-x { stroke: var(--blush); }
+.lv-steps li.on .lv-node { background: var(--acc); border-color: var(--acc); }
+.lv-steps li.on .lv-gl { stroke: var(--ink); }
+.lv-steps li.on .lv-gl .lv-gl-x { stroke: var(--blush); }
+.lv-step[aria-pressed="true"] { color: var(--ink); }
+.lv-step[aria-pressed="true"] .lv-node { transform: scale(1.18); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 22%, transparent); }
+@media (hover: hover) {
+  .lv-step[aria-pressed="false"]:hover { color: var(--ink); }
+  .lv-step[aria-pressed="false"]:hover .lv-node { border-color: var(--muted); }
+}
+
+/* Escritorio */
+.lv-fig { border-radius: 22px; cursor: text; }
+.lv-fig:focus-visible { outline-offset: 10px; border-radius: 22px; }
+.lv-scene { width: 100%; height: auto; }
+.lv-scene text { font-family: var(--body); }
+.lv-desk { stroke: var(--line); stroke-width: 1.5; }
+.lv-obj { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lv-screen { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.lv-led { fill: var(--far3); transition: fill 400ms ease; }
+.lv-bar { fill: var(--far2); }
+.lv-bar-t { fill: var(--far3); }
+.lv-typed { font: 500 16px var(--body); fill: var(--ink); white-space: pre; }
+.lv-ph { font: 400 16px var(--body); fill: var(--far3); }
+.lv-caret { fill: var(--acc); }
+
+/* Ligero: diálogo y gato (siempre) */
+.lv-dlg-box { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.lv-dlg-patch { fill: var(--surface); }
+.lv-scene .lv-dlg-tx { font: 600 13.5px var(--body); fill: var(--ink); }
+.lv-btn-p { fill: var(--acc); }
+.lv-btn-s { fill: none; stroke: var(--far3); stroke-width: 1.2; }
+.lv-scene .lv-btn-tx { font: 600 11px var(--body); fill: var(--ink); }
+.lv-scene .lv-btn-tx-p { fill: var(--acc-ink); }
+
+/* Intermedio: teclado bloqueado, ratón libre */
+.lv-kbody { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.lv-k { fill: var(--bg); stroke: var(--far3); stroke-width: 1; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: fill 350ms ease, stroke 350ms ease; }
+.lv-k.is-hit { animation: lv-hit 220ms var(--ease-out); }
+.lv-k.is-nope { animation: lv-nope 340ms var(--ease-out); }
+@keyframes lv-hit { 0% { fill: var(--acc); transform: translateY(1.6px); } 100% { transform: none; } }
+@keyframes lv-nope { 0% { fill: var(--blush); transform: translateX(-1.6px); } 30% { transform: translateX(1.6px); } 60% { transform: translateX(-1px); } 100% { transform: none; } }
+.lv-x { fill: none; stroke: var(--blush); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 500ms var(--ease-out); }
+.lv-x + .lv-x { transition-delay: 120ms; }
+.lv-xg.is-nope { animation: lv-shake 340ms var(--ease-out); }
+@keyframes lv-shake { 30% { transform: translateX(3px); } 60% { transform: translateX(-2px); } }
+.lv-cable { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lv-scene .lv-note { opacity: 0; transition: opacity 400ms ease 200ms; font: 400 20px var(--hand); }
+.lv-note-free { fill: var(--acc-text); }
+.lv-note-lock { fill: var(--blush); }
+.lv-arrow { fill: none; stroke: var(--blush); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.levels[data-level="1"] .lv-x, .levels[data-level="2"] .lv-x { stroke-dashoffset: 0; }
+.levels[data-level="1"] .lv-k, .levels[data-level="2"] .lv-k { fill: var(--surface); stroke: var(--line); }
+.levels[data-level="1"] .lv-led, .levels[data-level="2"] .lv-led { fill: var(--acc); }
+.levels[data-level="2"] .lv-led { fill: var(--blush); }
+.levels[data-level="1"] .lv-note, .levels[data-level="2"] .lv-note { opacity: 1; }
+
+/* Estricto: cartel grande en el centro */
+.lv-notice { opacity: 0; transform: scale(.94) translateY(6px); transform-box: fill-box; transform-origin: center; pointer-events: none; transition: opacity 300ms ease, transform 500ms var(--ease-out); }
+.levels[data-level="2"] .lv-notice { opacity: 1; transform: none; }
+.lv-notice-box { fill: var(--surface); stroke: var(--blush); stroke-width: 2.4; }
+.lv-sign { fill: var(--acc); stroke: var(--acc); stroke-width: 7; stroke-linejoin: round; }
+.lv-sign-mark { stroke: var(--acc-ink); stroke-width: 7; stroke-linecap: round; }
+.lv-sign-dot { fill: var(--acc-ink); }
+.lv-scene .lv-notice-t { font: 300 33px var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.035em; fill: var(--ink); }
 
 /* ── Tu ventana ─────────────────────────────────────────────────────── */
 .custom { display: grid; gap: 36px; }
