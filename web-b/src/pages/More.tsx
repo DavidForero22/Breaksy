@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Cite } from "../components/Cite";
-import { Horizon } from "../components/Horizon";
 import { Icon } from "../components/Icon";
 import { REF_ORDER, REFS, type RefKey } from "../content/refs";
 import { docsLinks, links } from "../lib/links";
@@ -49,7 +48,6 @@ export function More() {
     <>
       <section className="page-hero" aria-labelledby="pr-title">
         <div className="wrap">
-          <div className="window window-band" aria-hidden="true"><Horizon className="window-far" height={120} base={56} fit="stretch" drawIn /></div>
           <h1 id="pr-title">Saber más.</h1>
           <p className="lead">
             De dónde viene Breaksy, qué se sabe de la vista y las pausas, lo que no, y cómo echar una mano.

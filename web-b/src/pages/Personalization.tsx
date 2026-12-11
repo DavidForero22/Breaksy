@@ -1,4 +1,3 @@
-import { Horizon } from "../components/Horizon";
 import { Icon } from "../components/Icon";
 import { Personalize } from "../components/Personalize";
 import { docsLinks } from "../lib/links";
@@ -10,7 +9,6 @@ export function Personalization() {
     <>
       <section className="page-hero" aria-labelledby="pe-title">
         <div className="wrap">
-          <div className="window window-band" aria-hidden="true"><Horizon className="window-far" height={120} base={56} fit="stretch" drawIn /></div>
           <h1 id="pe-title">En tu ventana,<br /><span className="muted">quien tú quieras.</span></h1>
           <p className="lead">
             Cada estado de Breaksy lleva la imagen y el sonido que elijas. Prueba aquí con uno de ejemplo

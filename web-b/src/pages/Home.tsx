@@ -108,7 +108,6 @@ export function Home() {
       {/* Cierre: a dónde seguir */}
       <section className="section closing" aria-labelledby="cierre-title">
         <div className="wrap">
-          <div className="window window-band" aria-hidden="true"><Horizon className="window-far" height={120} base={56} fit="stretch" /></div>
           <h2 id="cierre-title">Veinte minutos.<br /><span className="muted">Luego, mira lejos.</span></h2>
           <div className="hero-actions closing-actions">
             <Link className="btn btn-p btn-lg" to="/descargas"><Icon name="download" />Ir a descargas</Link>

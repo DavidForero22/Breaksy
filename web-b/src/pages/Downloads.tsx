@@ -1,5 +1,4 @@
 import { Download } from "../components/Download";
-import { Horizon } from "../components/Horizon";
 import { useTitle } from "../lib/useTitle";
 import { formatDate, getVersions } from "../lib/versions";
 
@@ -10,7 +9,6 @@ export function Downloads() {
     <>
       <section className="page-hero" aria-labelledby="de-title">
         <div className="wrap">
-          <div className="window window-band" aria-hidden="true"><Horizon className="window-far" height={120} base={56} fit="stretch" drawIn /></div>
           <h1 id="de-title">Descargas.</h1>
           <p className="lead">Breaksy funciona en Windows 10 y 11. Nada más que instalar para usarlo.</p>
         </div>
