@@ -7,7 +7,13 @@ import { docsLinks } from "../lib/links";
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label="Breaksy, inicio">
-      <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 13h26" className="logo-line" /><circle cx="14" cy="6.5" r="3.2" className="logo-sun" /></svg>
+      {/* La taza del icono de la app (assets/icon/icon.svg), recortada a su contorno para alinearla con el nombre */}
+      <svg viewBox="2.5 5.5 43.5 37.5" aria-hidden="true">
+        <path d="M34 18h2a7.5 7.5 0 0 1 0 15h-4" fill="none" stroke="#2F6FDB" strokeWidth="5" strokeLinecap="round" />
+        <path d="M2.5 12v19c0 7.5 7 12 16 12s16-4.5 16-12V12z" fill="#2F6FDB" />
+        <ellipse cx="18.5" cy="12" rx="16" ry="6.5" fill="#A9C6F5" />
+        <ellipse cx="18.5" cy="12.3" rx="14" ry="4.9" fill="#102A63" />
+      </svg>
       Breaksy
     </Link>
   );

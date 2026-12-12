@@ -77,7 +77,7 @@ function useActiveSection(): number {
   return active;
 }
 
-// Índice lateral: una línea con el sol del logo que baja al ritmo de la lectura.
+// Índice lateral: una línea con un sol que baja al ritmo de la lectura.
 function PageIndex({ active }: { active: number }) {
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const [y, setY] = useState(0);
