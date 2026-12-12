@@ -1,4 +1,10 @@
 <!--
+    SPDX-License-Identifier: GPL-3.0-only
+    Copyright (C) 2026 DavidForero22
+    Additional term under GPL section 7(b): see NOTICE.
+-->
+
+<!--
     Styles shared by every window (the look of the public site: «Mirar lejos»).
     Pill shapes, hairline borders, one amber accent, ink for the selected state.
     Colours come from Horizonte.Light.xaml / Horizonte.Dark.xaml and are always read with DynamicResource,

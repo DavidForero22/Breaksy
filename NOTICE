@@ -1,0 +1,32 @@
+Breaksy
+Copyright (C) 2026 DavidForero22
+https://github.com/DavidForero22/Breaksy
+
+SOURCE CODE
+
+Breaksy is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 3 (SPDX: GPL-3.0-only), as
+published by the Free Software Foundation. The full text is in LICENSE.
+
+Breaksy is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+ADDITIONAL TERM (section 7(b) of the GPL, version 3)
+
+Every copy or modified version that you convey must preserve the following
+author attribution, both in its source code and in the Appropriate Legal
+Notices displayed by the work (for example, its "About" section):
+
+    Breaksy, by DavidForero22 - https://github.com/DavidForero22/Breaksy
+
+DRAWINGS AND SOUNDS
+
+The drawings and sounds of Breaksy are not covered by the GPL. They are licensed
+under Creative Commons Attribution-ShareAlike 4.0 International: see
+assets/LICENSE.md.
+
+THIRD-PARTY MATERIAL
+
+The bundled fonts keep their own licence (SIL Open Font License): see
+src/Fonts/OFL-*.txt. Libraries used by Breaksy keep their own licences.

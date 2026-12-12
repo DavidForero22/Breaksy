@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 // Sonidos sintetizados con WebAudio: ningún archivo, nada que descargar.
 // Sirven para que se oiga la idea de «un sonido por momento».
 

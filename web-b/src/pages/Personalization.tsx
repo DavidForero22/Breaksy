@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { EditorShowcase } from "../components/EditorShowcase";
 import { Icon } from "../components/Icon";
 import { Personalize } from "../components/Personalize";
@@ -47,7 +51,7 @@ export function Personalization() {
             <div><dt>Silencios</dt><dd>Puedes silenciar un sonido concreto sin quitarlo, o todos a la vez.</dd></div>
             <div><dt>Deshacer</dt><dd>Un botón restablece las imágenes de serie y otro borra tus sonidos.</dd></div>
           </dl>
-          <p className="more-link"><a href={docsLinks.customization}>Leer la guía de personalización<Icon name="external" /></a></p>
+          <p className="more-link"><a href={docsLinks.customization} target="_blank" rel="noreferrer">Leer la guía de personalización<Icon name="external" /></a></p>
         </div>
       </section>
     </>

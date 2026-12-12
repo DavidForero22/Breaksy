@@ -16,6 +16,7 @@ Aplicación de escritorio para Windows que te obliga a hacer descansos visuales 
 - [Stack técnico](#stack-técnico)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Documentación técnica](#documentación-técnica)
+- [Licencia](#licencia)
 
 ## El problema
 
@@ -121,3 +122,11 @@ El detalle de cada pieza está en [Arquitectura](docs/es/architecture.md).
 | [Arquitectura](docs/es/architecture.md) | Componentes, flujo de eventos, archivos de datos y resolución de assets. |
 | [Máquina de estados](docs/es/state-machine.md) | Estados del personaje, transiciones, temporizadores, imágenes y sonidos de cada estado. |
 | [Niveles de interrupción](docs/es/interruption-levels.md) | Qué hacen los niveles Ligero, Intermedio y Estricto y cómo se implementan. |
+
+## Licencia
+
+- **Código**: [GNU GPL 3.0](LICENSE). Si distribuyes una versión modificada, publica su código con la misma licencia y conserva la atribución descrita en [NOTICE](NOTICE).
+- **Dibujos y sonidos**: [CC BY-SA 4.0](assets/LICENSE.md).
+- **Tipografías**: SIL Open Font License (`src/Fonts/OFL-*.txt`).
+
+Las contribuciones se aceptan bajo estas mismas licencias.

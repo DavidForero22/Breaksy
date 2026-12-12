@@ -26,6 +26,13 @@
     <Content Include="..\assets\**\*.*" Link="assets\%(RecursiveDir)%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <!-- Licence of the program and its attribution notice, shipped with every copy -->
+    <Content Include="..\LICENSE" Link="licenses\LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\NOTICE" Link="licenses\NOTICE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <!-- User guide: shipped next to the executable (installer and portable) -->
     <Content Include="..\docs\Guía de Personalización Breaksy.pdf" Link="Guía de Personalización Breaksy.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

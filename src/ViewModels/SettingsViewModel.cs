@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -115,6 +119,8 @@ public class SettingsViewModel : INotifyPropertyChanged
     public ICommand OpenCustomizationFolderCommand { get; }
     public ICommand OpenReleaseHistoryCommand { get; }
     public ICommand OpenDebugConsoleCommand { get; }
+    public ICommand OpenLicenseCommand { get; }
+    public ICommand OpenSourceCodeCommand { get; }
     public string CustomizationFolder => AssetPaths.UserRoot;
 
     public SettingsViewModel(SettingsService settings, BreaksyStateMachine stateMachine, UpdateService updates,
@@ -130,6 +136,8 @@ public class SettingsViewModel : INotifyPropertyChanged
         OpenCustomizationFolderCommand = new RelayCommand(_ => OpenCustomizationFolder());
         OpenReleaseHistoryCommand = new RelayCommand(_ => OpenReleaseHistory());
         OpenDebugConsoleCommand = new RelayCommand(_ => openDebugConsole());
+        OpenLicenseCommand = new RelayCommand(_ => OpenLink(LicensePath));
+        OpenSourceCodeCommand = new RelayCommand(_ => OpenLink(UpdateService.RepositoryUrl));
 
         // Level names and descriptions are plain strings, so they must be rebuilt when the language changes
         LocalizationService.Subscribe(this, vm => vm.RefreshLanguageTexts());
@@ -160,6 +168,24 @@ public class SettingsViewModel : INotifyPropertyChanged
     }
 
     private const string CustomizationGuideFileName = "Guía de Personalización Breaksy.pdf";
+
+    // Copy of LICENSE that ships next to the executable
+    private static string LicensePath =>
+        Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "licenses", "LICENSE.txt");
+
+    private static void OpenLink(string target)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            LogService.Log($"[Settings] ERROR opening '{target}': {ex.Message}");
+            System.Windows.MessageBox.Show($"{ex.Message}\n\n{target}",
+                "Breaksy", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+        }
+    }
 
     private static void OpenReleaseHistory()
     {

@@ -1,4 +1,10 @@
 <!--
+    SPDX-License-Identifier: GPL-3.0-only
+    Copyright (C) 2026 DavidForero22
+    Additional term under GPL section 7(b): see NOTICE.
+-->
+
+<!--
     Horizonte theme, dark mode («Noche»): the palette of the public site (web-b), a window at dusk.
     Only colours live here; every style is in Controls.xaml and reads these keys with DynamicResource,
     so ThemeService can swap this dictionary for its light/dark twin while the app is running.

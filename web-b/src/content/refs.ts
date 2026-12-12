@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 // Fuentes citadas en la web. Todas comprobadas en su resumen original
 // (Europe PMC o la página de la fuente). No añadir nada sin leerlo antes.
 // El orden fija el número de cada nota en todas las páginas.

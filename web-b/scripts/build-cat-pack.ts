@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 // Genera el paquete «Gato» para la aplicación a partir de src/lib/characters.ts.
 //   bun run build:cat   (o: node scripts/build-cat-pack.ts)
 // Salida en ../assets/packs/gato/:

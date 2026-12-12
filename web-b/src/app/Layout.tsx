@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { useLayoutEffect, useRef, ViewTransition } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";

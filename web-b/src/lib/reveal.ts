@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { useLayoutEffect } from "react";
 
 // Revelado «Horizonte»: al bajar, cada bloque llega una sola vez (sube 8 px y se

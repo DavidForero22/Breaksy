@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 // localStorage puede no estar disponible (modo privado, bloqueado): nunca debe romper la página.
 export const storage = {
   get(key: string): string | null {

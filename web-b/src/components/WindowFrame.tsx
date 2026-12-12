@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 // Marco de una ventana abierta, visto desde dentro de la habitación:
 // el cerco con su junquillo, las dos hojas abiertas hacia fuera en
 // perspectiva (con su cruceta y el reflejo del cielo) y el alféizar.

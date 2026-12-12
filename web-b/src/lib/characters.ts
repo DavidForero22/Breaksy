@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 // El gato de la web B y del paquete «Gato».
 // Fuente única: la web los pinta en línea y scripts/build-cat-pack.ts genera
 // con este mismo código la hoja de sprites y los PNG para la aplicación.

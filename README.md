@@ -16,6 +16,7 @@ A Windows desktop application that makes you take regular eye breaks while you w
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [Technical documentation](#technical-documentation)
+- [License](#license)
 
 ## The problem
 
@@ -121,3 +122,11 @@ Each piece is described in [Architecture](docs/en/architecture.md).
 | [Architecture](docs/en/architecture.md) | Components, event flow, data files and asset resolution. |
 | [State machine](docs/en/state-machine.md) | Character states, transitions, timers, and the images and sounds of each state. |
 | [Interruption levels](docs/en/interruption-levels.md) | What the Light, Intermediate and Strict levels do and how they are implemented. |
+
+## License
+
+- **Code**: [GNU GPL 3.0](LICENSE). If you distribute a modified version, publish its source under the same license and keep the attribution described in [NOTICE](NOTICE).
+- **Drawings and sounds**: [CC BY-SA 4.0](assets/LICENSE.md).
+- **Fonts**: SIL Open Font License (`src/Fonts/OFL-*.txt`).
+
+Contributions are accepted under these same licenses.

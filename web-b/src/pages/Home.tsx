@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { Link } from "react-router-dom";
 import { Cite } from "../components/Cite";
 import { Horizon, HorizonRule } from "../components/Horizon";
@@ -35,7 +39,7 @@ export function Home() {
               mirando lejos, y si no le haces caso, insiste.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-p btn-lg" href={links.installer}><Icon name="download" />Descargar para Windows</a>
+              <a className="btn btn-p btn-lg" href={links.installer} target="_blank" rel="noreferrer"><Icon name="download" />Descargar para Windows</a>
               <Link className="btn btn-s btn-lg" to="/saber-mas">Por qué descansar</Link>
             </div>
             <p className="hero-meta num">Gratis · Windows 10 y 11 · v{v.version}</p>

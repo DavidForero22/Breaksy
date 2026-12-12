@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { useId, type Ref } from "react";
 
 // El horizonte: cielo (el único degradado, y representa algo), la línea ámbar
