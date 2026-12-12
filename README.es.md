@@ -68,7 +68,7 @@ Para aprender a usarla con detalle, consulta la [Guía de usuario](docs/es/user-
 
 ## Compilar desde el código fuente
 
-Requisitos: Windows 10 u 11 y el [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0).
+Requisitos: Windows 10 u 11 y el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 dotnet run --project src/Breaksy.csproj
@@ -78,7 +78,7 @@ La guía de [Desarrollo local](docs/es/local-development.md) explica todos los c
 
 ## Stack técnico
 
-- **Lenguaje y framework**: C# sobre .NET 8 (LTS), interfaz con WPF. WinForms se usa únicamente para el icono de la bandeja del sistema.
+- **Lenguaje y framework**: C# sobre .NET 10 (LTS), interfaz con WPF. WinForms se usa únicamente para el icono de la bandeja del sistema.
 - **Bloqueo de teclado**: hook global de bajo nivel de Windows (`WH_KEYBOARD_LL`) mediante P/Invoke; no requiere permisos de administrador.
 - **Audio**: `MediaPlayer` de WPF (archivos `.mp3` y `.wav`).
 - **Instalador y actualizaciones**: [Velopack](https://velopack.io), publicado en GitHub Releases.

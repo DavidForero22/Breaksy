@@ -68,7 +68,7 @@ To learn how to use it in detail, see the [User guide](docs/en/user-guide.md). T
 
 ## Building from source
 
-Requirements: Windows 10 or 11 and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+Requirements: Windows 10 or 11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 dotnet run --project src/Breaksy.csproj
@@ -78,7 +78,7 @@ The [Local development](docs/en/local-development.md) guide explains every comma
 
 ## Tech stack
 
-- **Language and framework**: C# on .NET 8 (LTS), WPF user interface. WinForms is used only for the system tray icon.
+- **Language and framework**: C# on .NET 10 (LTS), WPF user interface. WinForms is used only for the system tray icon.
 - **Keyboard lock**: Windows low-level global hook (`WH_KEYBOARD_LL`) via P/Invoke; no administrator rights required.
 - **Audio**: WPF `MediaPlayer` (`.mp3` and `.wav` files).
 - **Installer and updates**: [Velopack](https://velopack.io), published on GitHub Releases.

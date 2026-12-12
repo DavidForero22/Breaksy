@@ -28,9 +28,9 @@ Everything you need to build, run, debug and publish Breaksy on your own.
 | Tool | Purpose | Required |
 |---|---|---|
 | Windows 10 or 11 | The application uses WPF, WinForms and `user32.dll`. | Yes |
-| [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) | Building and running. | Yes |
+| [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) | Building and running. | Yes |
 | Git | Cloning the repository. | Yes |
-| Visual Studio 2022 (17.8+) with *.NET desktop development*, or JetBrains Rider | Graphical debugging and XAML designer. | No |
+| Visual Studio 2026 with *.NET desktop development*, or JetBrains Rider | Graphical debugging and XAML designer. | No |
 | [GitHub CLI](https://cli.github.com) (`gh`) | Publishing releases on GitHub Releases. | Only to publish |
 | PowerShell 5.1+ | Running `scripts/release.ps1`. | Only for the installer/publishing |
 
@@ -68,7 +68,7 @@ In Release mode:
 dotnet build Breaksy.sln -c Release
 ```
 
-The executable ends up in `src/bin/<Configuration>/net8.0-windows/Breaksy.exe`. The build copies next to it:
+The executable ends up in `src/bin/<Configuration>/net10.0-windows/Breaksy.exe`. The build copies next to it:
 
 - The whole `assets/` folder (`Content` rule in `src/Breaksy.csproj`).
 - The PDF `docs/Guía de Personalización Breaksy.pdf`, opened by the **Open guide (PDF)** button in the settings.
@@ -84,7 +84,7 @@ dotnet run --project src/Breaksy.csproj
 Or the already built executable:
 
 ```powershell
-.\src\bin\Debug\net8.0-windows\Breaksy.exe
+.\src\bin\Debug\net10.0-windows\Breaksy.exe
 ```
 
 From Visual Studio or Rider, open `Breaksy.sln` and press **F5** (with debugging) or **Ctrl+F5** (without debugging).
@@ -229,7 +229,7 @@ Every document starts with the language selector, a link back to the README (exc
 ## Troubleshooting
 
 **`dotnet` can't find the SDK or builds with another version.**
-Install the .NET 8 SDK and check the list with `dotnet --list-sdks`.
+Install the .NET 10 SDK and check the list with `dotnet --list-sdks`.
 
 **`release.ps1` can't run because of the execution policy.**
 Launch it with `powershell -ExecutionPolicy Bypass -File ...` as in the examples.

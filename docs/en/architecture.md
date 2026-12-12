@@ -25,7 +25,7 @@ An overview of Breaksy's code: which pieces it is made of, how they communicate 
 
 | Piece | Choice | Reason |
 |---|---|---|
-| Language and runtime | C# / .NET 8 (LTS) | Direct access to the Windows API via P/Invoke. |
+| Language and runtime | C# / .NET 10 (LTS) | Direct access to the Windows API via P/Invoke. |
 | User interface | WPF with the MVVM pattern | Borderless, transparent and *topmost* windows made easy. |
 | System tray | WinForms `NotifyIcon` | WPF has no native equivalent. This is the only use of WinForms. |
 | Keyboard lock | `WH_KEYBOARD_LL` hook | Suppresses keystrokes system-wide without administrator rights. |

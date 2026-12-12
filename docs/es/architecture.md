@@ -25,7 +25,7 @@ Visión general del código de Breaksy: qué piezas lo forman, cómo se comunica
 
 | Pieza | Elección | Motivo |
 |---|---|---|
-| Lenguaje y runtime | C# / .NET 8 (LTS) | Acceso directo a la API de Windows por P/Invoke. |
+| Lenguaje y runtime | C# / .NET 10 (LTS) | Acceso directo a la API de Windows por P/Invoke. |
 | Interfaz | WPF con patrón MVVM | Ventanas sin bordes, transparentes y *topmost* de forma sencilla. |
 | Bandeja del sistema | WinForms `NotifyIcon` | WPF no tiene un equivalente nativo. Es el único uso de WinForms. |
 | Bloqueo de teclado | Hook `WH_KEYBOARD_LL` | Suprime pulsaciones en todo el sistema sin permisos de administrador. |

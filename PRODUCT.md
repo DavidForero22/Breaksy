@@ -13,7 +13,7 @@ React, run with Bun, deployed on Vercel. Lives in its own top-level `web/` folde
 ## Users
 
 - People who spend hours at a Windows computer (developers, students, office and remote workers) and lose track of time without resting their eyes. They arrive on the site to understand what Breaksy is and download it.
-- Developers who want to contribute to the open-source repository (C# / .NET 8 / WPF) and need context, the version history and links to the technical docs.
+- Developers who want to contribute to the open-source repository (C# / .NET 10 / WPF) and need context, the version history and links to the technical docs.
 
 ## Product Purpose
 

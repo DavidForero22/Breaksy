@@ -28,9 +28,9 @@ Todo lo necesario para compilar, ejecutar, depurar y publicar Breaksy por tu cue
 | Herramienta | Para qué | Obligatoria |
 |---|---|---|
 | Windows 10 u 11 | La aplicación usa WPF, WinForms y `user32.dll`. | Sí |
-| [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0) | Compilar y ejecutar. | Sí |
+| [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) | Compilar y ejecutar. | Sí |
 | Git | Clonar el repositorio. | Sí |
-| Visual Studio 2022 (17.8+) con *Desarrollo de escritorio de .NET*, o JetBrains Rider | Depurar con interfaz gráfica y diseñador XAML. | No |
+| Visual Studio 2026 con *Desarrollo de escritorio de .NET*, o JetBrains Rider | Depurar con interfaz gráfica y diseñador XAML. | No |
 | [GitHub CLI](https://cli.github.com) (`gh`) | Publicar versiones en GitHub Releases. | Solo para publicar |
 | PowerShell 5.1+ | Ejecutar `scripts/release.ps1`. | Solo para instalador/publicar |
 
@@ -68,7 +68,7 @@ En modo Release:
 dotnet build Breaksy.sln -c Release
 ```
 
-El ejecutable queda en `src/bin/<Configuración>/net8.0-windows/Breaksy.exe`. La compilación copia junto a él:
+El ejecutable queda en `src/bin/<Configuración>/net10.0-windows/Breaksy.exe`. La compilación copia junto a él:
 
 - La carpeta `assets/` completa (regla `Content` de `src/Breaksy.csproj`).
 - El PDF `docs/Guía de Personalización Breaksy.pdf`, que abre el botón **Abrir guía (PDF)** de la configuración.
@@ -84,7 +84,7 @@ dotnet run --project src/Breaksy.csproj
 O el ejecutable ya compilado:
 
 ```powershell
-.\src\bin\Debug\net8.0-windows\Breaksy.exe
+.\src\bin\Debug\net10.0-windows\Breaksy.exe
 ```
 
 Desde Visual Studio o Rider, abre `Breaksy.sln` y pulsa **F5** (con depuración) o **Ctrl+F5** (sin depuración).
@@ -229,7 +229,7 @@ Cada documento empieza con el selector de idioma, un enlace de vuelta al README 
 ## Resolución de problemas
 
 **`dotnet` no encuentra el SDK o compila con otra versión.**
-Instala el SDK de .NET 8 y comprueba la lista con `dotnet --list-sdks`.
+Instala el SDK de .NET 10 y comprueba la lista con `dotnet --list-sdks`.
 
 **`release.ps1` no se puede ejecutar por la directiva de ejecución.**
 Lánzalo con `powershell -ExecutionPolicy Bypass -File ...` como en los ejemplos.

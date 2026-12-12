@@ -265,7 +265,7 @@ export function More() {
 
           <Chapter
             i={5}
-            intro={<>Breaksy es software libre y su código está en GitHub. Para compilarlo necesitas Windows 10 u 11 y el <a href={links.dotnet} target="_blank" rel="noreferrer">SDK de .NET 8</a>.</>}
+            intro={<>Breaksy es software libre y su código está en GitHub. Para compilarlo necesitas Windows 10 u 11 y el <a href={links.dotnet} target="_blank" rel="noreferrer">SDK de .NET 10</a>.</>}
           >
             <ol className="steps">
               <li><b className="num">1</b><span>Abre un <a href={links.issues} target="_blank" rel="noreferrer">issue</a> contando qué quieres cambiar.</span></li>
