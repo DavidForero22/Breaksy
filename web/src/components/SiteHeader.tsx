@@ -1,104 +1,102 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { usePrefs } from "../app/prefs";
-import { availableLangs, useContent, type Lang } from "../content";
-import { characterSrc } from "../lib/character";
-import { links } from "../lib/links";
-import { Icon } from "./Icon";
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
 
-function Brand({ className }: { className?: string }) {
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Icon } from "./Icon";
+import { usePrefs } from "../app/prefs";
+import { docsLinks } from "../lib/links";
+
+export function Logo() {
   return (
-    <Link className={["wordmark", "brand", className].filter(Boolean).join(" ")} to="/">
-      <img className="char" src={characterSrc("waiting")} alt="" width={40} height={40} />
+    <Link to="/" className="logo" aria-label="Breaksy, inicio">
+      {/* La taza del icono de la app (assets/icon/icon.svg), recortada a su contorno para alinearla con el nombre */}
+      <svg viewBox="2.5 5.5 43.5 37.5" aria-hidden="true">
+        <path d="M34 18h2a7.5 7.5 0 0 1 0 15h-4" fill="none" stroke="#2F6FDB" strokeWidth="5" strokeLinecap="round" />
+        <path d="M2.5 12v19c0 7.5 7 12 16 12s16-4.5 16-12V12z" fill="#2F6FDB" />
+        <ellipse cx="18.5" cy="12" rx="16" ry="6.5" fill="#A9C6F5" />
+        <ellipse cx="18.5" cy="12.3" rx="14" ry="4.9" fill="#102A63" />
+      </svg>
       Breaksy
     </Link>
   );
 }
 
-function Selectors() {
-  const t = useContent();
-  const { resolvedTheme, setTheme } = usePrefs();
-  const langs: Lang[] = ["es", "en"];
-  const themes = [["light", "sun"], ["dark", "moon"]] as const;
-
-  return (
-    <>
-      <span className="pill-pick" role="group" aria-label={t.prefs.language}>
-        {langs.map((l) => (
-          <button
-            key={l}
-            type="button"
-            aria-pressed={t.lang === l}
-            disabled={!availableLangs.includes(l)}
-            title={availableLangs.includes(l) ? undefined : t.prefs.soon}
-          >
-            {l.toUpperCase()}
-          </button>
-        ))}
-      </span>
-      <span className="pill-pick" role="group" aria-label={t.prefs.theme}>
-        {themes.map(([k, icon]) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={resolvedTheme === k}
-            aria-label={t.prefs[k]}
-            title={t.prefs[k]}
-            onClick={() => setTheme(k)}
-          >
-            <Icon name={icon} />
-          </button>
-        ))}
-      </span>
-    </>
-  );
-}
-
 export function SiteHeader() {
-  const t = useContent();
+  const { theme, toggleTheme } = usePrefs();
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  const { pathname, hash } = useLocation();
 
-  const items = [
-    { to: "/", label: t.nav.home, end: true },
-    { to: "/saber-mas", label: t.nav.more, end: false },
-    { to: "/docs", label: t.nav.docs, end: false },
-  ];
-  const navItems = (
-    <>
-      {items.map((i) => (
-        <NavLink key={i.to} to={i.to} end={i.end}>{i.label}</NavLink>
-      ))}
-      <a href={links.repo}>{t.nav.github}</a>
-    </>
-  );
+  // La cabecera cambia de aspecto en el mismo render que la página, así que la
+  // nueva maqueta ya está puesta mientras la anterior sale. Lo que dependa de la
+  // ruta va en useLayoutEffect: React deja los useEffect para cuando la
+  // transición ha terminado, y el cambio se vería como un salto.
+  const over = pathname === "/";
+  // «Bajado» se asocia a la página en la que se midió: al cambiar vale false desde
+  // el primer render (la página nueva empieza arriba).
+  const [scroll, setScroll] = useState({ path: pathname, on: false });
+  const scrolled = scroll.path === pathname && scroll.on;
+  // Sin transiciones de fondo y posición al cambiar de aspecto con la página
+  // (se veía una caja sólida que se desvanecía).
+  const [settled, setSettled] = useState(pathname);
+  const settling = settled !== pathname;
+  useEffect(() => {
+    if (settled === pathname) return;
+    const t = window.setTimeout(() => setSettled(pathname), 600);
+    return () => window.clearTimeout(t);
+  }, [settled, pathname]);
+
+  // La cabecera va siempre fija. En el inicio flota sobre la ventana y al bajar
+  // toma fondo propio; en el resto de páginas solo marca la línea inferior.
+  const measure = () => setScroll((p) => {
+    const on = window.scrollY > 24;
+    return p.path === pathname && p.on === on ? p : { path: pathname, on };
+  });
+  // La página nueva empieza arriba; si llega por un ancla, el scroll corrige el valor.
+  useLayoutEffect(() => setScroll({ path: pathname, on: false }), [pathname]);
+  useLayoutEffect(() => {
+    window.addEventListener("scroll", measure, { passive: true });
+    return () => window.removeEventListener("scroll", measure);
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useLayoutEffect(() => setOpen(false), [pathname, hash]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const themeLabel = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
 
   return (
-    <header className="site-head">
-      <div className="row">
-        <div className="m"><Brand /></div>
-        <div className="c wide">
-          <Brand className="wm-mobile" />
-          <nav className="tabs" aria-label={t.nav.primary}>{navItems}</nav>
-          <div className="tools">
-            <Selectors />
-            <button
-              type="button"
-              className="menu-btn"
-              aria-expanded={open}
-              aria-controls="menu-panel"
-              aria-label={open ? t.nav.close : t.nav.menu}
-              onClick={() => setOpen((o) => !o)}
-            >
-              <Icon name={open ? "close" : "menu"} />
-            </button>
-          </div>
+    <header className={`site-header${over ? " is-over" : ""}${scrolled ? " is-scrolled" : ""}${settling ? " is-settling" : ""}`}>
+      <div className="wrap header-row">
+        <Logo />
+        <nav aria-label="Principal" className={`nav${open ? " is-open" : ""}`} id="nav">
+          <NavLink to="/" end>Inicio</NavLink>
+          <NavLink to="/personalizacion">Personalización</NavLink>
+          <NavLink to="/saber-mas">Saber más</NavLink>
+          <a href={docsLinks.index} target="_blank" rel="noreferrer">Documentación<Icon name="external" /></a>
+        </nav>
+        <div className="header-tools">
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+            <Icon name={theme === "dark" ? "sun" : "moon"} />
+          </button>
+          <Link to="/descargas" className="btn btn-p btn-sm">Descargar</Link>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            aria-expanded={open}
+            aria-controls="nav"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <Icon name={open ? "close" : "menu"} />
+          </button>
         </div>
       </div>
-      <nav id="menu-panel" className={open ? "menu-panel open" : "menu-panel"} aria-label={t.nav.primary}>
-        {navItems}
-      </nav>
     </header>
   );
 }

@@ -580,6 +580,8 @@ dl > div { display: grid; gap: 2px 20px; }
 /* La cabecera no se funde entre sus dos versiones: se queda la nueva y se acomoda con sus propias transiciones. */
 ::view-transition-group(site-header), ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
 ::view-transition-old(site-header) { display: none; }
+/* El grupo de la página que entra es nuevo y, sin esto, se pinta encima de la cabecera (el inicio es opaco). */
+::view-transition-group(site-header) { z-index: 1; }
 
 /* ── Movimiento reducido: sin desplazamientos ni líneas que se dibujan; solo fundidos cortos ── */
 @media (prefers-reduced-motion: reduce) {

@@ -1,44 +1,31 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { storage } from "../lib/storage";
 
-export type ThemePref = "system" | "light" | "dark";
+// El diseño B nace oscuro (una ventana al atardecer). El claro es opcional.
+export type Theme = "dark" | "light";
 
-interface Prefs {
-  theme: ThemePref;
-  setTheme: (t: ThemePref) => void;
-  /** Tema que se ve realmente (resuelve "system"). */
-  resolvedTheme: "light" | "dark";
-}
+interface Prefs { theme: Theme; toggleTheme: () => void }
 
 const PrefsContext = createContext<Prefs | null>(null);
-const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemePref>(() => {
-    const t = storage.get("breaksy.theme");
-    return t === "light" || t === "dark" ? t : "system";
-  });
-  const [systemDark, setSystemDark] = useState(() => darkQuery().matches);
+  const [theme, setTheme] = useState<Theme>(() => (storage.get("breaksy.theme") === "light" ? "light" : "dark"));
 
   useEffect(() => {
-    const q = darkQuery();
-    const on = () => setSystemDark(q.matches);
-    q.addEventListener("change", on);
-    return () => q.removeEventListener("change", on);
-  }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "system") delete root.dataset.theme;
-    else root.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#12161D" : "#EEF1F3");
   }, [theme]);
 
-  const value: Prefs = {
-    theme,
-    setTheme: (t) => { setThemeState(t); storage.set("breaksy.theme", t); },
-    resolvedTheme: theme === "system" ? (systemDark ? "dark" : "light") : theme,
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    storage.set("breaksy.theme", next);
   };
-  return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
+  return <PrefsContext.Provider value={{ theme, toggleTheme }}>{children}</PrefsContext.Provider>;
 }
 
 export function usePrefs(): Prefs {

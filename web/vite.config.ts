@@ -1,11 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// La web lee los .md de ../docs, ../version.json y las imágenes de
-// ../assets directamente desde el repositorio: no se copian.
+// Lee ../version.json directamente desde el repositorio: no se copia.
 export default defineConfig({
   plugins: [react()],
-  server: { fs: { allow: [".."] } },
-  // design/ guarda la exploración visual en HTML suelto: no forma parte del sitio.
+  server: { port: 5173, fs: { allow: [".."] } },
   optimizeDeps: { entries: ["index.html"] },
 });

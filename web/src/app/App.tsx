@@ -1,22 +1,25 @@
-import { lazy, Suspense } from "react";
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { Navigate, Route, Routes } from "react-router-dom";
+import { Downloads } from "../pages/Downloads";
 import { Home } from "../pages/Home";
 import { More } from "../pages/More";
 import { NotFound } from "../pages/NotFound";
-import { docs } from "../docs/registry";
+import { Personalization } from "../pages/Personalization";
 import { Layout } from "./Layout";
-
-// La documentación (markdown + diagramas) solo se descarga al entrar en ella.
-const Docs = lazy(() => import("../pages/Docs").then((m) => ({ default: m.Docs })));
 
 export function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="personalizacion" element={<Personalization />} />
         <Route path="saber-mas" element={<More />} />
-        <Route path="docs" element={<Navigate to={`/docs/${docs[0].slug}`} replace />} />
-        <Route path="docs/:slug" element={<Suspense fallback={<div className="doc-loading" />}><Docs /></Suspense>} />
+        <Route path="descargas" element={<Downloads />} />
+        {/* La antigua página de salud visual vive ahora dentro de Saber más. */}
+        <Route path="por-que-descansar" element={<Navigate to="/saber-mas#molestias" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

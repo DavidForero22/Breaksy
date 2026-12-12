@@ -1,10 +1,10 @@
 # Paquete «Gato»
 
 Un gato dibujado a línea para los 10 estados de Breaksy. Se genera desde
-`web-b/src/lib/characters.ts` (el mismo dibujo que usa la web B):
+`web/src/lib/characters.ts` (el mismo dibujo que usa la web):
 
 ```powershell
-cd web-b
+cd web
 bun run build:cat
 ```
 

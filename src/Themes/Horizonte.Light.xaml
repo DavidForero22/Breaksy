@@ -5,7 +5,7 @@
 -->
 
 <!--
-    Horizonte theme, light mode («Amanecer»): the palette of the public site (web-b), a window at dawn.
+    Horizonte theme, light mode («Amanecer»): the palette of the public site (web/), a window at dawn.
     Only colours live here; every style is in Controls.xaml and reads these keys with DynamicResource,
     so ThemeService can swap this dictionary for its light/dark twin while the app is running.
     Both files must define exactly the same keys.

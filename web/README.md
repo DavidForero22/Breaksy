@@ -1,54 +1,22 @@
-# Web pública de Breaksy
+# Web pública de Breaksy · «Mirar lejos»
 
-Sitio en React + Vite. Se gestiona con [Bun](https://bun.sh) y se despliega en Vercel.
-
-## Comandos
+React + Vite, con Bun, desplegada en Vercel. Solo en español y con el tema oscuro por defecto.
 
 ```powershell
 cd web
 bun install
 bun run dev        # http://localhost:5173
 bun run build      # comprueba tipos y genera dist/
-bun run preview    # sirve dist/ en local
+bun run build:cat  # regenera el paquete «Gato» en ../assets/packs/gato
 ```
 
-## De dónde sale el contenido
-
-La web no copia nada del resto del repositorio; lo lee en el momento de compilar:
-
-| Qué | De dónde |
+| Ruta | Página |
 |---|---|
-| Documentación | `docs/es/*.md` y `docs/en/*.md` (lista y rutas en `src/docs/registry.ts`) |
-| Historial de versiones | `version.json` (cada versión lleva `changes.es` y `changes.en`) |
-| Imágenes del personaje | `assets/character/fallback/*.png` |
+| `/` | Inicio |
+| `/personalizacion` | Personajes y sonidos |
+| `/saber-mas` | Contexto, salud visual con fuentes, contribuir, licencia y referencias |
+| `/descargas` | Instalador, versión portable e historial de versiones (lee `../version.json`) |
 
-Al actualizar un `.md` de `docs/` se actualiza la web. Los diagramas `mermaid` se dibujan con los colores de la web.
-
-## Estructura
-
-```
-web/
-├── design/            # Exploración visual (propuestas.html), no forma parte del sitio
-├── public/            # Favicon
-├── src/
-│   ├── app/           # Rutas, layout y preferencias (tema, personaje)
-│   ├── components/    # Fila de libreta, cabecera, pie, personaje, markdown...
-│   ├── content/       # Textos de la web por idioma (es.tsx; en.tsx más adelante)
-│   ├── docs/          # Registro de documentos y adaptación de los .md
-│   ├── lib/           # Enlaces, versiones, imágenes del personaje
-│   ├── pages/         # Inicio, Saber más, Documentación, 404
-│   └── styles/        # tokens.css (identidad Cuaderno), base, libreta, docs
-├── index.html
-├── vite.config.ts
-└── vercel.json
-```
-
-## Diseño
-
-Identidad "Cuaderno", la misma que la app (`src/Themes/Cuaderno.*.xaml`): papel, tinta, rayado azul y margen rojo. Todo el texto cae sobre una línea de 32 px (`--line`); a la izquierda de la línea roja van las notas a mano del personaje (Patrick Hand), y el personaje vive en la esquina inferior derecha, como en la app.
-
-## Despliegue en Vercel
-
-- **Root Directory**: `web`.
-- Deja activada la opción *Include files outside of the Root Directory in the Build Step*: la compilación lee `../docs`, `../assets` y `../version.json`.
-- `vercel.json` ya define la instalación (`bun install`), la compilación (`bun run build`) y la reescritura de rutas a `index.html`.
+- Personajes: `src/lib/characters.ts`, fuente única para la web y para el paquete «Gato». Nunca se usan los sprites de serie de la aplicación.
+- Fuentes científicas: `src/content/refs.ts`. Todas comprobadas en su fuente; no añadir ninguna sin leerla.
+- La documentación enlaza a `docs/es` en GitHub.

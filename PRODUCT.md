@@ -13,7 +13,7 @@ React, run with Bun, deployed on Vercel. Lives in its own top-level `web/` folde
 ## Users
 
 - People who spend hours at a Windows computer (developers, students, office and remote workers) and lose track of time without resting their eyes. They arrive on the site to understand what Breaksy is and download it.
-- Developers who want to contribute to the open-source repository (C# / .NET 8 / WPF) and need context, the version history and the technical docs.
+- Developers who want to contribute to the open-source repository (C# / .NET 8 / WPF) and need context, the version history and links to the technical docs.
 
 ## Product Purpose
 
@@ -25,25 +25,26 @@ Not a timer you have to remember to restart: a character that lives on your scre
 
 ## Operating Context
 
-The site has three parts: home (what it is + downloads), "Saber más" (how to contribute, project context, version history from `version.json`), and online documentation rendered from the Markdown files in `docs/es` and `docs/en` (user guide, customization guide, architecture, state machine, interruption levels, local development).
+The site has four pages: home (what it is), "Personalización" (characters and sounds), "Saber más" (project context, eye health with sources, how to contribute, licence, references) and "Descargas" (installer, portable version and version history from `version.json`). The documentation is not rendered on the site: it links to `docs/es` on GitHub.
 
 ## Capabilities and Constraints
 
 - Windows 10/11 only. Installer (`Breaksy-win-Setup.zip`) and portable (`Breaksy-win-Portable.zip`) from GitHub Releases latest; both auto-update (Velopack). Installer is unsigned: Windows SmartScreen warning must be explained.
 - Three interruption levels: Ligero (warnings only), Intermedio (blocks keyboard), Estricto (blocks keyboard + centred warning). One "+5 minutos" extension per cycle.
 - Full customisation of images and sounds per state; UI in English and Spanish; tray icon; optional start with Windows.
-- Website bilingual ES/EN; Spanish copy first.
-- Open decisions: domain, final logo (the current purple coffee-cup icon is to be recoloured), English copy.
+- Website in Spanish only for now; dark theme by default, light optional.
+- Licence: code GPL-3.0-only with an attribution term (`LICENSE`, `NOTICE`); drawings and sounds CC BY-SA 4.0 (`assets/LICENSE.md`).
+- Open decisions: domain, English copy.
 
 ## Brand Commitments
 
-- Visual identity "Cuaderno" already used in the app: paper, ink black, red notebook margin; light and dark themes. Type: Bricolage Grotesque (titles), Figtree (UI/body), Patrick Hand only for the character's voice. The website must be a variation of this identity.
+- Visual identity "Mirar lejos", shared by the website and the app (theme "Horizonte"): a window at dusk and at dawn, amber accent, horizon line, pill shapes. Type: Bricolage Grotesque (titles), Figtree (UI/body), Patrick Hand only for the character's voice. Logo: a blue cup with coffee.
 - The hand-drawn character (black line on white, simple round head) is the core asset and personality.
 - Anti-"AI slop": no decorative gradients, glassmorphism, generic card grids or stock heroes.
 
 ## Evidence on Hand
 
-- Character states: `assets/character/fallback/*.png` (idle "CLICK ME", waiting, warning, serious_warning, blocked_1/2, sleeping, awaken, paused, disabled).
+- Character states: `assets/character/fallback/*.png` (idle "CLICK ME", waiting, warning, serious_warning, blocked_1/2, sleeping, awaken, paused, disabled). The website draws its own cat (`web/src/lib/characters.ts`) and shows these sprites only in the «Boceto» option of the personalizer.
 - Real version history: `version.json` (v0.1, v0.2) and git tags up to v0.2.0.
 - README.md / README.es.md, docs in `docs/es` and `docs/en`.
 - No testimonials, download counts, press or user numbers exist: never invent them.
@@ -52,5 +53,5 @@ The site has three parts: home (what it is + downloads), "Saber más" (how to co
 
 1. Show the character doing its job; the mechanism is the pitch.
 2. Honest and practical: real download links, real version history, clear SmartScreen note.
-3. One identity across app and web (Cuaderno).
-4. Documentation is for reading: structure and wayfinding before expression.
+3. One identity across app and web ("Mirar lejos").
+4. Documentation is for reading: structure and wayfinding before expression (it lives in `docs/`).

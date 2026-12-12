@@ -1,18 +1,20 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
 import { Link } from "react-router-dom";
-import { Row } from "../components/Row";
-import { useContent } from "../content";
-import { characterSrc } from "../lib/character";
+import { Icon } from "../components/Icon";
 import { useTitle } from "../lib/useTitle";
 
 export function NotFound() {
-  const t = useContent();
-  useTitle(t.notFound.title);
+  useTitle("Página no encontrada · Breaksy");
   return (
-    <Row className="lost" margin={<span className="note">404</span>}>
-      <h1>{t.notFound.title.split(" · ")[0]}</h1>
-      <img className="char" src={characterSrc("paused")} alt="" width={128} height={128} />
-      <p style={{ marginTop: "var(--line)" }}>{t.notFound.text}</p>
-      <p><Link className="strong-link" to="/">{t.notFound.back}</Link></p>
-    </Row>
+    <section className="page-hero not-found" aria-labelledby="nf-title">
+      <div className="wrap">
+        <h1 id="nf-title">Aquí no hay nada.<br /><span className="muted">Mira más lejos.</span></h1>
+        <p className="lead">Esta página no existe o se ha movido.</p>
+        <p className="hero-actions"><Link className="btn btn-p" to="/"><Icon name="arrowLeft" />Volver al inicio</Link></p>
+      </div>
+    </section>
   );
 }
