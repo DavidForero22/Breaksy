@@ -27,7 +27,7 @@ public sealed class TrayMenuRenderer : ToolStripRenderer
 
     public void Refresh()
     {
-        _background = Read("ContentBrush", Color.White);
+        _background = Read("RaisedBrush", Color.White);
         _text = Read("TextBrush", Color.Black);
         _muted = Read("MutedTextBrush", Color.DimGray);
         _disabled = Read("DisabledTextBrush", Color.Gray);
@@ -62,7 +62,7 @@ public sealed class TrayMenuRenderer : ToolStripRenderer
 
         var rect = new Rectangle(4, 1, e.Item.Width - 8, e.Item.Height - 2);
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = RoundedRect(rect, 6);
+        using var path = RoundedRect(rect, 8);
         using var brush = new SolidBrush(_hover);
         e.Graphics.FillPath(brush, path);
     }

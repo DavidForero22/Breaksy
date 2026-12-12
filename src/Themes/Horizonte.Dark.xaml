@@ -1,0 +1,57 @@
+<!--
+    Horizonte theme, dark mode («Noche»): the palette of the public site (web-b), a window at dusk.
+    Only colours live here; every style is in Controls.xaml and reads these keys with DynamicResource,
+    so ThemeService can swap this dictionary for its light/dark twin while the app is running.
+    Both files must define exactly the same keys.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="ContentBrush" Color="#12161D"/>
+    <SolidColorBrush x:Key="SidebarBrush" Color="#1A2029"/>
+    <!-- Menus, tool tips and cards that float over the rest -->
+    <SolidColorBrush x:Key="RaisedBrush" Color="#1A2029"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#202833"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#222A35"/>
+    <SolidColorBrush x:Key="SelectedBrush" Color="#2B3441"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#29313D"/>
+    <SolidColorBrush x:Key="StrongBorderBrush" Color="#6C7C90"/>
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="TextBrush" Color="#EEE8DC"/>
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#93A4B6"/>
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#8091A3"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#566273"/>
+
+    <!-- Accent: the horizon line. Used for the main action, switches and focus -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#F2A65A"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#F4B06A"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#1A1206"/>
+    <!-- Accent as text or line over the surfaces (section labels, selection dot) -->
+    <SolidColorBrush x:Key="AccentLinkBrush" Color="#F2A65A"/>
+
+    <!-- Ink: selected segment, filter chip -->
+    <SolidColorBrush x:Key="InkButtonBrush" Color="#EEE8DC"/>
+    <SolidColorBrush x:Key="InkButtonTextBrush" Color="#12161D"/>
+
+    <!-- Danger and warnings: the blush -->
+    <SolidColorBrush x:Key="DangerBrush" Color="#E07A63"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#2F2427"/>
+
+    <!-- Switch -->
+    <SolidColorBrush x:Key="ToggleOffBrush" Color="#465264"/>
+    <SolidColorBrush x:Key="ToggleThumbBrush" Color="#EEE8DC"/>
+
+    <!-- One colour per moment of the character's escalation -->
+    <SolidColorBrush x:Key="StateCalmBrush" Color="#8FB0D4"/>
+    <SolidColorBrush x:Key="StateWarningBrush" Color="#F2A65A"/>
+    <SolidColorBrush x:Key="StateSeriousBrush" Color="#EC8A52"/>
+    <SolidColorBrush x:Key="StateBlockedBrush" Color="#E07A63"/>
+    <SolidColorBrush x:Key="StateRestBrush" Color="#7E92A8"/>
+    <SolidColorBrush x:Key="StateIdleBrush" Color="#5F6D7E"/>
+
+    <!-- The windows the character "speaks" through: a card with the horizon line on top -->
+    <SolidColorBrush x:Key="PaperBrush" Color="#1A2029"/>
+    <SolidColorBrush x:Key="HorizonBrush" Color="#F2A65A"/>
+</ResourceDictionary>

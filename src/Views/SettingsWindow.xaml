@@ -194,8 +194,8 @@
                     <Border Background="{DynamicResource DangerSoftBrush}"
                             BorderBrush="{DynamicResource DangerBrush}"
                             BorderThickness="1"
-                            CornerRadius="6"
-                            Padding="12,8"
+                            CornerRadius="14"
+                            Padding="14,10"
                             Margin="0,12,0,0">
                         <Border.Style>
                             <Style TargetType="Border">

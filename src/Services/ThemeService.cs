@@ -5,7 +5,7 @@ using Microsoft.Win32;
 namespace Breaksy.Services;
 
 /// <summary>
-/// Applies the colour theme (Themes\Cuaderno.Light.xaml or Cuaderno.Dark.xaml) and follows Windows
+/// Applies the colour theme (Themes\Horizonte.Light.xaml or Horizonte.Dark.xaml) and follows Windows
 /// when the setting is <see cref="AppTheme.System"/>. The palette is always the first merged
 /// dictionary of App.xaml; views read its brushes with DynamicResource, so open windows repaint.
 /// </summary>
@@ -53,7 +53,7 @@ public static class ThemeService
         var dictionaries = Application.Current.Resources.MergedDictionaries;
         var palette = new ResourceDictionary
         {
-            Source = new Uri($"pack://application:,,,/Breaksy;component/Themes/Cuaderno.{(dark ? "Dark" : "Light")}.xaml")
+            Source = new Uri($"pack://application:,,,/Breaksy;component/Themes/Horizonte.{(dark ? "Dark" : "Light")}.xaml")
         };
         if (dictionaries.Count > 0) dictionaries[0] = palette;
         else dictionaries.Add(palette);

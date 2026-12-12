@@ -14,23 +14,27 @@
         ShowActivated="False"
         FontFamily="{StaticResource UiFont}">
 
-    <!-- Notebook page: ruled paper with a red margin line; the heading is the warning -->
-    <Border Background="{DynamicResource RuledPaperBrush}"
+    <!-- Card with the horizon line on top; the heading is the warning -->
+    <Border Background="{DynamicResource PaperBrush}"
             BorderBrush="{DynamicResource BorderBrush}"
             BorderThickness="1"
-            CornerRadius="14"
+            CornerRadius="24"
             Margin="24,16,24,32">
         <Border.Effect>
-            <DropShadowEffect ShadowDepth="8" Direction="270" BlurRadius="32" Opacity="0.28"/>
+            <DropShadowEffect ShadowDepth="8" Direction="270" BlurRadius="36" Opacity="0.4"/>
         </Border.Effect>
 
         <Grid>
-            <Rectangle Width="1.5"
-                       HorizontalAlignment="Left"
-                       Margin="40,0,0,0"
-                       Fill="{DynamicResource MarginLineBrush}"/>
-
-            <StackPanel Margin="64,20,44,30" Width="380">
+            <StackPanel Margin="40,26,40,32" Width="400">
+                <!-- The horizon line of the site: a node and a line -->
+                <Grid Height="12" Margin="0,0,0,18">
+                    <Rectangle Height="1.5" VerticalAlignment="Center" Fill="{DynamicResource HorizonBrush}"/>
+                    <Ellipse Width="11" Height="11"
+                             HorizontalAlignment="Left"
+                             Fill="{DynamicResource PaperBrush}"
+                             Stroke="{DynamicResource HorizonBrush}"
+                             StrokeThickness="2"/>
+                </Grid>
                 <TextBlock Text="{local:Loc timeup.heading}"
                            FontFamily="{StaticResource VoiceFont}"
                            FontSize="44"
