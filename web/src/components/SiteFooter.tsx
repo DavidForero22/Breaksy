@@ -27,7 +27,7 @@ export function SiteFooter() {
           <li><Link to="/descargas#versiones">Historial de versiones</Link></li>
         </ul>
         <ul className="footer-links">
-          <li><a href={docsLinks.index} target="_blank" rel="noreferrer">Documentación</a></li>
+          <li><Link to={docsLinks.index}>Documentación</Link></li>
           <li><a href={links.repo} target="_blank" rel="noreferrer">Código en GitHub</a></li>
           <li><a href={links.issues} target="_blank" rel="noreferrer">Contar un problema</a></li>
         </ul>

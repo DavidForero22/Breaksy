@@ -10,8 +10,10 @@ import { useReveal } from "../lib/reveal";
 
 // Orden del menú: decide si el cambio de página «avanza» (entra por la derecha)
 // o «retrocede» (entra por la izquierda).
-const ORDER = ["/", "/personalizacion", "/investigacion", "/saber-mas", "/descargas"];
-const rank = (path: string) => { const i = ORDER.indexOf(path); return i < 0 ? ORDER.length : i; };
+const ORDER = ["/", "/personalizacion", "/investigacion", "/saber-mas", "/docs", "/descargas"];
+// Toda la documentación cuenta como una sola página: al cambiar de documento no se anima.
+const pageOf = (path: string) => (path.startsWith("/docs") ? "/docs" : path);
+const rank = (path: string) => { const i = ORDER.indexOf(pageOf(path)); return i < 0 ? ORDER.length : i; };
 
 // Lleva arriba al cambiar de página y resuelve las anclas (/investigacion#referencias)
 // cuando el contenido ya está pintado. También deja dicha la dirección para la
@@ -44,7 +46,7 @@ export function Layout() {
       <RouteEffects />
       <SiteHeader />
       {/* La cabecera se queda quieta; lo de debajo sale y entra al cambiar de ruta. */}
-      <ViewTransition key={pathname} enter="page-in" exit="page-out" update="none" share="none" default="none">
+      <ViewTransition key={pageOf(pathname)} enter="page-in" exit="page-out" update="none" share="none" default="none">
         <div className="page">
           <main id="contenido" tabIndex={-1}>
             <Outlet />

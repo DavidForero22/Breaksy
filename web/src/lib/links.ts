@@ -16,11 +16,12 @@ export const links = {
   dotnet: "https://dotnet.microsoft.com/download/dotnet/10.0",
 };
 
+// Rutas de la propia web: se abren en la misma pestaña.
 export const docsLinks = {
-  index: `${repo}/tree/master/docs/es`,
-  userGuide: `${repo}/blob/master/docs/es/user-guide.md`,
-  customization: `${repo}/blob/master/docs/es/customization-guide.md`,
-  levels: `${repo}/blob/master/docs/es/interruption-levels.md`,
-  localDev: `${repo}/blob/master/docs/es/local-development.md`,
-  architecture: `${repo}/blob/master/docs/es/architecture.md`,
+  index: "/docs",
+  userGuide: "/docs/es/user-guide",
+  customization: "/docs/es/customization-guide",
+  levels: "/docs/es/interruption-levels",
+  localDev: "/docs/es/local-development",
+  architecture: "/docs/es/architecture",
 };

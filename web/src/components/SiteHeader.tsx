@@ -79,7 +79,7 @@ export function SiteHeader() {
           <NavLink to="/personalizacion">Personalización</NavLink>
           <NavLink to="/investigacion">Investigación</NavLink>
           <NavLink to="/saber-mas">Saber más</NavLink>
-          <a href={docsLinks.index} target="_blank" rel="noreferrer">Documentación<Icon name="external" /></a>
+          <NavLink to={docsLinks.index}>Documentación</NavLink>
         </nav>
         <div className="header-tools">
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>

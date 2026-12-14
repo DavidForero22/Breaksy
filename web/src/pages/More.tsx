@@ -2,6 +2,7 @@
 // Copyright (C) 2026 DavidForero22
 // Additional term under GPL section 7(b): see NOTICE.
 
+import { Link } from "react-router-dom";
 import { Chapter } from "../components/Chapters";
 import { Icon } from "../components/Icon";
 import { docsLinks, links } from "../lib/links";
@@ -53,7 +54,7 @@ export function More() {
               <li><b className="num">3</b><span>Abre un pull request que enlace el issue.</span></li>
             </ol>
             <p className="more-link">
-              Antes de tocar código, lee <a href={docsLinks.localDev} target="_blank" rel="noreferrer">Desarrollo local</a> y <a href={docsLinks.architecture} target="_blank" rel="noreferrer">Arquitectura</a>.
+              Antes de tocar código, lee <Link to={docsLinks.localDev}>Desarrollo local</Link> y <Link to={docsLinks.architecture}>Arquitectura</Link>.
             </p>
             <div className="license">
               <h3>Licencia</h3>
@@ -66,9 +67,9 @@ export function More() {
               </ul>
             </div>
             <ul className="doc-links">
-              <li><a href={docsLinks.userGuide} target="_blank" rel="noreferrer">Guía de usuario<Icon name="external" /></a></li>
-              <li><a href={docsLinks.levels} target="_blank" rel="noreferrer">Niveles de interrupción<Icon name="external" /></a></li>
-              <li><a href={docsLinks.index} target="_blank" rel="noreferrer">Toda la documentación<Icon name="external" /></a></li>
+              <li><Link to={docsLinks.userGuide}>Guía de usuario<Icon name="arrow" /></Link></li>
+              <li><Link to={docsLinks.levels}>Niveles de interrupción<Icon name="arrow" /></Link></li>
+              <li><Link to={docsLinks.index}>Toda la documentación<Icon name="arrow" /></Link></li>
             </ul>
           </Chapter>
         </div>

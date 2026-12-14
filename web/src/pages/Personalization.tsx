@@ -2,6 +2,7 @@
 // Copyright (C) 2026 DavidForero22
 // Additional term under GPL section 7(b): see NOTICE.
 
+import { Link } from "react-router-dom";
 import editorShot from "../assets/editor.png";
 import { EditorShowcase } from "../components/EditorShowcase";
 import { Icon } from "../components/Icon";
@@ -57,7 +58,7 @@ export function Personalization() {
             <div><dt>Silencios</dt><dd>Puedes silenciar un sonido concreto sin quitarlo, o todos a la vez.</dd></div>
             <div><dt>Deshacer</dt><dd>Un botón restablece las imágenes de serie y otro borra tus sonidos.</dd></div>
           </dl>
-          <p className="more-link"><a href={docsLinks.customization} target="_blank" rel="noreferrer">Leer la guía de personalización<Icon name="external" /></a></p>
+          <p className="more-link"><Link to={docsLinks.customization}>Leer la guía de personalización<Icon name="arrow" /></Link></p>
         </div>
       </section>
     </>
