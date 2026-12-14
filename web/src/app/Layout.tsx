@@ -10,10 +10,10 @@ import { useReveal } from "../lib/reveal";
 
 // Orden del menú: decide si el cambio de página «avanza» (entra por la derecha)
 // o «retrocede» (entra por la izquierda).
-const ORDER = ["/", "/personalizacion", "/saber-mas", "/descargas"];
+const ORDER = ["/", "/personalizacion", "/investigacion", "/saber-mas", "/descargas"];
 const rank = (path: string) => { const i = ORDER.indexOf(path); return i < 0 ? ORDER.length : i; };
 
-// Lleva arriba al cambiar de página y resuelve las anclas (/saber-mas#referencias)
+// Lleva arriba al cambiar de página y resuelve las anclas (/investigacion#referencias)
 // cuando el contenido ya está pintado. También deja dicha la dirección para la
 // transición (--vt-dir), antes de que el navegador la anime.
 function RouteEffects() {

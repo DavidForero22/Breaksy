@@ -2,6 +2,7 @@
 // Copyright (C) 2026 DavidForero22
 // Additional term under GPL section 7(b): see NOTICE.
 
+import editorShot from "../assets/editor.png";
 import { EditorShowcase } from "../components/EditorShowcase";
 import { Icon } from "../components/Icon";
 import { Personalize } from "../components/Personalize";
@@ -37,7 +38,12 @@ export function Personalization() {
               Todo se cambia desde Configuración, sin tocar archivos, o copiándolos en una carpeta si lo prefieres.
             </p>
           </div>
-          <EditorShowcase />
+          <EditorShowcase>
+            <img
+              src={editorShot} width={919} height={558} loading="lazy"
+              alt="Configuración de Breaksy, apartado Personalización: las pestañas Paquetes de personaje y Editor de personaje, un selector de estado, los botones Imagen y Sonido y un recuadro para elegir o arrastrar un archivo."
+            />
+          </EditorShowcase>
         </div>
       </section>
 

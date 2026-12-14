@@ -9,6 +9,7 @@ Puedes convertir a Breaksy en lo que quieras: tu mascota, un personaje de dibujo
 ## Índice
 
 - [Antes de empezar](#antes-de-empezar)
+- [Paquetes de personaje](#paquetes-de-personaje)
 - [Opción 1: el editor de personaje](#opción-1-el-editor-de-personaje)
 - [Opción 2: la carpeta de personalización](#opción-2-la-carpeta-de-personalización)
 - [Las imágenes del personaje](#las-imágenes-del-personaje)
@@ -31,12 +32,52 @@ Tienes que saber tres cosas:
 
 Tus cambios **se conservan al actualizar Breaksy**.
 
+## Paquetes de personaje
+
+Un paquete es un personaje completo (imágenes y sonidos) en un archivo `.zip`. En **Configuración → Personalización → Paquetes de personaje** puedes:
+
+- **Usar** un paquete. Vienen incluidos **Original** y **Gato**; **Mi personaje** es lo que tú configuras en el editor.
+- **Cargar** un paquete con **Cargar .zip** o arrastrándolo a esa pantalla.
+- **Copiar a Mi personaje** un paquete, para modificarlo. Reemplaza lo que tengas en Mi personaje.
+- **Generar paquete** con lo que hay en Mi personaje. Donde no hayas puesto nada se incluyen los dibujos y la alarma originales, como plantilla.
+- **Eliminar** los paquetes que hayas cargado.
+
+Cambiar de paquete no borra nada. Mientras usas un paquete, lo que no traiga se ve y suena como el original. El editor de personaje cambia siempre Mi personaje. Los silencios por momento son los mismos para todos los paquetes.
+
+### Cómo es un paquete por dentro
+
+```
+mi-paquete.zip
+├── pack.json
+├── character/
+│   ├── awaken/          (su primera imagen es la miniatura)
+│   └── ...
+└── audio/
+    ├── waiting/alarm/
+    └── ...
+```
+
+Las carpetas son las mismas que se explican más abajo. `pack.json` tiene esta forma, y los cuatro datos (nombre, descripción, autor y fecha) son obligatorios:
+
+```json
+{
+  "formatVersion": 1,
+  "id": "mi-paquete",
+  "name": "Mi paquete",
+  "description": "Qué personaje es.",
+  "author": "Mi nombre",
+  "created": "2026-12-14"
+}
+```
+
+El nombre y el autor admiten hasta 40 caracteres y la descripción hasta 160. El `id` (letras, números, `-` y `_`) sirve para reconocer un paquete que ya tienes instalado.
+
 ## Opción 1: el editor de personaje
 
 Es la forma más sencilla.
 
 1. Abre **Configuración** (clic derecho sobre el personaje → **Configuración**).
-2. Ve a la pestaña **Personalización**.
+2. Ve a la pestaña **Personalización** y elige **Editor de personaje**.
 3. En la lista de la izquierda, elige el **estado** que quieres cambiar.
 4. Elige la pestaña **Imagen** o **Sonido**.
 5. Pulsa **Elegir o arrastrar archivo**, o arrastra tus archivos directamente encima.
@@ -137,7 +178,7 @@ En el editor, al elegir un estado y la pestaña **Sonido**, verás un apartado p
 
 ### La alarma
 
-La alarma que se repite al terminar el descanso, hasta que haces clic en el personaje, es el único sonido que incluye Breaksy. No aparece en el editor. Si quieres cambiarla, crea una carpeta llamada `system` dentro de **audio** y pon en ella un archivo llamado exactamente `wakeup_alarm.wav`.
+La alarma que se repite al terminar el descanso, hasta que haces clic en el personaje, es el único sonido que incluye Breaksy. Para cambiarla, en el editor elige el estado **Esperando** y la pestaña **Sonido**, o copia tus archivos en `audio/waiting/alarm`. Sin archivos, suena la original.
 
 ## Silenciar un sonido concreto
 

@@ -20,8 +20,9 @@ export function SiteFooter() {
         </div>
         <ul className="footer-links">
           <li><Link to="/personalizacion">Personalización</Link></li>
+          <li><Link to="/investigacion">Investigación</Link></li>
           <li><Link to="/saber-mas">Saber más</Link></li>
-          <li><Link to="/saber-mas#referencias">Referencias</Link></li>
+          <li><Link to="/investigacion#referencias">Referencias</Link></li>
           <li><Link to="/descargas">Descargas</Link></li>
           <li><Link to="/descargas#versiones">Historial de versiones</Link></li>
         </ul>

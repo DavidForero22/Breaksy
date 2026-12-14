@@ -14,7 +14,8 @@ bun run build:cat  # regenera el paquete «Gato» en ../assets/packs/gato
 |---|---|
 | `/` | Inicio |
 | `/personalizacion` | Personajes y sonidos |
-| `/saber-mas` | Contexto, salud visual con fuentes, contribuir, licencia y referencias |
+| `/investigacion` | Salud visual y pausas con fuentes, estudios y referencias |
+| `/saber-mas` | La idea de Breaksy, cómo contribuir y licencia |
 | `/descargas` | Instalador, versión portable e historial de versiones (lee `../version.json`) |
 
 - Personajes: `src/lib/characters.ts`, fuente única para la web y para el paquete «Gato». Nunca se usan los sprites de serie de la aplicación.

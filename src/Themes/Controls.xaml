@@ -32,6 +32,11 @@
     <Geometry x:Key="IconDownload">M12,3 L12,15 M7,10 L12,15 L17,10 M4,20.5 L20,20.5</Geometry>
     <Geometry x:Key="IconCopy">M9,9 h10 a2,2 0 0 1 2,2 v8 a2,2 0 0 1 -2,2 h-8 a2,2 0 0 1 -2,-2 z M5,15 H4.5 A1.5,1.5 0 0 1 3,13.5 V4.5 A1.5,1.5 0 0 1 4.5,3 H13.5 A1.5,1.5 0 0 1 15,4.5 V5</Geometry>
 
+    <Geometry x:Key="IconPlus">M12,5 L12,19 M5,12 L19,12</Geometry>
+    <Geometry x:Key="IconTrash">M4,7 H20 M10,11 V17 M14,11 V17 M6,7 L7,20 H17 L18,7 M9,7 V4 H15 V7</Geometry>
+    <Geometry x:Key="IconChevronLeft">M15,6 L9,12 L15,18</Geometry>
+    <Geometry x:Key="IconChevronRight">M9,6 L15,12 L9,18</Geometry>
+
     <!-- 16 px stroke icon -->
     <Style x:Key="IconPath" TargetType="Path">
         <!-- Drawn at 24x24 without stretching (every icon keeps the same grid), shown at 16x16 -->
@@ -302,6 +307,37 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SelectedBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Text field of a form; Tag is the placeholder shown while it is empty -->
+    <Style x:Key="FormTextBox" TargetType="TextBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd" CornerRadius="14" Padding="10,7" Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <Grid>
+                            <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}" Margin="2,0"
+                                       Foreground="{DynamicResource SubtleTextBrush}" IsHitTestVisible="False"
+                                       Visibility="Collapsed"/>
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

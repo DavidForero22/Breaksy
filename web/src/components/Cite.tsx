@@ -67,10 +67,9 @@ export function Cite({ k }: { k: RefKey }) {
           <p className="pop-src">{r.short}</p>
           <p className="pop-design">{r.design}</p>
           <p>{r.result}</p>
-          <p className="pop-limit"><span>Límite:</span> {r.limit}</p>
           <p className="pop-links">
             <a href={r.url} target="_blank" rel="noreferrer">Leer la fuente</a>
-            <Link to={`/saber-mas#ref-${k}`} onClick={() => setOpen(false)}>Todas las referencias</Link>
+            <Link to={`/investigacion#ref-${k}`} onClick={() => setOpen(false)}>Todas las referencias</Link>
           </p>
         </div>,
         document.body,

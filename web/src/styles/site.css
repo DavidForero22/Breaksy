@@ -53,7 +53,7 @@ main { display: block; outline: none; }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .site-header.is-settling, .site-header.is-over.is-settling { transition: none; }
 .header-row { display: flex; align-items: center; gap: 28px; padding-block: 18px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 23px/1 var(--display); letter-spacing: -.03em; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 23px/1 var(--display); letter-spacing: -.03em; flex: none; }
 .logo svg { width: 29px; height: 25px; }
 .nav { display: flex; gap: 26px; font-size: 15px; }
 .nav a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: color 200ms ease; }
@@ -92,6 +92,11 @@ main { display: block; outline: none; }
   position: fixed; background: transparent; top: var(--frame); left: calc(var(--frame) + var(--sash)); right: calc(var(--frame) + var(--sash));
   border-bottom: 1px solid transparent;
   transition: background-color 200ms ease, border-color 200ms ease, top 200ms var(--ease-out), left 200ms var(--ease-out), right 200ms var(--ease-out);
+}
+/* Dentro del marco queda menos ancho: con los cinco apartados hay que apretar el menú. */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .site-header.is-over:not(.is-scrolled) .header-row { padding-inline: 16px; gap: 16px; }
+  .site-header.is-over:not(.is-scrolled) .nav { gap: 14px; }
 }
 /* Al bajar: fondo sólido para que se lea sobre cualquier sección. */
 .site-header.is-over.is-scrolled { top: 0; left: 0; right: 0; background: var(--bg); border-bottom-color: var(--line); }
@@ -187,8 +192,7 @@ sup.fn button {
   @starting-style { opacity: 0; transform: scale(.96); }
 }
 .pop-src { font-weight: 600; }
-.pop-design, .pop-limit { color: var(--muted); }
-.pop-limit span { color: var(--ink); }
+.pop-design { color: var(--muted); }
 .pop-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 2px; }
 
 /* ── Dos columnas ───────────────────────────────────────────────────── */
@@ -406,8 +410,9 @@ sup.fn button {
 }
 .editor-slot-note { font: 400 clamp(22px, 3vw, 30px)/1.1 var(--hand); color: var(--acc-text); }
 .editor-slot-sub { color: var(--muted); font-size: 15px; max-width: 40ch; }
-.editor-slot.is-filled { border-style: solid; border-color: var(--line); padding: 0; background: var(--surface); }
-.editor-slot.is-filled > img, .editor-slot.is-filled > video { width: 100%; height: 100%; object-fit: cover; }
+/* Con captura o vídeo: su proporción y, como mucho, su ancho, para que no se vea borroso */
+.editor-slot.is-filled { display: block; aspect-ratio: auto; max-width: 921px; border-style: solid; border-width: 1px; border-color: var(--line); padding: 0; background: var(--surface); }
+.editor-slot.is-filled > img, .editor-slot.is-filled > video { display: block; width: 100%; height: auto; }
 
 .notes { display: grid; border-top: 1px solid var(--line); }
 @media (min-width: 900px) { .notes { grid-template-columns: repeat(5, 1fr); } .notes > div { padding: 22px 22px 0 0; } }
@@ -448,6 +453,11 @@ sup.fn button {
 @media (min-width: 960px) {
   .more { grid-template-columns: 200px minmax(0, 1fr); gap: clamp(48px, 7vw, 112px); align-items: start; }
 }
+/* Sin índice: una sola columna */
+.more-solo { padding-top: clamp(48px, 7vw, 96px); }
+.more-solo .more-col { max-width: 860px; }
+.summary { margin-top: 40px; }
+.summary h3 { margin-bottom: 14px; }
 .rail { display: none; }
 @media (min-width: 960px) { .rail { display: block; position: sticky; top: 108px; } }
 .rail-title { font: 400 20px/1 var(--hand); color: var(--muted); margin-bottom: 14px; }
@@ -515,13 +525,10 @@ dl > div { display: grid; gap: 2px 20px; }
 }
 @media (min-width: 560px) { .study dl > div { grid-template-columns: 84px 1fr; } }
 .study-src { font-size: 14px; }
-.unknowns { margin-top: 56px; }
 @media (min-width: 900px) { .more .two { gap: 48px; } }
-.unknowns h3 { margin-bottom: 14px; }
 .ticks { list-style: none; display: grid; gap: 12px; }
 .ticks li { position: relative; padding-left: 24px; color: var(--muted); max-width: 52ch; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: .78em; width: 11px; height: 1.5px; background: var(--acc); }
-.ticks.is-q li::before { top: .35em; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--far3); background: none; }
 
 .more .facts { display: grid; border-top: 1px solid var(--line); }
 .more .facts > div { padding-block: 18px; border-bottom: 1px solid var(--line); }

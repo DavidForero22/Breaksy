@@ -40,7 +40,7 @@ export function Home() {
             </p>
             <div className="hero-actions">
               <a className="btn btn-p btn-lg" href={links.installer} target="_blank" rel="noreferrer"><Icon name="download" />Descargar para Windows</a>
-              <Link className="btn btn-s btn-lg" to="/saber-mas">Por qué descansar</Link>
+              <Link className="btn btn-s btn-lg" to="/investigacion">Por qué descansar</Link>
             </div>
             <p className="hero-meta num">Gratis · Windows 10 y 11 · v{v.version}</p>
           </div>
@@ -58,7 +58,7 @@ export function Home() {
             <div>
               <h3>Ojos secos</h3>
               <p>Frente a la pantalla parpadeamos menos: unas 5–7 veces por minuto en lugar de 15<Cite k="aao" />.</p>
-              <p className="fix">Ayuda: parpadear y hacer pausas.</p>
+              <p className="fix">Ayuda: parpadear del todo y hacer pausas.</p>
             </div>
             <div>
               <h3>Enfoque cansado</h3>
@@ -72,7 +72,7 @@ export function Home() {
             </div>
             <div>
               <h3>Demasiado sentado</h3>
-              <p>La OMS recomienda pasar menos tiempo sentado, aunque no fija un límite<Cite k="who" />.</p>
+              <p>La OMS recomienda limitar el tiempo sentado y cambiarlo por actividad de cualquier intensidad<Cite k="who" />.</p>
               <p className="fix">Ayuda: levantarse.</p>
             </div>
           </div>
@@ -80,7 +80,7 @@ export function Home() {
             La fatiga visual no daña la vista de forma permanente<Cite k="aao" />. Pero molesta, y parte
             de ella se alivia con algo tan simple como apartar la mirada.
           </p>
-          <p className="more-link"><Link to="/saber-mas#molestias">Leer todo sobre la vista y las pausas<Icon name="arrow" /></Link></p>
+          <p className="more-link"><Link to="/investigacion#molestias">Leer todo sobre la vista y las pausas<Icon name="arrow" /></Link></p>
         </div>
       </section>
 

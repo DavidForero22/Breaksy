@@ -8,8 +8,9 @@ namespace Breaksy.Services;
 
 /// <summary>
 /// Resolves where to look for images and sounds.
-/// The user's customization folder (%AppData%\Breaksy\assets), which updates never touch, is checked
-/// first; if nothing is found there, the built-in files next to the executable are used.
+/// Images and sounds come from the active character pack (by default the user's own customization folder,
+/// %AppData%\Breaksy\assets, which updates never touch); if nothing is found there, the built-in files
+/// next to the executable are used. Everything else (translations) is always user first, then built-in.
 /// </summary>
 public static class AssetPaths
 {
@@ -20,8 +21,23 @@ public static class AssetPaths
     /// <summary>Built-in files next to the executable (replaced on every update).</summary>
     public static string BundledRoot { get; } = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets");
 
-    // Structure created in the customization folder so the user can see where each file goes
-    private static readonly string[] CustomizableFolders =
+    /// <summary>Folder the images and sounds are read from; null to use only the built-in ones.</summary>
+    public static string? ContentRoot { get; private set; } = UserRoot;
+
+    /// <summary>Raised when the active pack changes, so what is on screen is loaded again.</summary>
+    public static event Action? ContentRootChanged;
+
+    public static void UseContentRoot(string? root)
+    {
+        ContentRoot = root;
+        ContentRootChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Every folder a character pack or the user can fill. It is the structure created in the
+    /// customization folder, so the user can see where each file goes, and the one inside a pack.
+    /// </summary>
+    public static IReadOnlyList<string> CustomizableFolders { get; } =
     [
         @"character\disabled", @"character\idle", @"character\awaken", @"character\paused",
         @"character\warning", @"character\serious_warning", @"character\blocked_1",
@@ -32,18 +48,23 @@ public static class AssetPaths
         @"audio\serious_warning\step_1", @"audio\serious_warning\step_2", @"audio\serious_warning\step_3",
         @"audio\blocked_1\enter", @"audio\blocked_1\1_min", @"audio\blocked_1\5_min",
         @"audio\blocked_2\enter", @"audio\blocked_2\1_min", @"audio\blocked_2\5_min",
-        @"audio\paused\pause", @"audio\paused\resume", @"audio\disabled\disable"
+        @"audio\paused\pause", @"audio\paused\resume", @"audio\disabled\disable",
+        @"audio\waiting\alarm"
     ];
 
     /// <summary>
-    /// Returns the files in <paramref name="relativeDir"/> that match the filter: the user's if there
-    /// are any; otherwise, the built-in ones. It never mixes both, so customizing a state fully replaces
-    /// the original images or sounds.
+    /// Returns the files in <paramref name="relativeDir"/> that match the filter: those of the active
+    /// pack if there are any; otherwise, the built-in ones. It never mixes both, so customizing a state
+    /// fully replaces the original images or sounds.
     /// </summary>
     public static string[] FindFiles(string relativeDir, string searchPattern, Func<string, bool> filter)
     {
-        foreach (var root in new[] { UserRoot, BundledRoot })
+        bool isContent = relativeDir.StartsWith("character", StringComparison.OrdinalIgnoreCase)
+                         || relativeDir.StartsWith("audio", StringComparison.OrdinalIgnoreCase);
+
+        foreach (var root in new[] { isContent ? ContentRoot : UserRoot, BundledRoot })
         {
+            if (root == null) continue;
             var dir = Path.Combine(root, relativeDir);
             if (!Directory.Exists(dir)) continue;
 

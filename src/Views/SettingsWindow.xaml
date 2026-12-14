@@ -275,6 +275,60 @@
                     <TextBlock Text="{local:Loc custom.subtitle}"
                                Style="{StaticResource PageSubtitle}"/>
 
+                    <ListBox x:Name="CustomSections" Style="{StaticResource SegmentedControl}"
+                             SelectedIndex="0" Margin="0,0,0,18">
+                        <ListBoxItem Content="{local:Loc custom.packs}"/>
+                        <ListBoxItem Content="{local:Loc custom.editor}"/>
+                    </ListBox>
+
+                    <!-- Character packs (PacksView) -->
+                    <local:PacksView DataContext="{Binding Packs}">
+                        <local:PacksView.Style>
+                            <Style TargetType="local:PacksView">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedIndex, ElementName=CustomSections}" Value="1">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:PacksView.Style>
+                    </local:PacksView>
+
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedIndex, ElementName=CustomSections}" Value="0">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+
+                    <!-- While another pack is in use, the editor says where its changes go -->
+                    <Border DataContext="{Binding Packs}" BorderBrush="{DynamicResource AccentBrush}"
+                            BorderThickness="1" CornerRadius="14" Padding="14,10,14,4" Margin="0,0,0,16">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsOtherPackActive}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <TextBlock Text="{Binding EditorNotice}" TextWrapping="Wrap" FontSize="12.5" Margin="0,0,0,8"/>
+                            <WrapPanel>
+                                <Button Content="{local:Loc pack.copy_here}" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding CopyActiveCommand}" Margin="0,0,8,6"/>
+                                <Button Content="{local:Loc pack.use_mine}" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding UseMineCommand}" Margin="0,0,0,6"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
                     <!-- Character editor (UI and logic in CharacterEditorView) -->
                     <TextBlock Text="{local:Loc custom.editor}" Style="{StaticResource SectionLabel}"/>
                     <TextBlock Text="{local:Loc custom.editor_desc}"
@@ -312,6 +366,7 @@
                             Style="{StaticResource SecondaryButton}"
                             Command="{Binding OpenCustomizationFolderCommand}"
                             HorizontalAlignment="Left"/>
+                    </StackPanel>
                 </StackPanel>
             </TabItem>
 

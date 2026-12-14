@@ -36,6 +36,8 @@ public class SettingsService : INotifyPropertyChanged
         public int SleepSeconds { get; set; } = 40;
         // Events muted individually in the character editor
         public List<string> MutedAudio { get; set; } = [];
+        // Id of the character pack in use (see PackService)
+        public string ActivePack { get; set; } = PackService.MineId;
     }
 
     private bool _loading;
@@ -71,6 +73,8 @@ public class SettingsService : INotifyPropertyChanged
             WarningMinutes = Math.Max(1, data.WarningMinutes);
             SleepSeconds = Math.Max(1, data.SleepSeconds);
 
+            ActivePack = string.IsNullOrEmpty(data.ActivePack) ? PackService.MineId : data.ActivePack;
+
             foreach (var key in data.MutedAudio ?? [])
                 _mutedAudio.Add(key);
         }
@@ -102,7 +106,8 @@ public class SettingsService : INotifyPropertyChanged
                 AwakenMinutes = AwakenMinutes,
                 WarningMinutes = WarningMinutes,
                 SleepSeconds = SleepSeconds,
-                MutedAudio = [.. _mutedAudio]
+                MutedAudio = [.. _mutedAudio],
+                ActivePack = ActivePack
             };
             File.WriteAllText(SettingsPath, JsonSerializer.Serialize(data, JsonOptions));
         }
@@ -135,6 +140,14 @@ public class SettingsService : INotifyPropertyChanged
 
     /// <summary>Name of the notification raised when any event's individual mute changes.</summary>
     public const string AudioSettingsProperty = "AudioSettings";
+
+    private string _activePack = PackService.MineId;
+    /// <summary>Id of the character pack in use; change it through <see cref="PackService.Activate"/>.</summary>
+    public string ActivePack
+    {
+        get => _activePack;
+        set { if (_activePack != value) { _activePack = value; OnPropertyChanged(); } }
+    }
 
     // Durations (edited in Settings → Application)
     private int _awakenMinutes = 20;

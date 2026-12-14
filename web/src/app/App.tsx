@@ -8,6 +8,7 @@ import { Home } from "../pages/Home";
 import { More } from "../pages/More";
 import { NotFound } from "../pages/NotFound";
 import { Personalization } from "../pages/Personalization";
+import { Research } from "../pages/Research";
 import { Layout } from "./Layout";
 
 export function App() {
@@ -16,10 +17,11 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="personalizacion" element={<Personalization />} />
+        <Route path="investigacion" element={<Research />} />
         <Route path="saber-mas" element={<More />} />
         <Route path="descargas" element={<Downloads />} />
-        {/* La antigua página de salud visual vive ahora dentro de Saber más. */}
-        <Route path="por-que-descansar" element={<Navigate to="/saber-mas#molestias" replace />} />
+        {/* La antigua página de salud visual vive ahora dentro de Investigación. */}
+        <Route path="por-que-descansar" element={<Navigate to="/investigacion#molestias" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

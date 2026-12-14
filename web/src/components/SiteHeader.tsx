@@ -77,6 +77,7 @@ export function SiteHeader() {
         <nav aria-label="Principal" className={`nav${open ? " is-open" : ""}`} id="nav">
           <NavLink to="/" end>Inicio</NavLink>
           <NavLink to="/personalizacion">Personalización</NavLink>
+          <NavLink to="/investigacion">Investigación</NavLink>
           <NavLink to="/saber-mas">Saber más</NavLink>
           <a href={docsLinks.index} target="_blank" rel="noreferrer">Documentación<Icon name="external" /></a>
         </nav>

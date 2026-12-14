@@ -90,7 +90,8 @@ public class CharacterEditorViewModel : ObservableBase
             new(BreaksyState.Blocked1, Blocked("blocked_1")),
             new(BreaksyState.Blocked2, Blocked("blocked_2")),
             new(BreaksyState.Sleeping, []),
-            new(BreaksyState.Waiting, [])
+            new(BreaksyState.Waiting,
+                [new SoundEventOption("event.alarm", @"audio\waiting\alarm", settings, "event.alarm_desc")])
         ];
 
         _selectedState = States[0];
@@ -103,6 +104,16 @@ public class CharacterEditorViewModel : ObservableBase
         {
             if (Confirm("editor.confirm_reset_mutes")) _settings.ResetAudioMutes();
         });
+    }
+
+    /// <summary>Reads the user folder again, after something else has changed it.</summary>
+    public void Reload()
+    {
+        foreach (var state in States)
+        {
+            state.Images.Refresh();
+            foreach (var soundEvent in state.SoundEvents) soundEvent.Assets.Refresh();
+        }
     }
 
     private static bool Confirm(string messageKey) =>
@@ -124,9 +135,12 @@ public class CharacterEditorViewModel : ObservableBase
 public class SoundEventOption : ObservableBase
 {
     private readonly string _labelKey;
+    private readonly string? _descriptionKey;
     private readonly SettingsService _settings;
 
     public string Label => LocalizationService.Get(_labelKey);
+    public string? Description => _descriptionKey == null ? null : LocalizationService.Get(_descriptionKey);
+    public bool HasDescription => _descriptionKey != null;
     public AssetListViewModel Assets { get; }
 
     /// <summary>Identifies the event in the settings: its folder inside audio\.</summary>
@@ -141,14 +155,19 @@ public class SoundEventOption : ObservableBase
     /// <summary>Muting a single event can only be changed while "Play sounds" is on in Application.</summary>
     public bool CanMute => !_settings.IsSoundMuted;
 
-    public SoundEventOption(string labelKey, string relativeDir, SettingsService settings)
+    public SoundEventOption(string labelKey, string relativeDir, SettingsService settings, string? descriptionKey = null)
     {
         _labelKey = labelKey;
+        _descriptionKey = descriptionKey;
         _settings = settings;
         Key = relativeDir["audio\\".Length..];
         Assets = new AssetListViewModel(relativeDir, AssetKind.Sound);
 
-        LocalizationService.Subscribe(this, o => o.OnPropertyChanged(nameof(Label)));
+        LocalizationService.Subscribe(this, o =>
+        {
+            o.OnPropertyChanged(nameof(Label));
+            o.OnPropertyChanged(nameof(Description));
+        });
         // Weak link: the settings service lives for the whole session and this object only while the window is open
         PropertyChangedEventManager.AddHandler(settings, OnSettingsChanged, string.Empty);
     }

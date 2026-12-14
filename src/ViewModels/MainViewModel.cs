@@ -110,7 +110,15 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 
         UpdateVisuals(_stateMachine.CurrentState);
         WatchCharacterFolder();
+        AssetPaths.ContentRootChanged += ReloadImage;
         LocalizationService.Subscribe(this, vm => vm.UpdateTexts(vm._stateMachine.CurrentState));
+    }
+
+    // Another pack was applied: the path may be the same with different content, so it is cleared first
+    private void ReloadImage()
+    {
+        ImagePath = string.Empty;
+        ImagePath = _imageService.GetImagePathForState(_stateMachine.CurrentState);
     }
 
     // If the current state's sprites change (from the editor or by hand) the image is picked again
@@ -218,6 +226,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         _stateMachine.StateChanged -= OnStateChanged;
         _stateMachine.Tick -= OnTick;
         _settings.PropertyChanged -= OnSettingsChanged;
+        AssetPaths.ContentRootChanged -= ReloadImage;
         _refreshTimer?.Stop();
         _watcher?.Dispose();
     }

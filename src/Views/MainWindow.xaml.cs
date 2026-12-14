@@ -17,6 +17,7 @@ public partial class MainWindow : Window
     private readonly SoundService _soundService;
     private readonly TrayIconService _trayIcon;
     private readonly UpdateService _updateService = new();
+    private readonly PackService _packService = PackService.CreateDefault();
 
     private MainViewModel? _viewModel;
     private BlockWindow? _blockWindow;
@@ -35,6 +36,9 @@ public partial class MainWindow : Window
         _stateMachine.NormalDuration = TimeSpan.FromMinutes(_settingsService.AwakenMinutes);
         _stateMachine.WarningDuration = TimeSpan.FromMinutes(_settingsService.WarningMinutes);
         _stateMachine.SleepDuration = TimeSpan.FromSeconds(_settingsService.SleepSeconds);
+
+        // Before the character is drawn, so it starts with the saved pack
+        _packService.ApplySaved(_settingsService);
 
         _soundService = new SoundService(_stateMachine, _settingsService);
 
@@ -155,7 +159,8 @@ public partial class MainWindow : Window
         }
 
         // No owner: a window with an Owner always stays above the character's window (Topmost)
-        var settingsViewModel = new SettingsViewModel(_settingsService, _stateMachine, _updateService, OpenDebugConsole);
+        var settingsViewModel = new SettingsViewModel(_settingsService, _stateMachine, _updateService, _packService,
+            OpenDebugConsole);
         _settingsWindow = new SettingsWindow(settingsViewModel);
         _settingsWindow.Closed += (_, _) => _settingsWindow = null;
         _settingsWindow.Show();

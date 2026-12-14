@@ -14,9 +14,7 @@ bun run build:cat
 | `svg/gato_<estado>.svg` | Cada estado por separado, para editarlo. |
 | `character/<estado>/gato_<estado>.png` | 280×360 con transparencia, listo para la aplicación. |
 
-La aplicación solo admite `.png`, `.jpg`, `.jpeg` y `.gif`, así que para usarlo
-hoy se añade cada PNG a la lista de imágenes de su estado en la configuración.
-La carpeta `character/` sigue la misma estructura que `assets/character/` por si
-más adelante se convierte en un paquete seleccionable.
+La aplicación lo incluye como paquete (`pack.json` y `character/`): se elige en
+Configuración → Personalización → Paquetes de personaje.
 
 No usa ni copia los sprites de serie de la aplicación.

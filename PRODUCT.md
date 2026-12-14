@@ -25,7 +25,7 @@ Not a timer you have to remember to restart: a character that lives on your scre
 
 ## Operating Context
 
-The site has four pages: home (what it is), "Personalización" (characters and sounds), "Saber más" (project context, eye health with sources, how to contribute, licence, references) and "Descargas" (installer, portable version and version history from `version.json`). The documentation is not rendered on the site: it links to `docs/es` on GitHub.
+The site has five pages: home (what it is), "Personalización" (characters and sounds), "Investigación" (eye health and breaks, with sources and references), "Saber más" (the idea behind the project, how to contribute, licence) and "Descargas" (installer, portable version and version history from `version.json`). The documentation is not rendered on the site: it links to `docs/es` on GitHub.
 
 ## Capabilities and Constraints
 

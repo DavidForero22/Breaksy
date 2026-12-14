@@ -4,7 +4,7 @@
 
 import type { ReactNode } from "react";
 
-// Capa reservada para el editor de personalización de la aplicación.
+// Marco para el editor de personalización de la aplicación.
 //
 // Sin hijos muestra un marco vacío con un aviso. Para rellenarlo, pasa el contenido
 // (una captura, un vídeo o una maqueta) como hijo:
@@ -13,8 +13,8 @@ import type { ReactNode } from "react";
 //     <img src={editor} alt="El editor de personalización de Breaksy" />
 //   </EditorShowcase>
 //
-// El marco guarda la proporción 16 / 10 y recorta lo que sobre; si el contenido pide
-// otra proporción, cambia `--editor-ratio` en `.editor-slot` (site.css).
+// Con contenido, el marco toma su proporción y no lo amplía más allá de su tamaño
+// (ver `.editor-slot.is-filled` en site.css).
 
 export function EditorShowcase({ children }: { children?: ReactNode }) {
   if (children) return <div className="editor-slot is-filled">{children}</div>;

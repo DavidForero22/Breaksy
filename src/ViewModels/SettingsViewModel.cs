@@ -111,6 +111,7 @@ public class SettingsViewModel : INotifyPropertyChanged
 
     public TestMenuViewModel TestMenu { get; }
     public CharacterEditorViewModel CharacterEditor { get; }
+    public PacksViewModel Packs { get; }
 
     public UpdateService Updates { get; }
     public ICommand CheckUpdatesCommand { get; }
@@ -124,11 +125,12 @@ public class SettingsViewModel : INotifyPropertyChanged
     public string CustomizationFolder => AssetPaths.UserRoot;
 
     public SettingsViewModel(SettingsService settings, BreaksyStateMachine stateMachine, UpdateService updates,
-        Action openDebugConsole)
+        PackService packs, Action openDebugConsole)
     {
         _settings = settings;
         TestMenu = new TestMenuViewModel(stateMachine, _settings);
         CharacterEditor = new CharacterEditorViewModel(_settings);
+        Packs = new PacksViewModel(packs, _settings, CharacterEditor.Reload);
         Updates = updates;
         CheckUpdatesCommand = new RelayCommand(async _ => await Updates.CheckAsync());
         InstallUpdateCommand = new RelayCommand(async _ => await Updates.DownloadAndRestartAsync());

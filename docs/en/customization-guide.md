@@ -9,6 +9,7 @@ You can turn Breaksy into anything you like: your pet, a cartoon character, a me
 ## Table of contents
 
 - [Before you start](#before-you-start)
+- [Character packs](#character-packs)
 - [Option 1: the character editor](#option-1-the-character-editor)
 - [Option 2: the customization folder](#option-2-the-customization-folder)
 - [The character's images](#the-characters-images)
@@ -30,6 +31,46 @@ There are three things you need to know:
 4. **Breaksy comes without sounds.** Apart from the alarm when the break ends, every moment is silent until you add your own files.
 
 Your changes **are kept when Breaksy updates**.
+
+## Character packs
+
+A pack is a whole character (images and sounds) in a `.zip` file. In **Settings → Customization → Character packs** you can:
+
+- **Use** a pack. **Original** and **Gato** are included; **My character** is what you set up in the editor.
+- **Load** a pack with **Load .zip** or by dropping it on that screen.
+- **Copy to My character** to modify a pack. It replaces what you have in My character.
+- **Create pack** from My character. Where you have added nothing, the original drawings and alarm are included as a template.
+- **Delete** the packs you loaded.
+
+Switching packs deletes nothing. While you use a pack, whatever it does not include looks and sounds like the original. The character editor always changes My character. Muted moments are the same for every pack.
+
+### What is inside a pack
+
+```
+my-pack.zip
+├── pack.json
+├── character/
+│   ├── awaken/          (its first image is the thumbnail)
+│   └── ...
+└── audio/
+    ├── waiting/alarm/
+    └── ...
+```
+
+The folders are the ones explained below. `pack.json` looks like this, and all four details (name, description, author and date) are required:
+
+```json
+{
+  "formatVersion": 1,
+  "id": "my-pack",
+  "name": "My pack",
+  "description": "Which character it is.",
+  "author": "My name",
+  "created": "2026-12-14"
+}
+```
+
+Name and author take up to 40 characters and the description up to 160. The `id` (letters, numbers, `-` and `_`) identifies a pack you have already installed.
 
 ## Option 1: the character editor
 
@@ -137,7 +178,7 @@ In the editor, when you choose a state and the **Sound** tab, you'll see a secti
 
 ### The alarm
 
-The alarm that repeats when the break ends, until you click the character, is the only sound Breaksy includes. It doesn't appear in the editor. If you want to change it, create a folder called `system` inside **audio** and put a file named exactly `wakeup_alarm.wav` in it.
+The alarm that repeats when the break ends, until you click the character, is the only sound Breaksy includes. To change it, choose the **Waiting** state and the **Sound** tab in the editor, or copy your files into `audio/waiting/alarm`. With no files, the original plays.
 
 ## Muting a specific sound
 

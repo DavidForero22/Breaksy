@@ -15,12 +15,14 @@ namespace Breaksy.Services;
 /// Everything is muted with "Play sounds", and each event can also be muted on its own.
 /// If an event has no files, nothing plays, unless the developer option "Enable default sound"
 /// is on: then audio/system/fallback.mp3 plays in its place.
-/// The only built-in sound is the alarm when the waiting time ends (audio/system/wakeup_alarm.wav).
+/// The only built-in sound is the alarm when the waiting time ends (audio/system/wakeup_alarm.wav),
+/// which the user or a pack can replace with any file in audio/waiting/alarm.
 /// </summary>
 public class SoundService : IDisposable
 {
     private static readonly string SystemDir = Path.Combine("audio", "system");
     private const string AlarmFileName = "wakeup_alarm.wav";
+    private const string AlarmEvent = @"waiting\alarm";
     private const string FallbackFileName = "fallback.mp3";
 
     private readonly BreaksyStateMachine _stateMachine;
@@ -142,21 +144,27 @@ public class SoundService : IDisposable
         }
     }
 
-    // If sounds are muted while the alarm is ringing, it pauses; when they are turned back on it continues
+    private bool IsAlarmMuted => _settings.IsSoundMuted || _settings.IsAudioMuted(AlarmEvent);
+
+    // If the alarm is muted while ringing, it pauses; when it is turned back on it continues
     private void OnSettingsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(SettingsService.IsSoundMuted) || !_alarmActive) return;
+        if (e.PropertyName is not (nameof(SettingsService.IsSoundMuted) or SettingsService.AudioSettingsProperty)
+            || !_alarmActive) return;
 
-        if (_settings.IsSoundMuted) _alarmPlayer.Pause();
+        if (IsAlarmMuted) _alarmPlayer.Pause();
         else _alarmPlayer.Play();
     }
 
     private void StartWakeupAlarm()
     {
-        if (_settings.IsSoundMuted) return;
+        if (IsAlarmMuted) return;
 
-        var files = AssetPaths.FindFiles(SystemDir, "*.*",
-            f => Path.GetFileName(f).Equals(AlarmFileName, StringComparison.OrdinalIgnoreCase));
+        // A custom alarm first; otherwise the original one
+        var files = AssetPaths.FindFiles(Path.Combine("audio", AlarmEvent), "*.*", IsSupportedAudio);
+        if (files.Length == 0)
+            files = AssetPaths.FindFiles(SystemDir, "*.*",
+                f => Path.GetFileName(f).Equals(AlarmFileName, StringComparison.OrdinalIgnoreCase));
 
         if (files.Length == 0)
         {
@@ -166,8 +174,9 @@ public class SoundService : IDisposable
         }
 
         _alarmActive = true;
-        LogService.Log($"[SoundService] ALARM -> {Path.GetFileName(files[0])}");
-        _alarmPlayer.Open(new Uri(files[0]));
+        var alarm = files[_random.Next(files.Length)];
+        LogService.Log($"[SoundService] ALARM -> {Path.GetFileName(alarm)}");
+        _alarmPlayer.Open(new Uri(alarm));
         _alarmPlayer.Play();
     }
 
@@ -182,7 +191,7 @@ public class SoundService : IDisposable
     // The alarm repeats until the user restarts the cycle (leaves Waiting)
     private void OnAlarmEnded(object? sender, EventArgs e)
     {
-        if (!_alarmActive || _settings.IsSoundMuted) return;
+        if (!_alarmActive || IsAlarmMuted) return;
         _alarmPlayer.Position = TimeSpan.Zero;
         _alarmPlayer.Play();
     }
