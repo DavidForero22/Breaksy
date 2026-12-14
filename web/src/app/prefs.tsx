@@ -2,7 +2,8 @@
 // Copyright (C) 2026 DavidForero22
 // Additional term under GPL section 7(b): see NOTICE.
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { storage } from "../lib/storage";
 
 // El diseño B nace oscuro (una ventana al atardecer). El claro es opcional.
@@ -15,6 +16,8 @@ const PrefsContext = createContext<Prefs | null>(null);
 export function PrefsProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => (storage.get("breaksy.theme") === "light" ? "light" : "dark"));
 
+  const fade = useRef<ViewTransition | null>(null);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#12161D" : "#EEF1F3");
@@ -22,8 +25,22 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     storage.set("breaksy.theme", next);
+
+    // La página se funde de un tema al otro; sin View Transitions, cambia de golpe.
+    if (!document.startViewTransition) { setTheme(next); return; }
+    const root = document.documentElement;
+    root.classList.add("theme-fade");
+    const transition = document.startViewTransition(() => {
+      // El atributo se pone ya, para que la «foto» nueva salga con el tema nuevo
+      root.dataset.theme = next;
+      flushSync(() => setTheme(next));
+    });
+    fade.current = transition;
+    transition.finished.finally(() => {
+      // Con dos clics seguidos, solo el último fundido retira la clase
+      if (fade.current === transition) root.classList.remove("theme-fade");
+    });
   };
   return <PrefsContext.Provider value={{ theme, toggleTheme }}>{children}</PrefsContext.Provider>;
 }

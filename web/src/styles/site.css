@@ -590,6 +590,12 @@ dl > div { display: grid; gap: 2px 20px; }
 /* El grupo de la página que entra es nuevo y, sin esto, se pinta encima de la cabecera (el inicio es opaco). */
 ::view-transition-group(site-header) { z-index: 1; }
 
+/* ── Cambio de tema: la versión nueva aparece sobre la anterior (ver app/prefs.tsx) ── */
+:root.theme-fade .site-header { view-transition-name: none; } /* la cabecera se funde con el resto */
+:root.theme-fade::view-transition-old(root), :root.theme-fade::view-transition-new(root) { mix-blend-mode: normal; }
+:root.theme-fade::view-transition-new(root) { animation: theme-in 350ms ease both; }
+@keyframes theme-in { from { opacity: 0; } }
+
 /* ── Movimiento reducido: sin desplazamientos ni líneas que se dibujan; solo fundidos cortos ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
