@@ -595,18 +595,27 @@
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="0,0,1,0">
                             <StackPanel Margin="14,18,14,12">
-                                <!-- The site's logo: the horizon line and the sun above it -->
+                                <!-- The logo: the blue cup of the app icon (assets/icon/icon.svg), cropped to its outline.
+                                     Same fixed colours as the icon and the site, so it reads on both themes. -->
                                 <StackPanel Orientation="Horizontal" Margin="12,0,0,22">
-                                    <Canvas Width="28" Height="20" Margin="0,2,10,0" VerticalAlignment="Center">
-                                        <Path Data="M1,13 L27,13"
-                                              Stroke="{DynamicResource AccentBrush}"
-                                              StrokeThickness="2"
-                                              StrokeStartLineCap="Round"
-                                              StrokeEndLineCap="Round"/>
-                                        <Ellipse Canvas.Left="10.8" Canvas.Top="3.3"
-                                                 Width="6.4" Height="6.4"
-                                                 Fill="{DynamicResource TextBrush}"/>
-                                    </Canvas>
+                                    <Viewbox Width="29" Height="25" Margin="0,0,10,0" VerticalAlignment="Center">
+                                        <Canvas Width="43.5" Height="37.5">
+                                            <!-- Handle -->
+                                            <Path Canvas.Left="-2.5" Canvas.Top="-5.5"
+                                                  Data="M34,18 h2 a7.5,7.5 0 0 1 0,15 h-4"
+                                                  Stroke="#2F6FDB"
+                                                  StrokeThickness="5"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round"/>
+                                            <!-- Body -->
+                                            <Path Canvas.Left="-2.5" Canvas.Top="-5.5"
+                                                  Data="M2.5,12 v19 c0,7.5 7,12 16,12 s16,-4.5 16,-12 V12 z"
+                                                  Fill="#2F6FDB"/>
+                                            <!-- Rim and coffee -->
+                                            <Ellipse Canvas.Left="0" Canvas.Top="0" Width="32" Height="13" Fill="#A9C6F5"/>
+                                            <Ellipse Canvas.Left="2" Canvas.Top="1.9" Width="28" Height="9.8" Fill="#102A63"/>
+                                        </Canvas>
+                                    </Viewbox>
                                     <TextBlock Text="Breaksy"
                                                FontFamily="{StaticResource DisplayFont}"
                                                FontSize="21"

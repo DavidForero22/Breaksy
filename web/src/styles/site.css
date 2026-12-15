@@ -25,12 +25,15 @@ main { display: block; outline: none; }
   transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 .btn:active { transform: scale(.97); }
-.btn .ico { width: 18px; height: 18px; }
+.btn .ico { width: 18px; height: 18px; flex: none; }
+/* Fondo de los botones al pasar el ratón: el de la página, un poco más claro. */
+:root { --bg-hover: color-mix(in srgb, white 10%, var(--bg)); }
+:root[data-theme="light"] { --bg-hover: color-mix(in srgb, white 70%, var(--bg)); }
 .btn-p { background: var(--acc); color: var(--acc-ink); }
 .btn-s { background: transparent; color: var(--ink); border-color: var(--line); }
 @media (hover: hover) {
-  .btn-p:hover { background: color-mix(in srgb, var(--acc) 88%, var(--ink)); }
-  .btn-s:hover { border-color: var(--muted); }
+  .btn-p:hover { background: color-mix(in srgb, white 16%, var(--acc)); }
+  .btn-s:hover { background: var(--bg-hover); }
 }
 .btn-sm { padding: 10px 16px; font-size: 15px; }
 .btn-lg { padding: 16px 24px; font-size: 17px; }
@@ -38,10 +41,10 @@ main { display: block; outline: none; }
 .icon-btn {
   appearance: none; cursor: pointer; width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line);
   background: transparent; color: var(--ink); display: grid; place-items: center;
-  transition: transform 160ms var(--ease-out), border-color 200ms ease;
+  transition: transform 160ms var(--ease-out), border-color 200ms ease, color 200ms ease, background-color 200ms ease;
 }
 .icon-btn:active { transform: scale(.95); }
-@media (hover: hover) { .icon-btn:hover { border-color: var(--muted); } }
+@media (hover: hover) { .icon-btn:hover { background: var(--bg-hover); } }
 .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ── Cabecera ───────────────────────────────────────────────────────── */
@@ -65,7 +68,8 @@ main { display: block; outline: none; }
 .lang { position: relative; }
 /* Un solo círculo, detrás de las dos letras, que se desliza al idioma elegido.
    --dot es su diámetro: el alto menos el borde y el margen interior. */
-.lang-switch { --dot: 34px; position: relative; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.lang-switch { --dot: 34px; position: relative; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; transition: background-color 200ms ease; }
+@media (hover: hover) { .lang-switch:hover { background: var(--bg-hover); } }
 .lang-switch::before {
   content: ""; position: absolute; top: 3px; left: 3px; width: var(--dot); height: var(--dot);
   border-radius: 50%; background: var(--ink); transition: transform 320ms var(--ease-io);
@@ -181,6 +185,9 @@ main { display: block; outline: none; }
 .hero-copy { max-width: 820px; margin-inline: auto; text-align: center; }
 .hero-copy .lead { margin: 24px auto 0; color: color-mix(in srgb, var(--ink) 80%, var(--far1)); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+/* Sobre el paisaje del hero el botón secundario no puede ser transparente: se perdía con las montañas. */
+.hero-actions .btn-s { background: var(--bg); border-color: color-mix(in srgb, var(--ink) 28%, var(--bg)); }
+@media (hover: hover) { .hero-actions .btn-s:hover { background: var(--bg-hover); } }
 .hero-meta { margin-top: 16px; font-size: 14px; color: color-mix(in srgb, var(--ink) 68%, var(--far1)); }
 
 @media (max-width: 899px) {
@@ -386,7 +393,7 @@ sup.fn button {
 }
 .sheet-cap { font: 400 20px/1 var(--hand); color: var(--muted); margin-bottom: 14px; }
 .sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-@media (min-width: 560px) { .sheet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 560px) { .sheet-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .tile {
   appearance: none; position: relative; cursor: pointer; display: grid; gap: 10px; justify-items: center;
   padding: 18px 14px 14px; background: transparent; color: var(--muted); font: 500 13px/1.2 var(--body); text-align: center;
@@ -442,15 +449,18 @@ sup.fn button {
 
 /* ── Pie ────────────────────────────────────────────────────────────── */
 .site-footer { margin-top: clamp(80px, 10vw, 140px); padding-bottom: 40px; }
-.footer-grid { display: grid; gap: 32px; padding-top: 44px; }
-.footer-grid p { margin-top: 14px; font-size: 15px; max-width: 36ch; }
-.footer-links { list-style: none; display: grid; gap: 10px; font-size: 15px; align-content: start; }
-.footer-links a { color: var(--ink); text-decoration: none; }
-@media (hover: hover) { .footer-links a:hover { color: var(--acc-text); } }
-@media (min-width: 900px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
-.footer-note { font-size: 13px; margin-top: 44px; max-width: calc(80ch + 2 * var(--gutter)); margin-inline: 0; }
+.footer-bottom { display: flex; flex-direction: column; gap: 28px; padding-top: 44px; }
+.footer-legal { max-width: 80ch; }
+.footer-note { font-size: 13px; }
 .footer-note + .footer-note { margin-top: 10px; }
-@media (min-width: 1328px) { .footer-note { margin-inline: auto; max-width: calc(var(--max) + 2 * var(--gutter)); } }
+.footer-me { display: flex; align-items: center; gap: 14px; font-size: 15px; }
+.footer-gh { display: inline-flex; color: var(--ink); }
+.footer-gh svg { width: 28px; height: 28px; fill: currentColor; }
+@media (hover: hover) { .footer-gh:hover { color: var(--acc-text); } }
+@media (min-width: 900px) {
+  .footer-bottom { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 48px; }
+  .footer-me { order: 2; flex-shrink: 0; }
+}
 
 /* ── Páginas interiores ─────────────────────────────────────────────── */
 .page-hero { padding-top: clamp(32px, 5vw, 64px); }
@@ -615,3 +625,21 @@ dl > div { display: grid; gap: 2px 20px; }
   ::view-transition-new(.page-in) { animation-duration: 250ms !important; animation-delay: 120ms !important; }
 }
 .closing-actions { justify-content: flex-start; }
+
+
+
+
+/* CLASES PROPIAS */
+.paragraph {
+  color: var(--muted);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.paragraph h3 {
+  padding-bottom: 0.3rem;
+}
+
+.paragraph p:not(:last-child) {
+  padding-bottom: 0.9rem;
+}

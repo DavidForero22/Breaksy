@@ -25,13 +25,13 @@ export type CharSet = "gato";
 
 /** Nombre de cada estado tal y como lo ve quien usa la aplicación. */
 export const STATE_LABEL: Record<AppState, string> = {
-  idle: "Trabajando",
-  awaken: "Despierta",
+  idle: "Inactivo",
+  awaken: "Trabajando",
   paused: "En pausa",
   warning: "Aviso",
   serious_warning: "Aviso serio",
   blocked_1: "Bloqueo",
-  blocked_2: "Bloqueo largo",
+  blocked_2: "Bloqueo serio",
   sleeping: "Descansando",
   waiting: "Esperando tu clic",
   disabled: "Desactivado",

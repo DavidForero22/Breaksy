@@ -18,6 +18,15 @@ img, svg { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
 a { color: var(--acc-text); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 @media (hover: hover) { a:hover { text-decoration-thickness: 2px; } }
+/* Enlaces dentro del texto: al pasar el ratón se aclaran. */
+:root { --link-lift: 45%; }
+:root[data-theme="light"] { --link-lift: 22%; }
+:is(p, dd, .md, .ticks li, .refs li) a:not(.btn), .footer-me a:not(.footer-gh) { transition: color 160ms ease; }
+@media (hover: hover) {
+  :is(p, dd, .md, .ticks li, .refs li) a:not(.btn):hover, .footer-me a:not(.footer-gh):hover {
+    color: color-mix(in srgb, white var(--link-lift), var(--acc-text));
+  }
+}
 ::selection { background: var(--acc); color: var(--acc-ink); }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
 

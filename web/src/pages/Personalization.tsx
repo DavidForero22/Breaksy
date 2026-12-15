@@ -16,9 +16,9 @@ export function Personalization() {
     <>
       <section className="page-hero" aria-labelledby="pe-title">
         <div className="wrap">
-          <h1 id="pe-title">En tu ventana,<br /><span className="muted">quien tú quieras.</span></h1>
+          <h1 id="pe-title">Completamente<br /><span className="muted">personalizable.</span></h1>
           <p className="lead">
-            Cada estado de Breaksy lleva la imagen y el sonido que elijas. Prueba aquí con un personaje de ejemplo.
+            Aparte de los tiempos, puedes modificar todas las imágenes y sonidos en la configuración del programa.
           </p>
         </div>
       </section>
@@ -36,13 +36,13 @@ export function Personalization() {
           <div className="section-head">
             <h2 id="editor-title">Cómo se hace en la aplicación</h2>
             <p className="muted">
-              Todo se cambia desde Configuración, sin tocar archivos, o copiándolos en una carpeta si lo prefieres.
+              Todo se cambia desde Configuración, sin tocar archivos ni carpetas.
             </p>
           </div>
           <EditorShowcase>
             <img
-              src={editorShot} width={919} height={558} loading="lazy"
-              alt="Configuración de Breaksy, apartado Personalización: las pestañas Paquetes de personaje y Editor de personaje, un selector de estado, los botones Imagen y Sonido y un recuadro para elegir o arrastrar un archivo."
+              src={editorShot} width={906} height={558} loading="lazy"
+              alt="Configuración de Breaksy, apartado Personalización, pestaña Editor de personaje: una fila con los estados, los botones Imagen y Sonido, tres imágenes ya añadidas y un recuadro para elegir o arrastrar otro archivo."
             />
           </EditorShowcase>
         </div>

@@ -3,7 +3,6 @@
 // Additional term under GPL section 7(b): see NOTICE.
 
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { Chapter, PageIndex, pad, useActiveSection, type Section } from "../components/Chapters";
 import { Cite } from "../components/Cite";
 import { Icon, type IconName } from "../components/Icon";
@@ -60,7 +59,6 @@ const SECTIONS: Section[] = [
   { id: "molestias", title: "Cuatro molestias distintas", short: "Cuatro molestias" },
   { id: "regla", title: "La regla 20-20-20", short: "La regla 20-20-20" },
   { id: "estudios", title: "Lo que dicen los estudios", short: "Los estudios" },
-  { id: "breaksy", title: "Dónde encaja Breaksy", short: "Dónde encaja Breaksy" },
   { id: "referencias", title: "Referencias", short: "Referencias" },
 ];
 
@@ -74,8 +72,7 @@ export function Research() {
         <div className="wrap">
           <h1 id="inv-title">Investigación.</h1>
           <p className="lead">
-            La vista, el cuerpo y las pausas delante de una pantalla. Toca cualquier número para ver de dónde
-            sale cada dato.
+            El estudio realizado para defender la propuesta de Breaksy. Incluye referencias a los informes.
           </p>
         </div>
       </section>
@@ -90,8 +87,8 @@ export function Research() {
           <Chapter
             {...chapter(0)}
             intro={<>Se suelen meter en el mismo saco, pero tienen causas distintas y no se alivian igual. Las dos
-              primeras son fatiga visual digital: molesta pero sin daño permanente para la vista<Cite k="aao" />,
-              y muy frecuente<Cite k="liu" />.</>}
+              primeras son fatiga visual digital: molesta pero no deja daño permanente a la vista<Cite k="aao" />,
+              y es muy común hoy en día<Cite k="liu" />.</>}
           >
             <div className="problems">
               {PROBLEMS.map((p) => (
@@ -147,33 +144,7 @@ export function Research() {
             </div>
           </Chapter>
 
-          <Chapter {...chapter(3)} intro="Breaksy es un recordatorio que insiste. No es un tratamiento.">
-            <dl className="facts">
-              <div>
-                <dt>Por qué 40 segundos</dt>
-                <dd>Breaksy se inspira en la regla 20-20-20, pero da 40 segundos de descanso porque los primeros se van en apartar la vista y buscar un punto lejano.</dd>
-              </div>
-              <div>
-                <dt>Tus tiempos</dt>
-                <dd>Trabajo, aviso y descanso se cambian en Configuración → Aplicación. Si lo tuyo son pausas más frecuentes o más largas, ajústalo.</dd>
-              </div>
-              <div>
-                <dt>Para el cuello y la silla</dt>
-                <dd>Alarga el descanso y úsalo para levantarte y moverte un poco.</dd>
-              </div>
-              <div>
-                <dt>Cuánto insiste</dt>
-                <dd>Elige entre Ligero (solo avisos), Intermedio (bloquea el teclado) y Estricto. El ratón nunca se bloquea. <Link to="/#como-funciona">Ver el ciclo completo</Link>.</dd>
-              </div>
-            </dl>
-            <p className="disclaimer">
-              Esta página es divulgativa y no es consejo médico. Si las molestias son frecuentes, no se van al
-              descansar o notas los ojos rojos, borrosos o doloridos de forma continua, consulta con un
-              óptico-optometrista u oftalmólogo.
-            </p>
-          </Chapter>
-
-          <Chapter {...chapter(4)}>
+          <Chapter {...chapter(3)}>
             <ol className="refs">
               {REF_ORDER.map((k) => (
                 <li key={k} id={`ref-${k}`}>

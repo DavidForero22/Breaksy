@@ -14,6 +14,8 @@ export const links = {
   installer: `${repo}/releases/latest/download/Breaksy-win-Setup.zip`,
   portable: `${repo}/releases/latest/download/Breaksy-win-Portable.zip`,
   dotnet: "https://dotnet.microsoft.com/download/dotnet/10.0",
+  profile: "https://github.com/DavidForero22",
+  portfolio: "https://davidforero.dev/",
 };
 
 // Rutas de la propia web: se abren en la misma pestaña.

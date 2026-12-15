@@ -129,7 +129,7 @@ export function SiteHeader() {
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
             <Icon name={theme === "dark" ? "sun" : "moon"} />
           </button>
-          <Link to="/descargas" className="btn btn-p btn-sm">Descargar</Link>
+          <Link to="/descargas" className="btn btn-p btn-sm"><Icon name="download" />Descargar</Link>
           <button
             type="button"
             className="icon-btn menu-btn"

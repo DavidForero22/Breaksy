@@ -11,9 +11,9 @@ import { useReducedMotion } from "../lib/useReducedMotion";
 // al anterior, y eso es lo que se ve: la línea ámbar se rellena y las piezas se acumulan.
 
 const LEVELS = [
-  { name: "Ligero", sub: "Un diálogo y un sonido. Nunca bloquea.", text: "Te avisa y suena, pero nunca bloquea.", kbd: "Teclado libre" },
-  { name: "Intermedio", std: true, sub: "Suma el bloqueo del teclado. El ratón sigue libre.", text: "El de serie. Bloquea el teclado en los bloqueos y durante el descanso.", kbd: "Teclado bloqueado · el ratón sigue libre" },
-  { name: "Estricto", sub: "Suma un cartel grande en el centro de la pantalla.", text: "Como el intermedio y, además, un aviso grande en el centro de la pantalla.", kbd: "Teclado bloqueado y aviso central · el ratón sigue libre" },
+  { name: "Ligero", sub: "Un aviso, nada más.", text: "Te avisa de que se acabó el tiempo, pero te permite seguir trabajando.", kbd: "Teclado libre" },
+  { name: "Intermedio", std: true, sub: "Suma el bloqueo del teclado.", text: "El de serie. Bloquea el teclado para impedir que continúes trabajando.", kbd: "Teclado bloqueado · el ratón sigue libre" },
+  { name: "Estricto", sub: "Suma una ventana en el centro de la pantalla.", text: "Te avisa, te anula el teclado y te pone una ventana de aviso que no puedes cerrar. La opción más estricta.", kbd: "Teclado bloqueado y aviso central · el ratón sigue libre" },
 ] as const;
 
 /* ── Glifos ─────────────────────────────────────────────────────────── */
@@ -131,7 +131,7 @@ export function Levels() {
   return (
     <div className="levels" data-level={level} ref={root}>
       <div className="levels-side">
-        <h3>Tú decides cuánto insiste</h3>
+        <h3>Tú decides cómo te detiene</h3>
         <ol className="lv-steps">
           {LEVELS.map((l, i) => (
             <li key={l.name} className={`${i <= level ? "on" : ""} ${i < level ? "link" : ""}`}>

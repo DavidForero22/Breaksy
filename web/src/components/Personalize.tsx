@@ -7,12 +7,14 @@ import { Character } from "./Character";
 import { STATE_LABEL, type AppState } from "../lib/characters";
 
 // Los primeros dibujos de la aplicación, antes del gato. Se leen del repositorio.
+import bocetoIdle from "../../../assets/character/fallback/idle.png";
 import bocetoAwaken from "../../../assets/character/fallback/awaken.png";
 import bocetoWarning from "../../../assets/character/fallback/warning.png";
 import bocetoSerious from "../../../assets/character/fallback/serious_warning.png";
-import bocetoBlocked from "../../../assets/character/fallback/blocked_2.png";
+import bocetoBlocked1 from "../../../assets/character/fallback/blocked_1.png";
+import bocetoBlocked2 from "../../../assets/character/fallback/blocked_2.png";
 import bocetoSleeping from "../../../assets/character/fallback/sleeping.png";
-import bocetoWaiting from "../../../assets/character/fallback/idle.png";
+import bocetoWaiting from "../../../assets/character/fallback/waiting.png";
 import bocetoPaused from "../../../assets/character/fallback/paused.png";
 import bocetoDisabled from "../../../assets/character/fallback/disabled.png";
 
@@ -22,25 +24,30 @@ const PACKS: { id: Pack; name: string }[] = [
   { id: "boceto", name: "Boceto" },
 ];
 
-// Los estados de la hoja, en el orden en que se viven.
-const SHEET: AppState[] = ["idle", "warning", "serious_warning", "blocked_1", "sleeping", "waiting", "paused", "disabled"];
+// Los 10 estados de la aplicación, en el orden en que se viven.
+const SHEET: AppState[] = ["idle", "awaken", "warning", "serious_warning", "blocked_1", "blocked_2", "sleeping", "waiting", "paused", "disabled"];
 
-const BOCETO: Partial<Record<AppState, string>> = {
-  idle: bocetoAwaken,
+// Cada estado con su propio dibujo del boceto (assets/character/fallback/<estado>.png).
+const BOCETO: Record<AppState, string> = {
+  idle: bocetoIdle,
+  awaken: bocetoAwaken,
   warning: bocetoWarning,
   serious_warning: bocetoSerious,
-  blocked_1: bocetoBlocked,
+  blocked_1: bocetoBlocked1,
+  blocked_2: bocetoBlocked2,
   sleeping: bocetoSleeping,
   waiting: bocetoWaiting,
   paused: bocetoPaused,
   disabled: bocetoDisabled,
 };
 
-const WHEN: Partial<Record<AppState, string>> = {
-  idle: "Mientras corre el tiempo de trabajo. Es la que más vas a ver.",
+const WHEN: Record<AppState, string> = {
+  idle: "Inicio de la aplicación, espera tu clic para iniciar el flujo.",
+  awaken: "Mientras corre el tiempo de trabajo.",
   warning: "El minuto de aviso antes del primer bloqueo.",
   serious_warning: "El último minuto de aviso, tras los 5 minutos extra.",
-  blocked_1: "El primer bloqueo del teclado.",
+  blocked_1: "El primer bloqueo: puedes descansar o pedir 5 minutos más.",
+  blocked_2: "El bloqueo definitivo, tras los 5 minutos extra: solo queda descansar.",
   sleeping: "Durante el descanso.",
   waiting: "Al terminar el descanso, mientras espera a que vuelvas.",
   paused: "Cuando pausas el tiempo.",
@@ -49,18 +56,17 @@ const WHEN: Partial<Record<AppState, string>> = {
 
 export function Personalize() {
   const [pack, setPack] = useState<Pack>("gato");
-  const [state, setState] = useState<AppState>("idle");
+  const [state, setState] = useState<AppState>("awaken");
 
-  const shownImage = (s: AppState) => (pack === "boceto" ? BOCETO[s] ?? null : null);
+  const shownImage = (s: AppState) => (pack === "boceto" ? BOCETO[s] : null);
 
   return (
     <div className="model">
       <div className="packs">
         <div className="packs-text">
-          <h3>Viene con dos paquetes</h3>
+          <h3>Paquetes de serie</h3>
           <p>
-            Gato y Boceto, cada uno con sus imágenes. Pero nada es fijo: puedes cambiar
-            cualquier imagen y cualquier sonido por los tuyos.
+            El programa viene con dos paquetes de personajes ya instalados: el boceto que usaba para el desarrollo inicial y un lindo gatito.
           </p>
         </div>
         <div className="pack-list" role="group" aria-label="Paquete de ejemplo">
@@ -92,7 +98,6 @@ export function Personalize() {
           </div>
           <h3>{STATE_LABEL[state]}</h3>
           <p>{WHEN[state]}</p>
-          <p className="sheet-hint">Si dejas un estado vacío, Breaksy usa su imagen original.</p>
         </aside>
       </div>
     </div>
