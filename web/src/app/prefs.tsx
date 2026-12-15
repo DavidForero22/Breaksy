@@ -2,14 +2,15 @@
 // Copyright (C) 2026 DavidForero22
 // Additional term under GPL section 7(b): see NOTICE.
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import type { Lang } from "../content/docs";
 import { storage } from "../lib/storage";
 
 // El diseño B nace oscuro (una ventana al atardecer). El claro es opcional.
 export type Theme = "dark" | "light";
 
-interface Prefs { theme: Theme; toggleTheme: () => void }
+interface Prefs { theme: Theme; toggleTheme: () => void; lang: Lang; setLang: (lang: Lang) => void }
 
 const PrefsContext = createContext<Prefs | null>(null);
 
@@ -17,6 +18,13 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => (storage.get("breaksy.theme") === "light" ? "light" : "dark"));
 
   const fade = useRef<ViewTransition | null>(null);
+
+  // El idioma elegido. De momento solo la documentación está traducida.
+  const [lang, setLangState] = useState<Lang>(() => (storage.get("breaksy.lang") === "en" ? "en" : "es"));
+  const setLang = useCallback((next: Lang) => {
+    storage.set("breaksy.lang", next);
+    setLangState(next);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -42,7 +50,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
       if (fade.current === transition) root.classList.remove("theme-fade");
     });
   };
-  return <PrefsContext.Provider value={{ theme, toggleTheme }}>{children}</PrefsContext.Provider>;
+  return <PrefsContext.Provider value={{ theme, toggleTheme, lang, setLang }}>{children}</PrefsContext.Provider>;
 }
 
 export function usePrefs(): Prefs {

@@ -33,7 +33,7 @@ export function Home() {
         <WindowFrame />
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <h1 id="hero-title">Mira algo lejano.<br /><span className="muted">Luego vuelve.</span></h1>
+            <h1 id="hero-title">Cuida tu vista.<br /><span className="muted">Luego vuelve.</span></h1>
             <p className="lead">
               Breaksy vive en una esquina de tu pantalla de Windows. Cada 20 minutos te pide 40 segundos
               mirando lejos, y si no le haces caso, insiste.

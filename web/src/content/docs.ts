@@ -21,14 +21,12 @@ export const UI = {
   es: {
     docs: "Documentación", use: "Usar Breaksy", dev: "Desarrollar", onPage: "En esta página",
     allDocs: "Documentos", search: "Buscar", searchAll: "Buscar en toda la documentación…",
-    noHits: "Sin resultados.", prev: "Anterior", next: "Siguiente", language: "Idioma de la documentación",
-    diagram: "Diagrama",
+    noHits: "Sin resultados.", prev: "Anterior", next: "Siguiente", diagram: "Diagrama",
   },
   en: {
     docs: "Documentation", use: "Using Breaksy", dev: "Developing", onPage: "On this page",
     allDocs: "Documents", search: "Search", searchAll: "Search all documentation…",
-    noHits: "No results.", prev: "Previous", next: "Next", language: "Documentation language",
-    diagram: "Diagram",
+    noHits: "No results.", prev: "Previous", next: "Next", diagram: "Diagram",
   },
 } as const;
 

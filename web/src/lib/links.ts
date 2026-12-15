@@ -19,9 +19,9 @@ export const links = {
 // Rutas de la propia web: se abren en la misma pestaña.
 export const docsLinks = {
   index: "/docs",
-  userGuide: "/docs/es/user-guide",
-  customization: "/docs/es/customization-guide",
-  levels: "/docs/es/interruption-levels",
-  localDev: "/docs/es/local-development",
-  architecture: "/docs/es/architecture",
+  userGuide: "/docs/user-guide",
+  customization: "/docs/customization-guide",
+  levels: "/docs/interruption-levels",
+  localDev: "/docs/local-development",
+  architecture: "/docs/architecture",
 };

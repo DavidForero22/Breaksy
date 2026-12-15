@@ -6,11 +6,9 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { usePrefs } from "../app/prefs";
 import { DocsSearch } from "../components/DocsSearch";
-import { DOC_IDS, getDoc, GROUPS, isLang, LANGS, UI, type Lang } from "../content/docs";
-import { storage } from "../lib/storage";
+import { DOC_IDS, getDoc, GROUPS, isLang, UI, type Lang } from "../content/docs";
 import { useTitle } from "../lib/useTitle";
 import { NotFound } from "./NotFound";
-import "../styles/docs.css";
 
 export default function Docs() {
   const { lang, slug } = useParams();
@@ -90,7 +88,7 @@ function DocPage({ lang, id }: { lang: Lang; id: string }) {
   const t = UI[lang];
   const doc = getDoc(lang, id);
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, state } = useLocation();
   const article = useRef<HTMLDivElement>(null);
   const toc = useRef<HTMLElement>(null);
   const [panel, setPanel] = useState<"docs" | "toc" | null>(null);
@@ -100,12 +98,21 @@ function DocPage({ lang, id }: { lang: Lang; id: string }) {
   const body = useMemo(() => ({ __html: doc.html }), [doc]);
   useTitle(`${doc.title} · ${t.docs} · Breaksy`);
   useDiagrams(article, doc.html, t.diagram);
+  const { setLang } = usePrefs();
 
-  useEffect(() => { storage.set("breaksy.docsLang", lang); }, [lang]);
+  // La dirección manda: un enlace a otro idioma cambia también el elegido.
+  useEffect(() => setLang(lang), [lang, setLang]);
 
   // La página llega en un archivo aparte: al cargar, el ancla aún no existía.
   useEffect(() => {
     if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Al cambiar de idioma desde la cabecera llega el número del apartado que se
+  // estaba leyendo: los dos idiomas tienen la misma estructura.
+  useEffect(() => {
+    const section = doc.sections[(state as { section?: number } | null)?.section ?? -1];
+    if (section && !hash) navigate(`#${section.id}`, { replace: true });
   }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => setPanel(null), [pathname, hash]);
@@ -134,12 +141,6 @@ function DocPage({ lang, id }: { lang: Lang; id: string }) {
     navigate(href);
   };
 
-  // Al cambiar de idioma se conserva el apartado: los dos tienen la misma estructura.
-  const translated = (other: Lang) => {
-    const section = window.scrollY > 0 || hash ? getDoc(other, id).sections[active] : undefined;
-    return `/docs/${other}/${id}${section ? `#${section.id}` : ""}`;
-  };
-
   const index = DOC_IDS.indexOf(id);
   const group = GROUPS.find((g) => (g.docs as readonly string[]).includes(id))!;
   const prev = DOC_IDS[index - 1];
@@ -158,22 +159,6 @@ function DocPage({ lang, id }: { lang: Lang; id: string }) {
       <div className={`docs-side${panel === "docs" ? " is-open" : ""}`}>
         <div className="docs-tools">
           <DocsSearch lang={lang} />
-          <div className="docs-lang" role="group" aria-label={t.language}>
-            {LANGS.map((l) => (
-              <Link
-                key={l}
-                to={`/docs/${l}/${id}`}
-                lang={l}
-                aria-current={l === lang ? "true" : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (l !== lang) navigate(translated(l));
-                }}
-              >
-                {l.toUpperCase()}
-              </Link>
-            ))}
-          </div>
         </div>
         <nav aria-label={t.allDocs}>
           {GROUPS.map((g) => (
