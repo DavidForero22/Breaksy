@@ -19,12 +19,14 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 
   const fade = useRef<ViewTransition | null>(null);
 
-  // El idioma elegido. De momento solo la documentación está traducida.
+  // El idioma elegido: lo usan todas las páginas y la documentación.
   const [lang, setLangState] = useState<Lang>(() => (storage.get("breaksy.lang") === "en" ? "en" : "es"));
   const setLang = useCallback((next: Lang) => {
     storage.set("breaksy.lang", next);
     setLangState(next);
   }, []);
+
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

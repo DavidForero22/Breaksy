@@ -3,6 +3,7 @@
 // Additional term under GPL section 7(b): see NOTICE.
 
 import raw from "../../../version.json";
+import type { Lang } from "../content/docs";
 
 type Changes = string[] | Partial<Record<"es" | "en", string[]>>;
 interface RawVersion { version: number | string; date: string; changes: Changes }
@@ -15,25 +16,24 @@ function parseDate(s: string): Date {
   return new Date(y, m - 1, d);
 }
 
-// La web B solo está en español.
-function pickChanges(c: Changes): string[] {
+function pickChanges(c: Changes, lang: Lang): string[] {
   if (Array.isArray(c)) return c;
-  return c.es ?? c.en ?? [];
+  return c[lang] ?? c.es ?? c.en ?? [];
 }
 
-export function getVersions(): Version[] {
+export function getVersions(lang: Lang = "es"): Version[] {
   return (raw as RawVersion[])
     .map((v) => ({
       version: typeof v.version === "number" ? v.version.toFixed(1) : String(v.version),
       date: parseDate(v.date),
-      changes: pickChanges(v.changes),
+      changes: pickChanges(v.changes, lang),
     }))
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
-export function latestVersion(): Version {
-  return getVersions()[0];
+export function latestVersion(lang: Lang = "es"): Version {
+  return getVersions(lang)[0];
 }
 
-export const formatDate = (d: Date) =>
-  d.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+export const formatDate = (d: Date, lang: Lang = "es") =>
+  d.toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });

@@ -122,3 +122,99 @@ export const REFS = {
 export type RefKey = keyof typeof REFS;
 export const REF_ORDER = Object.keys(REFS) as RefKey[];
 export const refNumber = (k: RefKey) => REF_ORDER.indexOf(k) + 1;
+
+/** Los mismos textos en inglés. La URL es la misma en los dos idiomas. */
+type RefText = Pick<Ref, "short" | "full" | "design" | "result">;
+
+const REFS_EN: Record<RefKey, RefText> = {
+  aao: {
+    short: "American Academy of Ophthalmology",
+    full: "American Academy of Ophthalmology. Computers, Digital Devices, and Eye Strain. Accessed December 13, 2026.",
+    design: "Public-information page from a medical society",
+    result: "Eye strain from screens does not cause permanent damage. We tend to blink about 15 times per minute, and only about 5–7 when facing a screen.",
+  },
+  liu: {
+    short: "Liu et al., 2026",
+    full: "Liu, Z., He, Q., Liu, Y., Wei, R. & Yang, H. (2026). Global Prevalence and Risk Factors of Digital Eye Strain: A Systematic Review and Meta-Analysis. Ophthalmic and Physiological Optics.",
+    design: "Systematic review and meta-analysis · studies published up to July 2026",
+    result: "Estimates a global prevalence of digital eye strain of 63%. Long hours on screens, poor lighting and not following the 20-20-20 rule were associated with having it.",
+  },
+  argiles: {
+    short: "Argilés et al., 2015",
+    full: "Argilés, M., Cardona, G., Pérez-Cabré, E. & Rodríguez, M. (2015). Blink rate and incomplete blinks in six different controlled hard-copy and electronic reading conditions. Investigative Ophthalmology & Visual Science, 56(11), 6679–6685.",
+    design: "Experimental study · 50 people without dry eye · 6-minute readings",
+    result: "People blinked less when reading than when looking at a landscape, on paper and on screen alike. Incomplete blinks increased only on screen.",
+  },
+  portello: {
+    short: "Portello et al., 2013",
+    full: "Portello, J. K., Rosenfield, M. & Chu, C. A. (2013). Blink rate, incomplete blinks and computer vision syndrome. Optometry and Vision Science, 90(5), 482–487.",
+    design: "Experimental study · 21 people · 15 minutes of reading on screen",
+    result: "On average, 16% of blinks were incomplete, and the more there were, the more symptoms. Blinking more often by following a beep did not change symptoms.",
+  },
+  sheppard: {
+    short: "Sheppard & Wolffsohn, 2018",
+    full: "Sheppard, A. L. & Wolffsohn, J. S. (2018). Digital eye strain: prevalence, measurement and amelioration. BMJ Open Ophthalmology, 3(1), e000146.",
+    design: "Review",
+    result: "Distinguishes two families of symptoms: those of focusing and two-eyed vision, and those of dry eye. They are usually temporary, although they can be frequent and persistent.",
+  },
+  rijal: {
+    short: "Rijal et al., 2026",
+    full: "Rijal, R., Lin, J.-J., Adhitya, I. P. G. S. & Chai, H.-M. (2026). Computer use duration and body mass index as risk factors for arm, neck, and shoulder complaints among regular computer-using workers: A systematic review and meta-analysis. Work.",
+    design: "Systematic review and meta-analysis of follow-up studies",
+    result: "Using a computer or mouse more than 4 hours a day is associated with a 25% higher risk of arm, neck and shoulder complaints.",
+  },
+  pucker: {
+    short: "Pucker et al., 2024",
+    full: "Pucker, A. D., Kerr, A. M., Sanderson, J. & Lievens, C. (2024). Digital Eye Strain: Updated Perspectives. Clinical Optometry, 16, 233–246.",
+    design: "Review",
+    result: "Lists neck and shoulder pain among the symptoms, and breaks during close work among the best-studied remedies. Notes that Jeffrey Anshel proposed the 20-20-20 rule in the late nineties as an easy way to remember breaks.",
+  },
+  who: {
+    short: "Bull et al., 2020",
+    full: "Bull, F. C. et al. (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine, 54(24), 1451–1462.",
+    design: "World Health Organization guideline",
+    result: "From age 5 it recommends limiting sedentary time. In adults, replacing it with activity of any intensity, including light, brings benefits.",
+  },
+  shrestha: {
+    short: "Shrestha et al., 2018",
+    full: "Shrestha, N. et al. (2018). Workplace interventions for reducing sitting at work. Cochrane Database of Systematic Reviews, (12), CD010912.",
+    design: "Cochrane systematic review · this finding comes from a single study, with low-quality evidence",
+    result: "Breaks of 1–2 minutes every half hour cut sitting time by about 40 minutes a day, compared with two 15-minute breaks.",
+  },
+  leppe: {
+    short: "Leppe-Zamora et al., 2025",
+    full: "Leppe-Zamora, J. et al. (2025). The effect of computer prompt in breaks of sedentary behaviour among office workers: a systematic review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity, 22(1), 75.",
+    design: "Systematic review and meta-analysis · 18 studies, 1,164 office workers",
+    result: "Computer prompts, alone or with other measures, cut sitting time by about 12 minutes per workday and added about 1,000 steps.",
+  },
+  talens: {
+    short: "Talens-Estarelles et al., 2023",
+    full: "Talens-Estarelles, C., Cerviño, A., García-Lázaro, S., Fogelton, A., Sheppard, A. & Wolffsohn, J. S. (2023). The effects of breaks on digital eye strain, dry eye and binocular vision: Testing the 20-20-20 rule. Contact Lens and Anterior Eye, 46(2), 101744.",
+    design: "29 users with symptoms · before and after 2 weeks of reminders, no control group",
+    result: "Eye strain and dry eye symptoms went down and focusing flexibility improved. One week after the reminders stopped, the symptoms had returned; the surface of the eye did not change.",
+  },
+  vishal: {
+    short: "Vishal et al., 2026",
+    full: "Vishal, B., Roshni, M., Raj, K., Supriya, A. & Singh, R. (2026). Effect of the 20-20-20 rule during laptop gaming on binocular vision and dry eye parameters in healthy adults. Strabismus.",
+    design: "100 healthy adults · 40 minutes of gaming, with and without the rule",
+    result: "Those who followed the rule lost less of their ability to focus up close and to coordinate both eyes.",
+  },
+  johnson: {
+    short: "Johnson & Rosenfield, 2023",
+    full: "Johnson, S. & Rosenfield, M. (2023). 20-20-20 Rule: Are These Numbers Justified? Optometry and Vision Science, 100(1), 52–56.",
+    design: "30 young people · 40 minutes of reading on a tablet",
+    result: "Symptoms increased in every session. Breaks of 20 seconds every 5, 10 or 20 minutes did not change symptoms, speed or accuracy compared with not stopping.",
+  },
+  redondo: {
+    short: "Redondo et al., 2025",
+    full: "Redondo, B., Jiménez, R., Vera, J. & Rosenfield, M. (2025). The impact of break schedules on digital eye strain symptoms and ocular accommodation during prolonged near work. Experimental Eye Research, 258, 110463.",
+    design: "Crossover trial · 24 young adults · 40 minutes of reading with no breaks, one break, a break every 10 minutes or on demand",
+    result: "With breaks every 10 minutes or on demand there was less eye irritation and fatigue than with no breaks.",
+  },
+};
+
+/** Texto de una referencia en el idioma pedido. */
+export function refText(k: RefKey, lang: "es" | "en"): Ref {
+  const r: Ref = REFS[k];
+  return lang === "en" ? { ...r, ...REFS_EN[k] } : r;
+}

@@ -78,12 +78,6 @@ main { display: block; outline: none; }
 .lang-switch button { position: relative; width: var(--dot); height: var(--dot); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: color 320ms var(--ease-io); }
 .lang-switch button[aria-pressed="true"] { color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .lang-switch::before, .lang-switch button { transition: none; } }
-.lang-notice {
-  position: absolute; top: calc(100% + 10px); right: 0; z-index: 5; width: max-content; max-width: min(260px, 70vw);
-  padding: 12px 14px; font-size: 14px; line-height: 1.45; color: var(--ink);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
-}
-@media (max-width: 1023px) { .lang-notice { right: -52px; } }
 /* En móviles estrechos hay que apretar para que el menú no se salga. */
 @media (max-width: 400px) {
   .header-row { gap: 12px; }

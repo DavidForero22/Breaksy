@@ -5,13 +5,15 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { REFS, refNumber, type RefKey } from "../content/refs";
+import { refNumber, refText, type RefKey } from "../content/refs";
+import { useT } from "../lib/i18n";
 
 // Nota al pie: un número volado que abre una nota pequeña desde su origen.
 // Escape o un clic fuera la cierran; el foco vuelve al número.
 
 export function Cite({ k }: { k: RefKey }) {
-  const r = REFS[k];
+  const { lang, t } = useT();
+  const r = refText(k, lang);
   const n = refNumber(k);
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ left: number; top: number; ox: number } | null>(null);
@@ -52,7 +54,7 @@ export function Cite({ k }: { k: RefKey }) {
           type="button"
           aria-expanded={open}
           aria-controls={open ? id : undefined}
-          aria-label={`Nota ${n}: ${r.short}`}
+          aria-label={`${t("Nota", "Note")} ${n}: ${r.short}`}
           onClick={() => setOpen((o) => !o)}
         >{n}</button>
       </sup>
@@ -68,8 +70,8 @@ export function Cite({ k }: { k: RefKey }) {
           <p className="pop-design">{r.design}</p>
           <p>{r.result}</p>
           <p className="pop-links">
-            <a href={r.url} target="_blank" rel="noreferrer">Leer la fuente</a>
-            <Link to={`/investigacion#ref-${k}`} onClick={() => setOpen(false)}>Todas las referencias</Link>
+            <a href={r.url} target="_blank" rel="noreferrer">{t("Leer la fuente", "Read the source")}</a>
+            <Link to={`/investigacion#ref-${k}`} onClick={() => setOpen(false)}>{t("Todas las referencias", "All references")}</Link>
           </p>
         </div>,
         document.body,

@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, ViewTransition } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { useT } from "../lib/i18n";
 import { useReveal } from "../lib/reveal";
 
 // Orden del menú: decide si el cambio de página «avanza» (entra por la derecha)
@@ -39,10 +40,11 @@ function RouteEffects() {
 }
 
 export function Layout() {
+  const { t } = useT();
   const { pathname } = useLocation();
   return (
     <>
-      <a className="skip-link" href="#contenido">Saltar al contenido</a>
+      <a className="skip-link" href="#contenido">{t("Saltar al contenido", "Skip to content")}</a>
       <RouteEffects />
       <SiteHeader />
       {/* La cabecera se queda quieta; lo de debajo sale y entra al cambiar de ruta. */}

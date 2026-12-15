@@ -6,10 +6,12 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Icon } from "./Icon";
 import { usePrefs } from "../app/prefs";
+import { useT } from "../lib/i18n";
 
 export function Logo() {
+  const { t } = useT();
   return (
-    <Link to="/" className="logo" aria-label="Breaksy, inicio">
+    <Link to="/" className="logo" aria-label={t("Breaksy, inicio", "Breaksy, home")}>
       {/* La taza del icono de la app (assets/icon/icon.svg), recortada a su contorno para alinearla con el nombre */}
       <svg viewBox="2.5 5.5 43.5 37.5" aria-hidden="true">
         <path d="M34 18h2a7.5 7.5 0 0 1 0 15h-4" fill="none" stroke="#2F6FDB" strokeWidth="5" strokeLinecap="round" />
@@ -22,26 +24,17 @@ export function Logo() {
   );
 }
 
-// El selector está en toda la web, aunque de momento solo la documentación está
-// traducida: en el resto de páginas, elegir inglés lo avisa.
+// El selector está en toda la web: cambia el idioma de todas las páginas y, dentro
+// de la documentación, también el del documento que se está leyendo.
 function LanguageSwitch() {
   const { lang, setLang } = usePrefs();
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const [, urlLang, slug] = pathname.match(/^\/docs\/(es|en)\/([\w-]+)/) ?? [];
   const current = urlLang ?? lang;
-  // El aviso se guarda con la página en la que salió: al cambiar de página se va solo.
-  const [notice, setNotice] = useState<string | null>(null);
-  const showNotice = notice === pathname;
-  useEffect(() => {
-    if (!notice) return;
-    const t = window.setTimeout(() => setNotice(null), 6000);
-    return () => window.clearTimeout(t);
-  }, [notice]);
-
   const change = (next: "es" | "en") => {
     setLang(next);
-    if (!slug) { setNotice(next === "en" ? pathname : null); return; }
+    if (!slug) return;
     if (next === current) return;
     // Apartado que marca el índice, para seguir en él al cambiar de idioma.
     const toc = [...document.querySelectorAll(".docs-toc a")];
@@ -58,15 +51,13 @@ function LanguageSwitch() {
           </button>
         ))}
       </div>
-      <p className="lang-notice" role="status" lang="en" hidden={!showNotice}>
-        Only the documentation is in English for now. <Link to="/docs">Open it</Link>
-      </p>
     </div>
   );
 }
 
 export function SiteHeader() {
   const { theme, toggleTheme, lang } = usePrefs();
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
 
@@ -110,32 +101,32 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const themeLabel = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+  const themeLabel = theme === "dark" ? t("Cambiar a tema claro", "Switch to light theme") : t("Cambiar a tema oscuro", "Switch to dark theme");
 
   return (
     <header className={`site-header${over ? " is-over" : ""}${scrolled ? " is-scrolled" : ""}${settling ? " is-settling" : ""}`}>
       <div className="wrap header-row">
         <Logo />
-        <nav aria-label="Principal" className={`nav${open ? " is-open" : ""}`} id="nav">
-          <NavLink to="/" end>Inicio</NavLink>
-          <NavLink to="/personalizacion">Personalización</NavLink>
-          <NavLink to="/investigacion">Investigación</NavLink>
-          <NavLink to="/saber-mas">Saber más</NavLink>
+        <nav aria-label={t("Principal", "Main")} className={`nav${open ? " is-open" : ""}`} id="nav">
+          <NavLink to="/" end>{t("Inicio", "Home")}</NavLink>
+          <NavLink to="/personalizacion">{t("Personalización", "Customization")}</NavLink>
+          <NavLink to="/investigacion">{t("Investigación", "Research")}</NavLink>
+          <NavLink to="/saber-mas">{t("Saber más", "Learn more")}</NavLink>
           {/* Directo al documento: pasar por /docs añade una redirección que se nota. */}
-          <Link to={`/docs/${lang}/user-guide`} aria-current={pathname.startsWith("/docs") ? "page" : undefined}>Documentación</Link>
+          <Link to={`/docs/${lang}/user-guide`} aria-current={pathname.startsWith("/docs") ? "page" : undefined}>{t("Documentación", "Documentation")}</Link>
         </nav>
         <div className="header-tools">
           <LanguageSwitch />
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
             <Icon name={theme === "dark" ? "sun" : "moon"} />
           </button>
-          <Link to="/descargas" className="btn btn-p btn-sm"><Icon name="download" />Descargar</Link>
+          <Link to="/descargas" className="btn btn-p btn-sm"><Icon name="download" />{t("Descargar", "Download")}</Link>
           <button
             type="button"
             className="icon-btn menu-btn"
             aria-expanded={open}
             aria-controls="nav"
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu")}
             onClick={() => setOpen((o) => !o)}
           >
             <Icon name={open ? "close" : "menu"} />

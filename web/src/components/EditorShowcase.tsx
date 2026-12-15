@@ -3,6 +3,7 @@
 // Additional term under GPL section 7(b): see NOTICE.
 
 import type { ReactNode } from "react";
+import { useT } from "../lib/i18n";
 
 // Marco para el editor de personalización de la aplicación.
 //
@@ -17,11 +18,12 @@ import type { ReactNode } from "react";
 // (ver `.editor-slot.is-filled` en site.css).
 
 export function EditorShowcase({ children }: { children?: ReactNode }) {
+  const { t } = useT();
   if (children) return <div className="editor-slot is-filled">{children}</div>;
   return (
-    <div className="editor-slot" role="img" aria-label="Espacio reservado para el editor de la aplicación">
-      <p className="editor-slot-note">Aquí irá el editor de la aplicación</p>
-      <p className="editor-slot-sub">Una captura o un vídeo de cómo se cambian las imágenes y los sonidos.</p>
+    <div className="editor-slot" role="img" aria-label={t("Espacio reservado para el editor de la aplicación", "Placeholder for the app's editor")}>
+      <p className="editor-slot-note">{t("Aquí irá el editor de la aplicación", "The app's editor will go here")}</p>
+      <p className="editor-slot-sub">{t("Una captura o un vídeo de cómo se cambian las imágenes y los sonidos.", "A screenshot or video of how images and sounds are changed.")}</p>
     </div>
   );
 }

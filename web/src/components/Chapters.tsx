@@ -3,6 +3,7 @@
 // Additional term under GPL section 7(b): see NOTICE.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useT } from "../lib/i18n";
 
 // Capítulos de una página larga y su índice lateral.
 
@@ -29,6 +30,7 @@ export function useActiveSection(sections: readonly Section[]): number {
 
 // Índice lateral: una línea con un sol que baja al ritmo de la lectura.
 export function PageIndex({ sections, active }: { sections: readonly Section[]; active: number }) {
+  const { t } = useT();
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const [y, setY] = useState(0);
   useLayoutEffect(() => {
@@ -36,8 +38,8 @@ export function PageIndex({ sections, active }: { sections: readonly Section[]; 
     if (li) setY(li.offsetTop + li.offsetHeight / 2);
   }, [active]);
   return (
-    <nav className="rail" aria-label="En esta página">
-      <p className="rail-title">En esta página</p>
+    <nav className="rail" aria-label={t("En esta página", "On this page")}>
+      <p className="rail-title">{t("En esta página", "On this page")}</p>
       <div className="rail-track">
         <div className="rail-fill" style={{ height: y }} aria-hidden="true" />
         <ol>

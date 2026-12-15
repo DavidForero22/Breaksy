@@ -4,6 +4,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { characterInner } from "../lib/characters";
+import { useT } from "../lib/i18n";
 import { useReducedMotion } from "../lib/useReducedMotion";
 
 // «Tú decides cuánto insiste»: un escritorio dibujado al que cada nivel le suma
@@ -11,9 +12,19 @@ import { useReducedMotion } from "../lib/useReducedMotion";
 // al anterior, y eso es lo que se ve: la línea ámbar se rellena y las piezas se acumulan.
 
 const LEVELS = [
-  { name: "Ligero", sub: "Un aviso, nada más.", text: "Te avisa de que se acabó el tiempo, pero te permite seguir trabajando.", kbd: "Teclado libre" },
-  { name: "Intermedio", std: true, sub: "Suma el bloqueo del teclado.", text: "El de serie. Bloquea el teclado para impedir que continúes trabajando.", kbd: "Teclado bloqueado · el ratón sigue libre" },
-  { name: "Estricto", sub: "Suma una ventana en el centro de la pantalla.", text: "Te avisa, te anula el teclado y te pone una ventana de aviso que no puedes cerrar. La opción más estricta.", kbd: "Teclado bloqueado y aviso central · el ratón sigue libre" },
+  {
+    es: { name: "Ligero", sub: "Un aviso, nada más.", text: "Te avisa de que se acabó el tiempo, pero te permite seguir trabajando.", kbd: "Teclado libre" },
+    en: { name: "Light", sub: "A notice, nothing more.", text: "It tells you time is up, but lets you keep working.", kbd: "Keyboard free" },
+  },
+  {
+    es: { name: "Intermedio", sub: "Suma el bloqueo del teclado.", text: "El de serie. Bloquea el teclado para impedir que continúes trabajando.", kbd: "Teclado bloqueado · el ratón sigue libre" },
+    en: { name: "Intermediate", sub: "Adds the keyboard lock.", text: "The default. It locks the keyboard so you cannot keep working.", kbd: "Keyboard locked · mouse still free" },
+    std: true,
+  },
+  {
+    es: { name: "Estricto", sub: "Suma una ventana en el centro de la pantalla.", text: "Te avisa, te anula el teclado y te pone una ventana de aviso que no puedes cerrar. La opción más estricta.", kbd: "Teclado bloqueado y aviso central · el ratón sigue libre" },
+    en: { name: "Strict", sub: "Adds a window in the middle of the screen.", text: "It warns you, disables your keyboard and shows a notice window you cannot close. The strictest option.", kbd: "Keyboard locked and central notice · mouse still free" },
+  },
 ] as const;
 
 /* ── Glifos ─────────────────────────────────────────────────────────── */
@@ -75,12 +86,15 @@ function flash(el: Element | null | undefined, cls: "is-hit" | "is-nope") {
 }
 
 const CAT = characterInner("gato", "blocked_1");
-const SEED = "Casi termino el informe, solo falta";
+const SEED = { es: "Casi termino el informe, solo falta", en: "Almost done with the report, just need" };
 
 export function Levels() {
+  const { lang, t } = useT();
   const reduced = useReducedMotion();
   const [level, setLevel] = useState(reduced ? 1 : 0);
-  const [buf, setBuf] = useState(SEED);
+  // null = sin tocar: se muestra la frase de ejemplo en el idioma elegido.
+  const [typed, setTyped] = useState<string | null>(null);
+  const buf = typed ?? SEED[lang];
   const [caretX, setCaretX] = useState(114);
   const root = useRef<HTMLDivElement>(null);
   const textRef = useRef<SVGTextElement>(null);
@@ -107,8 +121,8 @@ export function Levels() {
   }, [reduced]);
 
   const measure = useCallback(() => {
-    const t = textRef.current;
-    setCaretX(112 + (t && shown ? t.getComputedTextLength() : 0) + 2);
+    const el = textRef.current;
+    setCaretX(112 + (el && shown ? el.getComputedTextLength() : 0) + 2);
   }, [shown]);
   useLayoutEffect(measure, [measure]);
   useEffect(() => { void document.fonts?.ready.then(measure); }, [measure]);
@@ -120,7 +134,7 @@ export function Levels() {
     e.preventDefault();
     const key = bs ? undefined : keyRefs.current.get(norm(e.key));
     if (level === 0) {
-      setBuf((b) => (bs ? b.slice(0, -1) : b + e.key));
+      setTyped((cur) => { const b = cur ?? SEED[lang]; return bs ? b.slice(0, -1) : b + e.key; });
       flash(key, "is-hit");
     } else {
       flash(key, "is-nope");
@@ -131,23 +145,23 @@ export function Levels() {
   return (
     <div className="levels" data-level={level} ref={root}>
       <div className="levels-side">
-        <h3>Tú decides cómo te detiene</h3>
+        <h3>{t("Tú decides cómo te detiene", "You decide how it stops you")}</h3>
         <ol className="lv-steps">
-          {LEVELS.map((l, i) => (
-            <li key={l.name} className={`${i <= level ? "on" : ""} ${i < level ? "link" : ""}`}>
+          {LEVELS.map((lv, i) => { const l = lv[lang]; return (
+            <li key={lv.es.name} className={`${i <= level ? "on" : ""} ${i < level ? "link" : ""}`}>
               <button type="button" className="lv-step" aria-pressed={level === i} onClick={() => pick(i)}>
                 <i className="lv-node" />
                 <span>
-                  <b>{l.name}{"std" in l && <span className="lv-std">de serie</span>}</b>
+                  <b>{l.name}{"std" in lv && <span className="lv-std">{t("de serie", "default")}</span>}</b>
                   <span className="lv-sub">{l.sub}</span>
                 </span>
                 <svg className="lv-gl" viewBox="0 0 24 24" aria-hidden="true">{GLYPHS[i]}</svg>
               </button>
             </li>
-          ))}
+          ); })}
         </ol>
         <p className="levels-out" aria-live="polite">
-          {LEVELS[level].text} <span className="muted">{LEVELS[level].kbd}.</span>
+          {LEVELS[level][lang].text} <span className="muted">{LEVELS[level][lang].kbd}.</span>
         </p>
       </div>
 
@@ -155,7 +169,7 @@ export function Levels() {
         className="lv-fig"
         tabIndex={0}
         role="group"
-        aria-label="Escritorio de muestra. Con el foco aquí puedes teclear para probar el bloqueo."
+        aria-label={t("Escritorio de muestra. Con el foco aquí puedes teclear para probar el bloqueo.", "Sample desktop. With focus here you can type to try the lock.")}
         onKeyDown={onKeyDown}
       >
         <svg className="lv-scene" viewBox="0 0 640 490" aria-hidden="true">
@@ -174,7 +188,7 @@ export function Levels() {
           <rect className="lv-bar" x="112" y="94" width="286" height="8" rx="4" />
           <rect className="lv-bar" x="112" y="112" width="344" height="8" rx="4" />
           <rect className="lv-bar" x="112" y="130" width="198" height="8" rx="4" />
-          {buf ? null : <text className="lv-ph" x="112" y="176">Haz clic y teclea…</text>}
+          {buf ? null : <text className="lv-ph" x="112" y="176">{t("Haz clic y teclea…", "Click and type…")}</text>}
           <text className="lv-typed" x="112" y="176" ref={textRef}>{shown}</text>
           <rect className="lv-caret" x={caretX} y="162" width="2" height="19" />
 
@@ -184,7 +198,7 @@ export function Levels() {
             <path d="M196 72 232 134H160Z" className="lv-sign" />
             <path d="M196 90v22" className="lv-sign-mark" />
             <circle cx="196" cy="123.5" r="4" className="lv-sign-dot" />
-            <text className="lv-notice-t" x="262" y="112">¡A descansar!</text>
+            <text className="lv-notice-t" x="262" y="112">{t("¡A descansar!", "Time to rest!")}</text>
           </g>
 
           {/* Ligero: diálogo y gato */}
@@ -192,9 +206,9 @@ export function Levels() {
             <path d="M440 224 458 236 440 248Z" className="lv-dlg-box" />
             <rect x="262" y="202" width="178" height="72" rx="10" className="lv-dlg-box" />
             <rect x="438" y="225" width="3.5" height="22" className="lv-dlg-patch" />
-            <text className="lv-dlg-tx" x="276" y="230">Hora de descansar</text>
+            <text className="lv-dlg-tx" x="276" y="230">{t("Hora de descansar", "Time for a break")}</text>
             <rect x="276" y="241" width="80" height="22" rx="11" className="lv-btn-p" />
-            <text className="lv-btn-tx lv-btn-tx-p" x="316" y="256" textAnchor="middle">Descansar</text>
+            <text className="lv-btn-tx lv-btn-tx-p" x="316" y="256" textAnchor="middle">{t("Descansar", "Rest")}</text>
             <rect x="363" y="241.5" width="62" height="21" rx="10.5" className="lv-btn-s" />
             <text className="lv-btn-tx" x="394" y="256" textAnchor="middle">+5 min</text>
           </g>
@@ -216,9 +230,9 @@ export function Levels() {
           <path className="lv-cable" d="M582 406C582 396 560 394 540 390" />
           <path className="lv-obj" d="M566 424q0-18 16-18t16 18v20q0 18-16 18t-16-18z" />
           <path className="lv-cable" d="M566 428h32M582 406v22" />
-          <text className="lv-note lv-note-free" x="582" y="484" textAnchor="middle">ratón libre</text>
-          <text className="lv-note lv-note-lock" x="60" y="428" textAnchor="middle">teclado</text>
-          <text className="lv-note lv-note-lock" x="60" y="450" textAnchor="middle">bloqueado</text>
+          <text className="lv-note lv-note-free" x="582" y="484" textAnchor="middle">{t("ratón libre", "mouse free")}</text>
+          <text className="lv-note lv-note-lock" x="60" y="428" textAnchor="middle">{t("teclado", "keyboard")}</text>
+          <text className="lv-note lv-note-lock" x="60" y="450" textAnchor="middle">{t("bloqueado", "locked")}</text>
           <path className="lv-note lv-arrow" d="M96 440q14-6 28-2M115 432l9 6-10 6" />
         </svg>
       </div>

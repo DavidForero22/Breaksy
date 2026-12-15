@@ -37,6 +37,21 @@ export const STATE_LABEL: Record<AppState, string> = {
   disabled: "Desactivado",
 };
 
+export const STATE_LABEL_EN: Record<AppState, string> = {
+  idle: "Idle",
+  awaken: "Working",
+  paused: "Paused",
+  warning: "Warning",
+  serious_warning: "Serious warning",
+  blocked_1: "Lock",
+  blocked_2: "Serious lock",
+  sleeping: "Resting",
+  waiting: "Waiting for your click",
+  disabled: "Disabled",
+};
+
+export const stateLabel = (s: AppState, lang: "es" | "en") => (lang === "en" ? STATE_LABEL_EN : STATE_LABEL)[s];
+
 interface Palette { ink: string; fill: string; blush: string; accent: string; drop: string }
 
 // Trazo oscuro sobre papel cálido: se lee sobre cualquier fondo de escritorio.
