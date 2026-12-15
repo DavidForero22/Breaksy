@@ -1,5 +1,37 @@
 [
     {
+        "version": 1.0,
+        "date": "12/15/2026",
+        "changes": {
+            "en": [
+                "Improved user experience across the whole application",
+                "Improved break and pause flow",
+                "Dark mode",
+                "Character pack system",
+                "Reorganized character editor",
+                "Simplified sound system",
+                "Maximize and minimize buttons on the window",
+                "Renewed logo",
+                "Public website",
+                "Licensing added to the project: GPL 3.0 for the code and CC BY-SA 4.0 for drawings and sounds",
+                "Updated from .NET 8 to .NET 10"
+            ],
+            "es": [
+                "Experiencia de usuario mejorada en toda la aplicación",
+                "Flujo de descanso y pausa mejorado",
+                "Modo oscuro",
+                "Sistema de paquetes de personajes",
+                "Editor de personajes reorganizado",
+                "Sistema de sonidos simplificado",
+                "Botones de maximizar y minimizar en la ventana",
+                "Logotipo renovado",
+                "Web pública del proyecto",
+                "Licencias añadidas al proyecto: GPL 3.0 para el código y CC BY-SA 4.0 para dibujos y sonidos",
+                "Actualización de .NET 8 a .NET 10"
+            ]
+        }
+    },
+    {
         "version": 0.2,
         "date": "08/25/2026",
         "changes": {
