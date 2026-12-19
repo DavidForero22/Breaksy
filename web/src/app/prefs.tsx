@@ -19,8 +19,8 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 
   const fade = useRef<ViewTransition | null>(null);
 
-  // El idioma elegido: lo usan todas las páginas y la documentación.
-  const [lang, setLangState] = useState<Lang>(() => (storage.get("breaksy.lang") === "en" ? "en" : "es"));
+  // El idioma elegido (inglés si no hay ninguno): lo usan todas las páginas y la documentación.
+  const [lang, setLangState] = useState<Lang>(() => (storage.get("breaksy.lang") === "es" ? "es" : "en"));
   const setLang = useCallback((next: Lang) => {
     storage.set("breaksy.lang", next);
     setLangState(next);

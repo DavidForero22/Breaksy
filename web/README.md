@@ -1,6 +1,6 @@
 # Web pública de Breaksy · «Mirar lejos»
 
-React + Vite, con Bun, desplegada en Vercel. En español (la documentación, también en inglés) y con el tema oscuro por defecto.
+React + Vite, con Bun, desplegada en Vercel. En inglés y español (inicial: inglés) y con el tema oscuro por defecto.
 
 ```powershell
 cd web
@@ -21,5 +21,5 @@ bun run build:cat  # regenera el paquete «Gato» en ../assets/packs/gato
 
 - Personajes: `src/lib/characters.ts`, fuente única para la web y para el paquete «Gato». Nunca se usan los sprites de serie de la aplicación.
 - Fuentes científicas: `src/content/refs.ts`. Todas comprobadas en su fuente; no añadir ninguna sin leerla.
-- Idioma: el selector ES/EN de la cabecera está en todas las páginas y se guarda (`src/app/prefs.tsx`), pero solo la documentación está traducida.
+- Idioma: el selector ES/EN de la cabecera está en todas las páginas y se guarda (`src/app/prefs.tsx`).
 - Documentación: se lee de `../docs/es` y `../docs/en` al compilar (`src/content/docs.ts`); se edita solo allí. Los dos idiomas deben tener los mismos apartados en el mismo orden.
