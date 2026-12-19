@@ -32,6 +32,10 @@ export const UI = {
 
 const files = import.meta.glob<string>("../../../docs/{es,en}/*.md", { query: "?raw", import: "default", eager: true });
 
+// Las capturas de ../docs/img: Vite las publica y aquí se obtiene su dirección final.
+const images = import.meta.glob<string>("../../../docs/img/{es,en}/*.png", { query: "?url", import: "default", eager: true });
+const image = (path: string) => images[`../../../docs/${path}`];
+
 const cache = new Map<string, Doc>();
 
 export function getDoc(lang: Lang, id: string): Doc {
@@ -40,7 +44,7 @@ export function getDoc(lang: Lang, id: string): Doc {
   if (!doc) {
     const source = files[`../../../docs/${key}.md`];
     if (source === undefined) throw new Error(`Falta docs/${key}.md`);
-    doc = parseDoc(source, lang, id, DOC_IDS);
+    doc = parseDoc(source, lang, id, DOC_IDS, image);
     cache.set(key, doc);
   }
   return doc;

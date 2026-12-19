@@ -44,6 +44,8 @@ Un paquete es un personaje completo (imágenes y sonidos) en un archivo `.zip`. 
 
 Cambiar de paquete no borra nada. Mientras usas un paquete, lo que no traiga se ve y suena como el original. El editor de personaje cambia siempre Mi personaje. Los silencios por momento son los mismos para todos los paquetes.
 
+<img src="../img/es/packs.png" alt="Paquetes de personaje en la configuración" width="720">
+
 ### Cómo es un paquete por dentro
 
 ```
@@ -83,6 +85,8 @@ Es la forma más sencilla.
 5. Pulsa **Elegir o arrastrar archivo**, o arrastra tus archivos directamente encima.
 
 Puedes añadir hasta **30 archivos** en cada lista. Para quitar uno, pulsa **Quitar** junto a él.
+
+<img src="../img/es/editor.png" alt="Editor de personaje" width="720">
 
 Si el personaje está en ese mismo estado, verás la imagen nueva al momento.
 

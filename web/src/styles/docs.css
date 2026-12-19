@@ -89,6 +89,7 @@
 .md pre code { background: none; padding: 0; font-size: 13.5px; overflow-wrap: normal; }
 .md blockquote { margin-inline: 0; border-left: 2px solid var(--acc); padding-left: 16px; color: var(--muted); }
 .md hr { border: 0; border-top: 1px solid var(--line); }
+.md img { display: block; max-width: 100%; height: auto; border-radius: 12px; }
 .md-table { overflow-x: auto; }
 .md table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
 .md th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--far2); }

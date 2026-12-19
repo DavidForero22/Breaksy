@@ -19,6 +19,7 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/g
 const plain = (markdown: string) =>
   markdown
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<img\b[^>]*>/g, " ")
     .replace(/^```.*$/gm, " ")
     .replace(/^[\s|:-]+$/gm, " ")
     .replace(/[`*]/g, "")
@@ -53,7 +54,10 @@ function resolveHref(href: string, lang: string, id: string, ids: readonly strin
   return { href: `${links.repo}/blob/master${url.pathname}${url.hash}`, external: true };
 }
 
-export function parseDoc(source: string, lang: string, id: string, ids: readonly string[]): Doc {
+export function parseDoc(
+  source: string, lang: string, id: string, ids: readonly string[],
+  image: (path: string) => string | undefined,
+): Doc {
   const { title, body } = clean(source);
   const sections: DocSection[] = [];
   const used = new Map<string, number>();
@@ -84,6 +88,11 @@ export function parseDoc(source: string, lang: string, id: string, ids: readonly
 
   const tokens = marked.lexer(body);
   const html = (marked.parser(tokens) as string)
+    // Las rutas de las capturas son relativas al .md; en la web apuntan al archivo publicado.
+    .replace(/<img src="\.\.\/(img\/[^"]+)"/g, (tag, path: string) => {
+      const url = image(path);
+      return url ? `<img loading="lazy" src="${url}"` : tag;
+    })
     .replace(/<table>/g, '<div class="md-table"><table>')
     .replace(/<\/table>/g, "</table></div>");
 

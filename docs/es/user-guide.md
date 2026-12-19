@@ -46,6 +46,8 @@ Al abrir Breaksy, el personaje aparece en la **esquina inferior derecha** de la 
 
 Puedes ocultar cualquiera de los dos desde la [configuración](#configuración).
 
+<img src="../img/es/character.png" alt="El personaje trabajando, con el estado y el tiempo restante debajo" width="230">
+
 El personaje cambia de imagen (y, si has añadido sonidos, de sonido) según cómo esté:
 
 | Estado | Qué significa |
@@ -78,6 +80,10 @@ Mientras trabajas, cada clic izquierdo sobre el personaje **pausa** o **reanuda*
 
 Mientras estés en un bloqueo, el personaje te irá recordando que descanses si pasa más tiempo sin que elijas nada.
 
+<img src="../img/es/warning.png" alt="Aviso: recuadro con el botón Descansar sobre el personaje" width="280">
+
+<img src="../img/es/blocked.png" alt="Primer bloqueo: botones Descansar y +5 minutos sobre el personaje" width="280">
+
 ## El descanso
 
 Al pulsar **Descansar**, el personaje se duerme durante **40 segundos**. Aprovecha para mirar por la ventana o a algo que esté lejos. Durante el descanso el teclado sigue bloqueado (según el nivel elegido).
@@ -96,6 +102,8 @@ Haz **clic derecho** sobre el personaje para abrir su menú:
 - **Cerrar Breaksy**: cierra el programa.
 
 Durante los bloqueos y el descanso no se puede pausar ni desactivar: esas opciones aparecen en gris.
+
+<img src="../img/es/menu.png" alt="Menú del personaje" width="266">
 
 ## El icono junto al reloj de Windows
 
@@ -144,6 +152,8 @@ En **Configuración → Aplicación → Nivel de interrupción** puedes elegir e
 | **Estricto** | Además, aparece un gran mensaje en el centro de la pantalla durante los bloqueos. |
 
 El ratón nunca se bloquea: lo necesitas para pulsar **Descansar** o **+5 minutos**.
+
+<img src="../img/es/strict.png" alt="Mensaje central del nivel Estricto" width="480">
 
 ## Actualizaciones
 

@@ -44,6 +44,8 @@ A pack is a whole character (images and sounds) in a `.zip` file. In **Settings 
 
 Switching packs deletes nothing. While you use a pack, whatever it does not include looks and sounds like the original. The character editor always changes My character. Muted moments are the same for every pack.
 
+<img src="../img/en/packs.png" alt="Character packs in the settings" width="720">
+
 ### What is inside a pack
 
 ```
@@ -83,6 +85,8 @@ This is the easiest way.
 5. Click **Choose or drop a file**, or drag your files straight onto it.
 
 You can add up to **30 files** to each list. To take one out, click **Remove** next to it.
+
+<img src="../img/en/editor.png" alt="Character editor" width="720">
 
 If the character is currently in that state, you'll see the new image straight away.
 

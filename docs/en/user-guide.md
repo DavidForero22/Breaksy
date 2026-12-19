@@ -46,6 +46,8 @@ When you open Breaksy, the character appears in the **bottom-right corner** of t
 
 You can hide either of them in the [settings](#settings).
 
+<img src="../img/en/character.png" alt="The character working, with its state and remaining time below" width="230">
+
 The character changes its picture (and, if you have added sounds, what it plays) depending on how it is:
 
 | Status | What it means |
@@ -78,6 +80,10 @@ While you work, each left-click on the character **pauses** or **resumes** the t
 
 While you are blocked, the character keeps reminding you to rest if more time goes by without you choosing anything.
 
+<img src="../img/en/warning.png" alt="Warning: card with the Rest button above the character" width="280">
+
+<img src="../img/en/blocked.png" alt="First block: Rest and +5 minutes buttons above the character" width="280">
+
 ## The break
 
 When you click **Rest**, the character falls asleep for **40 seconds**. Use the time to look out of the window or at something far away. During the break the keyboard stays locked (depending on the chosen level).
@@ -96,6 +102,8 @@ When it ends, an **alarm** rings and the character switches to *Waiting*. **Clic
 - **Close Breaksy**: closes the program.
 
 During blocks and the break you can't pause or deactivate: those options are greyed out.
+
+<img src="../img/en/menu.png" alt="Character menu" width="266">
 
 ## The icon next to the Windows clock
 
@@ -144,6 +152,8 @@ In **Settings → Application → Interruption level** you can choose between th
 | **Strict** | In addition, a large message appears in the center of the screen during blocks. |
 
 The mouse is never locked: you need it to click **Rest** or **+5 minutes**.
+
+<img src="../img/en/strict.png" alt="Centre message of the Strict level" width="480">
 
 ## Updates
 
