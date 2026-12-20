@@ -27,7 +27,7 @@ public sealed class CharacterWindow : Window
     private readonly Ellipse _dot = new() { Width = 7, Height = 7, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 1, 6, 0) };
     private IDisposable? _dotColor;
 
-    public CharacterWindow(MainViewModel viewModel, BreaksyStateMachine states)
+    public CharacterWindow(MainViewModel viewModel)
     {
         _viewModel = viewModel;
         DataContext = viewModel;
@@ -57,7 +57,7 @@ public sealed class CharacterWindow : Window
         Content = new Panel
         {
             Background = Brushes.Transparent,
-            ContextMenu = CreateMenu(states),
+            ContextMenu = CreateMenu(),
             Children = { character, CreateLabel() }
         };
 
@@ -75,10 +75,12 @@ public sealed class CharacterWindow : Window
         Activate();
     }
 
-    public void SaveScreenshot(string path)
+    public void SaveScreenshot(string path) => SaveScreenshot(this, path);
+
+    public static void SaveScreenshot(Window window, string path)
     {
-        using var bitmap = new RenderTargetBitmap(new PixelSize((int)Width, (int)Height));
-        bitmap.Render(this);
+        using var bitmap = new RenderTargetBitmap(PixelSize.FromSize(window.ClientSize, 1));
+        bitmap.Render(window);
         bitmap.Save(path, new PngBitmapEncoderOptions());
     }
 
@@ -124,16 +126,13 @@ public sealed class CharacterWindow : Window
         Bindings = { new Binding(nameof(MainViewModel.ShowTimer)), new Binding(nameof(MainViewModel.HasTime)) }
     };
 
-    private ContextMenu CreateMenu(BreaksyStateMachine states)
+    private ContextMenu CreateMenu()
     {
         var pause = new MenuItem { Command = _viewModel.PauseCommand };
         var activation = new MenuItem { Command = _viewModel.ToggleActivationCommand, Icon = Icons.Create(Icons.Power) };
-        // Until the options window is ported, this is the only way out of a block
-        var rest = new MenuItem { Header = "Descansar (provisional)" };
-        rest.Click += (_, _) => states.RequestRest();
         var close = new MenuItem { Command = _viewModel.CloseCommand, Icon = Icons.Create(Icons.Close, "DangerBrush") };
 
-        var menu = new ContextMenu { ItemsSource = new Control[] { pause, activation, rest, new Separator(), close } };
+        var menu = new ContextMenu { ItemsSource = new Control[] { pause, activation, new Separator(), close } };
         menu.Opening += (_, _) =>
         {
             pause.Header = _viewModel.PauseMenuHeader;
@@ -141,8 +140,6 @@ public sealed class CharacterWindow : Window
             pause.Icon = Icons.Create(_viewModel.State == BreaksyState.Paused ? Icons.Play : Icons.Pause);
             activation.Header = _viewModel.ActivationMenuHeader;
             activation.IsEnabled = _viewModel.CanToggleActivation;
-            rest.IsVisible = states.CurrentState is BreaksyState.Warning or BreaksyState.SeriousWarning
-                or BreaksyState.Blocked1 or BreaksyState.Blocked2;
             close.Header = LocalizationService.Get("menu.close");
         };
         return menu;

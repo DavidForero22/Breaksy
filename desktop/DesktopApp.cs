@@ -5,10 +5,14 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Presenters;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
+using Breaksy.Desktop.Breaks;
+using Breaksy.Desktop.Keyboard;
 using Breaksy.Models;
 using Breaksy.Services;
 using Breaksy.ViewModels;
@@ -28,6 +32,31 @@ public sealed class DesktopApp : Application
     {
         Styles.Add(new FluentTheme());
         Resources.MergedDictionaries.Add(Palette.Create());
+        AddPillStyle("accent-pill", "AccentBrush", "AccentTextBrush", "AccentBrush", "AccentHoverBrush", "AccentHoverBrush");
+        AddPillStyle("secondary-pill", "PaperBrush", "TextBrush", "BorderBrush", "PaperBrush", "StrongBorderBrush");
+    }
+
+    // The rounded buttons of the break windows (AccentButton and SecondaryButton in src/Themes/Controls.xaml)
+    private void AddPillStyle(string name, string fill, string text, string border, string hoverFill, string hoverBorder)
+    {
+        Style Make(bool hover)
+        {
+            var style = new Style(x =>
+            {
+                var button = x.OfType<Button>().Class(name);
+                return (hover ? button.Class(":pointerover") : button).Template().OfType<ContentPresenter>();
+            });
+            style.Setters.Add(new Setter(ContentPresenter.BackgroundProperty, new DynamicResourceExtension(hover ? hoverFill : fill)));
+            style.Setters.Add(new Setter(ContentPresenter.BorderBrushProperty, new DynamicResourceExtension(hover ? hoverBorder : border)));
+            style.Setters.Add(new Setter(ContentPresenter.ForegroundProperty, new DynamicResourceExtension(text)));
+            style.Setters.Add(new Setter(ContentPresenter.BorderThicknessProperty, new Thickness(1)));
+            style.Setters.Add(new Setter(ContentPresenter.CornerRadiusProperty, new CornerRadius(20)));
+            style.Setters.Add(new Setter(ContentPresenter.PaddingProperty, new Thickness(16, 9)));
+            return style;
+        }
+
+        Styles.Add(Make(false));
+        Styles.Add(Make(true));
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -66,9 +95,32 @@ public sealed class DesktopApp : Application
                 return (size.Width, size.Height);
             });
 
-        window = new CharacterWindow(_viewModel, _states);
+        window = new CharacterWindow(_viewModel);
         desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
         desktop.MainWindow = window;
+
+        var args = desktop.Args ?? [];
+        var shot = args.SkipWhile(a => a != "--captura").Skip(1).FirstOrDefault();
+
+        // --nivel ligero|medio|estricto: tries a level without touching the saved one
+        InterruptionLevel? forced = args.SkipWhile(a => a != "--nivel").Skip(1).FirstOrDefault() switch
+        {
+            "ligero" => InterruptionLevel.Light,
+            "medio" => InterruptionLevel.Intermediate,
+            "estricto" => InterruptionLevel.Strict,
+            _ => null
+        };
+
+        // Screenshots never take the keyboard
+        IKeyboardLock? keyboard = shot != null ? null
+            : OperatingSystem.IsWindows() ? new WindowsKeyboardLock()
+            : OperatingSystem.IsLinux() ? new X11KeyboardLock()
+            : null;
+
+        var breaks = new BreakController(_states, _viewModel, window, () => forced ?? _settings.InterruptionLevel,
+            coverScreens: !OperatingSystem.IsWindows() || args.Contains("--cubrir"), keyboard);
+        window.Closing += (_, _) => breaks.Dispose();
+
         desktop.Exit += (_, _) =>
         {
             _viewModel.Dispose();
@@ -77,10 +129,28 @@ public sealed class DesktopApp : Application
 
         TrayIcon.SetIcons(this, [new CharacterTrayIcon(_viewModel, _states, window.BringBack).Icon]);
 
-        // --captura <file.png>: saves what the character's window draws and quits, to review it
-        var shot = desktop.Args?.SkipWhile(a => a != "--captura").Skip(1).FirstOrDefault();
+        // --captura <file.png>: saves what the windows draw and quits, to review them.
+        // --estado aviso|bloqueo|descanso starts in that state.
         if (shot != null)
-            DispatcherTimer.RunOnce(() => { window.SaveScreenshot(shot); window.Close(); }, TimeSpan.FromSeconds(3));
+        {
+            BreaksyState? start = args.SkipWhile(a => a != "--estado").Skip(1).FirstOrDefault() switch
+            {
+                "aviso" => BreaksyState.Warning,
+                "bloqueo" => BreaksyState.Blocked1,
+                "descanso" => BreaksyState.Sleeping,
+                _ => null
+            };
+            if (start != null) DispatcherTimer.RunOnce(() => _states.ForceState(start.Value), TimeSpan.FromSeconds(1));
+
+            DispatcherTimer.RunOnce(() =>
+            {
+                window.SaveScreenshot(shot);
+                var number = 0;
+                foreach (var other in breaks.Windows)
+                    CharacterWindow.SaveScreenshot(other, Path.ChangeExtension(shot, $"{++number}.png"));
+                window.Close();
+            }, TimeSpan.FromSeconds(3));
+        }
 
         base.OnFrameworkInitializationCompleted();
     }
