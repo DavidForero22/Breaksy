@@ -42,7 +42,8 @@ public partial class MainWindow : Window
 
         _soundService = new SoundService(_stateMachine, _settingsService);
 
-        _viewModel = new MainViewModel(_stateMachine, _settingsService, OpenSettingsWindow, Close);
+        _viewModel = new MainViewModel(_stateMachine, _settingsService, OpenSettingsWindow, Close,
+            new DispatcherCountdownTimer(), action => Application.Current?.Dispatcher.BeginInvoke(action), WpfImageSize.Read);
         DataContext = _viewModel;
 
         _trayIcon = new TrayIconService(_viewModel, _updateService, ShowCharacter);

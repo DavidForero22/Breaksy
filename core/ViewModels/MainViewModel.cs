@@ -5,9 +5,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Input;
-using System.Windows.Threading;
 using Breaksy.Models;
 using Breaksy.Services;
 
@@ -20,7 +18,8 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     private readonly SettingsService _settings;
     private readonly Action _closeAction;
     private FileSystemWatcher? _watcher;
-    private DispatcherTimer? _refreshTimer;
+    private readonly ICountdownTimer _refreshTimer;
+    private readonly Action<Action> _postToUi;
 
     private string _imagePath = string.Empty;
     public string ImagePath { get => _imagePath; set => SetProperty(ref _imagePath, value); }
@@ -73,15 +72,21 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     public bool ShowState => _settings.ShowState;
     public bool ShowTimer => _settings.ShowTimer;
 
-    public MainViewModel(BreaksyStateMachine stateMachine, SettingsService settings, Action openSettingsAction, Action closeAction)
+    /// <param name="refreshTimer">A timer of the interface, to wait for files to finish copying.</param>
+    /// <param name="postToUi">Runs an action on the interface's thread.</param>
+    /// <param name="readImageSize">See <see cref="CharacterImageService"/>.</param>
+    public MainViewModel(BreaksyStateMachine stateMachine, SettingsService settings, Action openSettingsAction, Action closeAction,
+        ICountdownTimer refreshTimer, Action<Action> postToUi, Func<Stream, (int Width, int Height)> readImageSize)
     {
+        _refreshTimer = refreshTimer;
+        _postToUi = postToUi;
         _stateMachine = stateMachine;
         _settings = settings;
         _closeAction = closeAction;
 
         _settings.PropertyChanged += OnSettingsChanged;
 
-        _imageService = new CharacterImageService(WpfImageSize.Read);
+        _imageService = new CharacterImageService(readImageSize);
 
         StartCommand = new RelayCommand(_ => { if (CanStart) _stateMachine.Start(); });
         // Clicking the character: starts from Idle or Waiting, pauses during the countdown, resumes from Paused
@@ -129,7 +134,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
             var folder = Path.Combine(AssetPaths.UserRoot, "character");
             Directory.CreateDirectory(folder);
 
-            _refreshTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
+            _refreshTimer.Interval = TimeSpan.FromMilliseconds(400);
             _refreshTimer.Tick += (_, _) =>
             {
                 _refreshTimer.Stop();
@@ -159,10 +164,10 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         if (!relative.StartsWith(stateKey + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return;
 
         // Events arrive on another thread; the timer waits for the copy to finish and groups the notifications
-        Application.Current?.Dispatcher.BeginInvoke(() =>
+        _postToUi(() =>
         {
-            _refreshTimer?.Stop();
-            _refreshTimer?.Start();
+            _refreshTimer.Stop();
+            _refreshTimer.Start();
         });
     }
 
@@ -227,7 +232,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         _stateMachine.Tick -= OnTick;
         _settings.PropertyChanged -= OnSettingsChanged;
         AssetPaths.ContentRootChanged -= ReloadImage;
-        _refreshTimer?.Stop();
+        _refreshTimer.Stop();
         _watcher?.Dispose();
     }
 
