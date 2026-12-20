@@ -15,6 +15,11 @@
     <ProjectReference Include="..\core\Breaksy.Core.csproj" />
   </ItemGroup>
 
+  <!-- The Windows keyboard bindings are shared with the WPF app -->
+  <ItemGroup>
+    <Compile Include="..\src\Native\KeyboardHookNative.cs" Link="Keyboard\KeyboardHookNative.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
