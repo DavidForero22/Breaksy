@@ -4,24 +4,19 @@
 
 using System.ComponentModel;
 using System.Globalization;
-using System.IO;
-using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using Breaksy.Services;
-using Microsoft.Win32;
 
 namespace Breaksy.ViewModels;
 
 /// <summary>A pack in the selector.</summary>
-public record PackItemViewModel(CharacterPack Pack, ImageSource? Thumbnail, bool IsActive, bool IsSelected)
+public record PackItemViewModel(CharacterPack Pack, object? Thumbnail, bool IsActive, bool IsSelected)
 {
     public string Name => Pack.Name;
 }
 
 /// <summary>One of the states shown in a pack's details.</summary>
-public record PackStateCell(string Name, ImageSource? Image, bool IsOwn);
+public record PackStateCell(string Name, object? Image, bool IsOwn);
 
 /// <summary>Character packs: the selector, the details of the chosen one and what can be done with it.</summary>
 public class PacksViewModel : ObservableBase
@@ -31,6 +26,8 @@ public class PacksViewModel : ObservableBase
     private readonly PackService _packs;
     private readonly SettingsService _settings;
     private readonly Action _userFilesChanged;
+    private readonly IDialogs _dialogs;
+    private readonly Func<string, int, object?> _loadThumbnail;
 
     private IReadOnlyList<CharacterPack> _all = [];
     private CharacterPack _selected = null!;
@@ -69,20 +66,23 @@ public class PacksViewModel : ObservableBase
     public ICommand CopyActiveCommand { get; }
     public ICommand UseMineCommand { get; }
 
-    public PacksViewModel(PackService packs, SettingsService settings, Action userFilesChanged)
+    public PacksViewModel(PackService packs, SettingsService settings, Action userFilesChanged,
+        IDialogs dialogs, Func<string, int, object?> loadThumbnail)
     {
+        _dialogs = dialogs;
+        _loadThumbnail = loadThumbnail;
         _packs = packs;
         _settings = settings;
         _userFilesChanged = userFilesChanged;
 
         SelectCommand = new RelayCommand(p => { if (p is PackItemViewModel item) Show(item.Pack); });
         UseCommand = new RelayCommand(_ => Use(_selected));
-        CopyCommand = new RelayCommand(_ => CopyToMine(_selected));
-        DeleteCommand = new RelayCommand(_ => Delete(_selected));
-        LoadCommand = new RelayCommand(_ => Browse());
+        CopyCommand = new RelayCommand(async _ => await CopyToMine(_selected));
+        DeleteCommand = new RelayCommand(async _ => await Delete(_selected));
+        LoadCommand = new RelayCommand(async _ => await Browse());
         PreviousPageCommand = new RelayCommand(_ => GoToPage(_page - 1));
         NextPageCommand = new RelayCommand(_ => GoToPage(_page + 1));
-        CopyActiveCommand = new RelayCommand(_ => CopyToMine(ActivePack));
+        CopyActiveCommand = new RelayCommand(async _ => await CopyToMine(ActivePack));
         UseMineCommand = new RelayCommand(_ => Use(_all[0]));
 
         LocalizationService.Subscribe(this, vm => vm.Refresh());
@@ -157,42 +157,20 @@ public class PacksViewModel : ObservableBase
         return string.Join(" · ", new[] { pack.Author, date, sounds }.Where(t => !string.IsNullOrEmpty(t)));
     }
 
-    // Loaded into memory so the file is not left locked
-    public static ImageSource? LoadImage(string? path, int width)
-    {
-        if (path == null) return null;
-
-        try
-        {
-            var bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
-            bitmap.DecodePixelWidth = width;
-            bitmap.UriSource = new Uri(path);
-            bitmap.EndInit();
-            bitmap.Freeze();
-            return bitmap;
-        }
-        catch (Exception ex)
-        {
-            LogService.Log($"[Packs] ERROR loading '{path}': {ex.Message}");
-            return null;
-        }
-    }
+    private object? LoadImage(string? path, int width) => path == null ? null : _loadThumbnail(path, width);
 
     // ----- Actions -----
 
-    /// <summary>Opens the dialog that saves "Mine" as a pack.</summary>
-    public void Generate(Window? owner)
+    public PackService Service => _packs;
+
+    /// <summary>What "Mine" holds, to show it before saving it as a pack.</summary>
+    public IReadOnlyList<PackStateCell> MineContents()
     {
         var mine = _packs.GetPacks()[0];
-        var contents = PackService.States.Select(state => new PackStateCell(
+        return [.. PackService.States.Select(state => new PackStateCell(
             LocalizationService.StateName(state),
             LoadImage(_packs.ImageFor(mine, state), 96),
-            _packs.HasOwnImage(mine, state))).ToList();
-
-        new Views.GeneratePackWindow(_packs, contents) { Owner = owner }.ShowDialog();
+            _packs.HasOwnImage(mine, state)))];
     }
 
     private void Use(CharacterPack pack)
@@ -201,46 +179,48 @@ public class PacksViewModel : ObservableBase
         Refresh(pack.Id);
     }
 
-    private void CopyToMine(CharacterPack pack)
+    private async Task CopyToMine(CharacterPack pack)
     {
-        if (!Confirm(LocalizationService.Format("pack.confirm_copy", pack.Name))) return;
+        if (!await _dialogs.ConfirmAsync(LocalizationService.Format("pack.confirm_copy", pack.Name))) return;
 
-        Try(() =>
+        try
         {
             _packs.CopyToUser(pack);
             _packs.Activate(_all[0], _settings);
-        });
+        }
+        catch (Exception ex)
+        {
+            await Report(ex);
+        }
         _userFilesChanged();
         Refresh(PackService.MineId);
     }
 
-    private void Delete(CharacterPack pack)
+    private async Task Delete(CharacterPack pack)
     {
         bool active = IsActive(pack);
         var question = LocalizationService.Format("pack.confirm_delete", pack.Name);
         if (active) question += "\n\n" + LocalizationService.Get("pack.confirm_delete_active");
-        if (!Confirm(question)) return;
+        if (!await _dialogs.ConfirmAsync(question)) return;
 
         // Switched first, so none of its files are in use
         if (active) _packs.Activate(_all[0], _settings);
-        Try(() => _packs.Delete(pack));
+        try
+        {
+            _packs.Delete(pack);
+        }
+        catch (Exception ex)
+        {
+            await Report(ex);
+        }
         Refresh(_settings.ActivePack);
     }
 
-    private void Browse()
-    {
-        var dialog = new OpenFileDialog
-        {
-            Title = LocalizationService.Get("pack.load_title"),
-            Filter = $"{LocalizationService.Get("pack.zip_filter")} (.zip)|*.zip",
-            Multiselect = true
-        };
-
-        if (dialog.ShowDialog() == true) Import(dialog.FileNames);
-    }
+    private async Task Browse() => await ImportAsync(await _dialogs.PickFilesAsync(
+        LocalizationService.Get("pack.load_title"), LocalizationService.Get("pack.zip_filter"), [".zip"]));
 
     /// <summary>Installs the zips chosen or dropped by the user and selects the last one.</summary>
-    public void Import(IEnumerable<string> files)
+    public async Task ImportAsync(IEnumerable<string> files)
     {
         string? lastId = null;
 
@@ -249,21 +229,20 @@ public class PacksViewModel : ObservableBase
             var fileName = Path.GetFileName(file);
             if (!Path.GetExtension(file).Equals(".zip", StringComparison.OrdinalIgnoreCase))
             {
-                Warn(LocalizationService.Format("pack.error_file", fileName, LocalizationService.Get("pack.error_zip")));
+                await _dialogs.WarnAsync(LocalizationService.Format("pack.error_file", fileName, LocalizationService.Get("pack.error_zip")));
                 continue;
             }
 
-            Try(() =>
+            try
             {
                 var manifest = _packs.Read(file);
                 bool replace = false;
 
                 if (_packs.IsInstalled(manifest.Id))
                 {
-                    var answer = MessageBox.Show(LocalizationService.Format("pack.confirm_replace", manifest.Name),
-                        "Breaksy", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
-                    if (answer == MessageBoxResult.Cancel) return;
-                    replace = answer == MessageBoxResult.Yes;
+                    var answer = await _dialogs.AskAsync(LocalizationService.Format("pack.confirm_replace", manifest.Name));
+                    if (answer == null) continue;
+                    replace = answer.Value;
                 }
 
                 lastId = _packs.Install(file, replace);
@@ -271,31 +250,22 @@ public class PacksViewModel : ObservableBase
                 // Replacing the pack in use: load its new files
                 if (lastId == _settings.ActivePack)
                     _packs.Activate(_packs.GetPacks().First(p => p.Id == lastId), _settings);
-            }, fileName);
+            }
+            catch (Exception ex)
+            {
+                await Report(ex, fileName);
+            }
         }
 
         if (lastId != null) Refresh(lastId);
     }
 
-    private static void Try(Action action, string? fileName = null)
+    private async Task Report(Exception ex, string? fileName = null)
     {
-        try
-        {
-            action();
-        }
-        catch (Exception ex)
-        {
-            LogService.Log($"[Packs] ERROR: {ex}");
-            var reason = ex is PackException
-                ? LocalizationService.Get(ex.Message)
-                : LocalizationService.Format("pack.error_io", ex.Message);
-            Warn(fileName == null ? reason : LocalizationService.Format("pack.error_file", fileName, reason));
-        }
+        LogService.Log($"[Packs] ERROR: {ex}");
+        var reason = ex is PackException
+            ? LocalizationService.Get(ex.Message)
+            : LocalizationService.Format("pack.error_io", ex.Message);
+        await _dialogs.WarnAsync(fileName == null ? reason : LocalizationService.Format("pack.error_file", fileName, reason));
     }
-
-    private static bool Confirm(string message) =>
-        MessageBox.Show(message, "Breaksy", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
-
-    private static void Warn(string message) =>
-        MessageBox.Show(message, "Breaksy", MessageBoxButton.OK, MessageBoxImage.Warning);
 }

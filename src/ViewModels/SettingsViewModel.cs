@@ -45,8 +45,9 @@ public class SettingsViewModel : PreferencesViewModel
         : base(settings, stateMachine)
     {
         _settings = settings;
-        CharacterEditor = new CharacterEditorViewModel(_settings);
-        Packs = new PacksViewModel(packs, _settings, CharacterEditor.Reload);
+        var dialogs = new WpfDialogs();
+        CharacterEditor = new CharacterEditorViewModel(_settings, dialogs, WpfThumbnails.Load);
+        Packs = new PacksViewModel(packs, _settings, CharacterEditor.Reload, dialogs, WpfThumbnails.Load);
         Updates = updates;
         CheckUpdatesCommand = new RelayCommand(async _ => await Updates.CheckAsync());
         InstallUpdateCommand = new RelayCommand(async _ => await Updates.DownloadAndRestartAsync());

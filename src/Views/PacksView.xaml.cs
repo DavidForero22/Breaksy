@@ -50,8 +50,12 @@ public partial class PacksView : UserControl
         if (ViewModel is { HasPages: true }) PackList.MinHeight = PacksViewModel.PageSize * EntryHeight;
     }
 
-    private void OnGenerateClick(object sender, RoutedEventArgs e) =>
-        ViewModel?.Generate(Window.GetWindow(this));
+    // Opens the dialog that saves "Mine" as a pack
+    private void OnGenerateClick(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel is { } packs)
+            new GeneratePackWindow(packs.Service, packs.MineContents()) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
 
     protected override void OnDragEnter(DragEventArgs e) => OnDragging(e);
 
@@ -81,9 +85,9 @@ public partial class PacksView : UserControl
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return;
 
         // Later, so the program the files are dragged from is not kept waiting on a question
-        Dispatcher.BeginInvoke(() =>
+        Dispatcher.BeginInvoke(async () =>
         {
-            ViewModel?.Import(files);
+            if (ViewModel is { } packs) await packs.ImportAsync(files);
             KeepListHeight();
         });
     }

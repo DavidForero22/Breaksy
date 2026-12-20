@@ -4,24 +4,11 @@
 
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.IO;
-using System.Runtime.CompilerServices;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using Breaksy.Models;
 using Breaksy.Services;
-using Microsoft.Win32;
 
 namespace Breaksy.ViewModels;
-
-public abstract class ObservableBase : INotifyPropertyChanged
-{
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-    protected void OnPropertyChanged([CallerMemberName] string propertyName = "") =>
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-}
 
 /// <summary>Character editor: one entry per state, each with its list of images and sounds.</summary>
 public class CharacterEditorViewModel : ObservableBase
@@ -43,17 +30,23 @@ public class CharacterEditorViewModel : ObservableBase
     }
 
     private readonly SettingsService _settings;
+    private readonly IDialogs _dialogs;
 
     public ICommand ResetImagesCommand { get; }
     public ICommand ResetAudioCommand { get; }
     public ICommand ResetAudioMutesCommand { get; }
 
-    public CharacterEditorViewModel(SettingsService settings)
+    public CharacterEditorViewModel(SettingsService settings, IDialogs dialogs, Func<string, int, object?> loadThumbnail)
     {
         _settings = settings;
+        _dialogs = dialogs;
+        AssetListViewModel Files(string relativeDir, AssetKind kind) => new(relativeDir, kind, dialogs, loadThumbnail);
+        StateEditorViewModel State(BreaksyState state, IReadOnlyList<SoundEventOption> events) =>
+            new(state, events, Files($@"character\{CharacterImageService.GetStateKey(state)}", AssetKind.Image));
 
         // The folders match the ones SoundService reads
-        SoundEventOption Event(string labelKey, string relativeDir) => new(labelKey, relativeDir, settings);
+        SoundEventOption Event(string labelKey, string relativeDir, string? descriptionKey = null) =>
+            new(labelKey, settings, relativeDir["audio\\".Length..], Files(relativeDir, AssetKind.Sound), descriptionKey);
 
         SoundEventOption[] Steps(string folder) =>
         [
@@ -71,38 +64,38 @@ public class CharacterEditorViewModel : ObservableBase
 
         States =
         [
-            new(BreaksyState.Disabled, [Event("event.on_disable", @"audio\disabled\disable")]),
-            new(BreaksyState.Idle, []),
-            new(BreaksyState.Awaken,
+            State(BreaksyState.Disabled, [Event("event.on_disable", @"audio\disabled\disable")]),
+            State(BreaksyState.Idle, []),
+            State(BreaksyState.Awaken,
             [
                 Event("event.from_idle", @"audio\awaken\from_idle"),
                 Event("event.from_disabled", @"audio\awaken\from_disabled"),
                 Event("event.from_extension", @"audio\awaken\from_blocked1"),
                 Event("event.from_rest", @"audio\awaken\from_waiting")
             ]),
-            new(BreaksyState.Paused,
+            State(BreaksyState.Paused,
             [
                 Event("event.on_pause", @"audio\paused\pause"),
                 Event("event.on_resume", @"audio\paused\resume")
             ]),
-            new(BreaksyState.Warning, Steps("warning")),
-            new(BreaksyState.SeriousWarning, Steps("serious_warning")),
-            new(BreaksyState.Blocked1, Blocked("blocked_1")),
-            new(BreaksyState.Blocked2, Blocked("blocked_2")),
-            new(BreaksyState.Sleeping, []),
-            new(BreaksyState.Waiting,
-                [new SoundEventOption("event.alarm", @"audio\waiting\alarm", settings, "event.alarm_desc")])
+            State(BreaksyState.Warning, Steps("warning")),
+            State(BreaksyState.SeriousWarning, Steps("serious_warning")),
+            State(BreaksyState.Blocked1, Blocked("blocked_1")),
+            State(BreaksyState.Blocked2, Blocked("blocked_2")),
+            State(BreaksyState.Sleeping, []),
+            State(BreaksyState.Waiting,
+                [Event("event.alarm", @"audio\waiting\alarm", "event.alarm_desc")])
         ];
 
         _selectedState = States[0];
 
-        ResetImagesCommand = new RelayCommand(_ => ResetFiles("editor.confirm_reset_images",
+        ResetImagesCommand = new RelayCommand(async _ => await ResetFiles("editor.confirm_reset_images",
             States.Select(s => s.Images)));
-        ResetAudioCommand = new RelayCommand(_ => ResetFiles("editor.confirm_reset_audio",
+        ResetAudioCommand = new RelayCommand(async _ => await ResetFiles("editor.confirm_reset_audio",
             States.SelectMany(s => s.SoundEvents).Select(e => e.Assets)));
-        ResetAudioMutesCommand = new RelayCommand(_ =>
+        ResetAudioMutesCommand = new RelayCommand(async _ =>
         {
-            if (Confirm("editor.confirm_reset_mutes")) _settings.ResetAudioMutes();
+            if (await Confirm("editor.confirm_reset_mutes")) _settings.ResetAudioMutes();
         });
     }
 
@@ -116,19 +109,15 @@ public class CharacterEditorViewModel : ObservableBase
         }
     }
 
-    private static bool Confirm(string messageKey) =>
-        System.Windows.MessageBox.Show(LocalizationService.Get(messageKey), "Breaksy",
-            System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Warning) == System.Windows.MessageBoxResult.Yes;
+    private Task<bool> Confirm(string messageKey) => _dialogs.ConfirmAsync(LocalizationService.Get(messageKey));
 
     // Deletes the user's own files: the built-in ones (if any) are used again
-    private static void ResetFiles(string confirmKey, IEnumerable<AssetListViewModel> lists)
+    private async Task ResetFiles(string confirmKey, IEnumerable<AssetListViewModel> lists)
     {
-        if (!Confirm(confirmKey)) return;
+        if (!await Confirm(confirmKey)) return;
 
         int failed = lists.Sum(list => list.ClearUserFiles());
-        if (failed > 0)
-            System.Windows.MessageBox.Show(LocalizationService.Format("editor.reset_failed", failed), "Breaksy",
-                System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+        if (failed > 0) await _dialogs.WarnAsync(LocalizationService.Format("editor.reset_failed", failed));
     }
 }
 
@@ -155,13 +144,14 @@ public class SoundEventOption : ObservableBase
     /// <summary>Muting a single event can only be changed while "Play sounds" is on in Application.</summary>
     public bool CanMute => !_settings.IsSoundMuted;
 
-    public SoundEventOption(string labelKey, string relativeDir, SettingsService settings, string? descriptionKey = null)
+    public SoundEventOption(string labelKey, SettingsService settings, string key, AssetListViewModel assets,
+        string? descriptionKey = null)
     {
         _labelKey = labelKey;
         _descriptionKey = descriptionKey;
         _settings = settings;
-        Key = relativeDir["audio\\".Length..];
-        Assets = new AssetListViewModel(relativeDir, AssetKind.Sound);
+        Key = key;
+        Assets = assets;
 
         LocalizationService.Subscribe(this, o =>
         {
@@ -169,7 +159,13 @@ public class SoundEventOption : ObservableBase
             o.OnPropertyChanged(nameof(Description));
         });
         // Weak link: the settings service lives for the whole session and this object only while the window is open
-        PropertyChangedEventManager.AddHandler(settings, OnSettingsChanged, string.Empty);
+        var weak = new WeakReference<SoundEventOption>(this);
+        void Forward(object? sender, PropertyChangedEventArgs e)
+        {
+            if (weak.TryGetTarget(out var option)) option.OnSettingsChanged(sender, e);
+            else settings.PropertyChanged -= Forward;
+        }
+        settings.PropertyChanged += Forward;
     }
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
@@ -214,11 +210,12 @@ public class StateEditorViewModel : ObservableBase
     public ICommand ToggleImageCommand { get; }
     public ICommand ToggleSoundCommand { get; }
 
-    public StateEditorViewModel(BreaksyState state, IReadOnlyList<SoundEventOption> soundEvents)
+    public StateEditorViewModel(BreaksyState state, IReadOnlyList<SoundEventOption> soundEvents,
+        AssetListViewModel images)
     {
         _state = state;
         LocalizationService.Subscribe(this, o => o.OnPropertyChanged(nameof(Name)));
-        Images = new AssetListViewModel($@"character\{CharacterImageService.GetStateKey(state)}", AssetKind.Image);
+        Images = images;
         SoundEvents = soundEvents;
         _selectedSoundEvent = soundEvents.FirstOrDefault();
 
@@ -250,6 +247,8 @@ public class AssetListViewModel
 
     private readonly string _relativeDir;
     private readonly AssetKind _kind;
+    private readonly IDialogs _dialogs;
+    private readonly Func<string, int, object?> _loadThumbnail;
 
     public ObservableCollection<AssetSlotViewModel> Slots { get; } = [];
 
@@ -257,14 +256,18 @@ public class AssetListViewModel
 
     private string Folder => Path.Combine(AssetPaths.UserRoot, _relativeDir);
 
-    public AssetListViewModel(string relativeDir, AssetKind kind)
+    public AssetListViewModel(string relativeDir, AssetKind kind, IDialogs dialogs, Func<string, int, object?> loadThumbnail)
     {
+        _dialogs = dialogs;
+        _loadThumbnail = loadThumbnail;
         _relativeDir = AssetPaths.ToLocalPath(relativeDir);
         _kind = kind;
         Refresh();
     }
 
     public bool IsImageList => _kind == AssetKind.Image;
+
+    internal object? LoadThumbnail(string path) => _loadThumbnail(path, 160);
 
     public bool IsSupported(string file) =>
         (_kind == AssetKind.Image ? ImageExtensions : SoundExtensions)
@@ -294,18 +297,13 @@ public class AssetListViewModel
     }
 
     /// <summary>Opens the file picker and adds whatever is chosen.</summary>
-    public void Browse()
+    public async Task Browse()
     {
-        var patterns = (_kind == AssetKind.Image ? ImageExtensions : SoundExtensions).Select(e => "*" + e);
-        var dialog = new OpenFileDialog
-        {
-            Title = LocalizationService.Get(_kind == AssetKind.Image ? "editor.choose_image" : "editor.choose_sound"),
-            Filter = $"{LocalizationService.Get(_kind == AssetKind.Image ? "editor.images_filter" : "editor.sounds_filter")} ({FormatsText})|{string.Join(";", patterns)}",
-            Multiselect = true
-        };
-
-        if (dialog.ShowDialog() == true)
-            AddFiles(dialog.FileNames);
+        var image = _kind == AssetKind.Image;
+        AddFiles(await _dialogs.PickFilesAsync(
+            LocalizationService.Get(image ? "editor.choose_image" : "editor.choose_sound"),
+            LocalizationService.Get(image ? "editor.images_filter" : "editor.sounds_filter"),
+            image ? ImageExtensions : SoundExtensions));
     }
 
     /// <summary>Copies the valid files to the user folder. Returns how many were rejected.</summary>
@@ -399,8 +397,8 @@ public class AssetSlotViewModel
     public string FormatsText => _owner.FormatsText;
     public bool IsImage => _owner.IsImageList;
 
-    /// <summary>Image thumbnail. Loaded into memory so the file is not left locked.</summary>
-    public ImageSource? Thumbnail { get; }
+    /// <summary>Image thumbnail, loaded into memory so the file is not left locked.</summary>
+    public object? Thumbnail { get; }
 
     public ICommand RemoveCommand { get; }
     public ICommand BrowseCommand { get; }
@@ -409,28 +407,10 @@ public class AssetSlotViewModel
     {
         _owner = owner;
         FilePath = filePath;
-
-        if (filePath != null && owner.IsImageList)
-        {
-            try
-            {
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.DecodePixelWidth = 160;
-                bitmap.UriSource = new Uri(filePath);
-                bitmap.EndInit();
-                bitmap.Freeze();
-                Thumbnail = bitmap;
-            }
-            catch (Exception ex)
-            {
-                LogService.Log($"[CharacterEditor] ERROR loading the thumbnail of '{filePath}': {ex.Message}");
-            }
-        }
+        if (filePath != null && owner.IsImageList) Thumbnail = owner.LoadThumbnail(filePath);
 
         RemoveCommand = new RelayCommand(_ => _owner.Remove(this));
-        BrowseCommand = new RelayCommand(_ => _owner.Browse());
+        BrowseCommand = new RelayCommand(async _ => await _owner.Browse());
     }
 
     public int AddFiles(IEnumerable<string> files) => _owner.AddFiles(files);
