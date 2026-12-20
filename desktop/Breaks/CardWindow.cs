@@ -12,7 +12,7 @@ namespace Breaksy.Desktop.Breaks;
 /// <summary>A borderless card over the other windows that does not take the focus.</summary>
 public sealed class CardWindow : Window
 {
-    public CardWindow(string titleKey, Control card, bool centered)
+    public CardWindow(string titleKey, Control card)
     {
         Title = LocalizationService.Get(titleKey);
         WindowDecorations = WindowDecorations.None;
@@ -34,11 +34,9 @@ public sealed class CardWindow : Window
             var area = screen.WorkingArea;
             var size = PixelSize.FromSize(ClientSize, screen.Scaling);
 
-            // The options card sits above the character, in the same corner
+            // Above the character, in the same corner
             var above = PixelSize.FromSize(new Size(8, 180), screen.Scaling);
-            Position = centered
-                ? new PixelPoint(area.X + (area.Width - size.Width) / 2, area.Y + (area.Height - size.Height) / 2)
-                : new PixelPoint(area.Right - size.Width - above.Width, area.Bottom - above.Height - size.Height);
+            Position = new PixelPoint(area.Right - size.Width - above.Width, area.Bottom - above.Height - size.Height);
         };
     }
 }

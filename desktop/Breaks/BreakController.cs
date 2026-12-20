@@ -17,8 +17,8 @@ using Breaksy.ViewModels;
 namespace Breaksy.Desktop.Breaks;
 
 /// <summary>
-/// Shows the break windows and locks the keyboard as the state asks for. Windows behaves like the WPF
-/// app: cards over the desktop and a keyboard hook. Elsewhere the lock needs the screens covered.
+/// Shows the break windows and locks the keyboard as the state asks for. Up to the Intermediate level
+/// it behaves like the WPF app, with a card in the corner; at the Strict level the break covers every screen.
 /// </summary>
 public sealed class BreakController : IDisposable
 {
@@ -28,23 +28,20 @@ public sealed class BreakController : IDisposable
     private readonly MainViewModel _viewModel;
     private readonly Window _character;
     private readonly Func<InterruptionLevel> _level;
-    private readonly bool _coverScreens;
     private readonly IKeyboardLock? _keyboard;
     private readonly DispatcherTimer _lockTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private readonly List<CoverWindow> _covers = [];
     private CardWindow? _options;
-    private CardWindow? _timeUp;
     private BlockViewModel? _block;
     private int _attempts;
 
     public BreakController(BreaksyStateMachine states, MainViewModel viewModel, Window character,
-        Func<InterruptionLevel> level, bool coverScreens, IKeyboardLock? keyboard)
+        Func<InterruptionLevel> level, IKeyboardLock? keyboard)
     {
         _states = states;
         _viewModel = viewModel;
         _character = character;
         _level = level;
-        _coverScreens = coverScreens;
         _keyboard = keyboard;
         _lockTimer.Tick += (_, _) => TryLock();
         _states.StateChanged += OnStateChanged;
@@ -52,7 +49,7 @@ public sealed class BreakController : IDisposable
 
     /// <summary>Windows currently open, for the screenshots.</summary>
     public IEnumerable<Window> Windows =>
-        new Window?[] { _timeUp, _options }.OfType<Window>().Concat(_covers.Take(1));
+        new Window?[] { _options }.OfType<Window>().Concat(_covers.Take(1));
 
     private void OnStateChanged(object? sender, BreaksyStateChangedEventArgs e) => Update(e.NewState);
 
@@ -60,20 +57,18 @@ public sealed class BreakController : IDisposable
     {
         var level = _level();
         var locks = InterruptionPolicy.LocksKeyboard(level, state);
-        var cover = locks && _coverScreens;
+        var cover = locks && level == InterruptionLevel.Strict;
 
         CloseCards();
         if (InterruptionPolicy.ShowsOptions(state) || cover) _block ??= new BlockViewModel(_states);
 
         if (cover)
         {
-            ShowCovers(state, level);
+            ShowCovers(state);
         }
         else
         {
             CloseCovers();
-            // The centered warning first, so the options stay on top of it
-            if (InterruptionPolicy.ShowsTimeUp(level, state)) _timeUp = ShowTimeUp(state);
             if (InterruptionPolicy.ShowsOptions(state)) _options = ShowOptions();
         }
 
@@ -85,15 +80,16 @@ public sealed class BreakController : IDisposable
         }
 
         _attempts = 0;
-        // A cover has to be on screen before the system lets it take the keyboard
-        if (cover) _lockTimer.Start();
-        else TryLock();
+        // Retries until the system lets go of the keyboard. A cover has to be on screen first.
+        _lockTimer.Start();
+        if (!cover) TryLock();
     }
 
     private void TryLock()
     {
         var target = _covers.Count > 0 ? _covers[0] : _character;
-        if (_covers.Count > 0) target.Activate();
+        // Outside Windows the keyboard is taken through a window, which should have the focus
+        if (!OperatingSystem.IsWindows()) target.Activate();
 
         if (_keyboard?.Lock(target) == true || ++_attempts >= LockAttempts) _lockTimer.Stop();
         if (_attempts >= LockAttempts) LogService.Log("[BreakController] The keyboard could not be locked");
@@ -103,23 +99,13 @@ public sealed class BreakController : IDisposable
     {
         var card = BreakViews.Card(216, 20, new Thickness(20, 18),
             BreakViews.Heading("block.heading", 25), BreakViews.Options(_block!));
-        var window = new CardWindow("block.title", card, centered: false);
-        window.Show();
-        return window;
-    }
-
-    private static CardWindow ShowTimeUp(BreaksyState state)
-    {
-        var card = BreakViews.Card(480, 24, new Thickness(40, 26, 40, 32),
-            BreakViews.Heading("timeup.heading", 44, "DangerBrush"),
-            BreakViews.Message(state == BreaksyState.Blocked1 ? "timeup.can_extend" : "timeup.no_extend"));
-        var window = new CardWindow("timeup.title", card, centered: true);
+        var window = new CardWindow("block.title", card);
         window.Show();
         return window;
     }
 
     // The covers stay open from the block to the end of the break; only their content changes
-    private void ShowCovers(BreaksyState state, InterruptionLevel level)
+    private void ShowCovers(BreaksyState state)
     {
         if (_covers.Count == 0)
         {
@@ -143,9 +129,8 @@ public sealed class BreakController : IDisposable
         }
         else
         {
-            var strict = level == InterruptionLevel.Strict;
-            content.Add(BreakViews.Heading(strict ? "timeup.heading" : "block.heading", 36, strict ? "DangerBrush" : "TextBrush"));
-            if (strict) content.Add(BreakViews.Message(state == BreaksyState.Blocked1 ? "timeup.can_extend" : "timeup.no_extend"));
+            content.Add(BreakViews.Heading("timeup.heading", 36, "DangerBrush"));
+            content.Add(BreakViews.Message(state == BreaksyState.Blocked1 ? "timeup.can_extend" : "timeup.no_extend"));
             var options = BreakViews.Options(_block!);
             options.Margin = new Thickness(0, 16, 0, 0);
             content.Add(options);
@@ -166,9 +151,7 @@ public sealed class BreakController : IDisposable
     private void CloseCards()
     {
         _options?.Close();
-        _timeUp?.Close();
         _options = null;
-        _timeUp = null;
         _block?.Dispose();
         _block = null;
     }

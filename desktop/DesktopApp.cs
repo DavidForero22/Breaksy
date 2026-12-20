@@ -118,7 +118,7 @@ public sealed class DesktopApp : Application
             : null;
 
         var breaks = new BreakController(_states, _viewModel, window, () => forced ?? _settings.InterruptionLevel,
-            coverScreens: !OperatingSystem.IsWindows() || args.Contains("--cubrir"), keyboard);
+            keyboard);
         window.Closing += (_, _) => breaks.Dispose();
 
         desktop.Exit += (_, _) =>
