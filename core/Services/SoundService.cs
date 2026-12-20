@@ -2,9 +2,6 @@
 // Copyright (C) 2026 DavidForero22
 // Additional term under GPL section 7(b): see NOTICE.
 
-using System.IO;
-using System.Windows.Media;
-using System.Windows.Threading;
 using Breaksy.Models;
 
 namespace Breaksy.Services;
@@ -17,6 +14,7 @@ namespace Breaksy.Services;
 /// is on: then audio/system/fallback.mp3 plays in its place.
 /// The only built-in sound is the alarm when the waiting time ends (audio/system/wakeup_alarm.wav),
 /// which the user or a pack can replace with any file in audio/waiting/alarm.
+/// Playing the files is left to the interface (see <see cref="IAudioPlayer"/>).
 /// </summary>
 public class SoundService : IDisposable
 {
@@ -27,26 +25,25 @@ public class SoundService : IDisposable
 
     private readonly BreaksyStateMachine _stateMachine;
     private readonly SettingsService _settings;
-    private readonly DispatcherTimer _blockedTimer;
+    private readonly ICountdownTimer _blockedTimer;
     private readonly Random _random = new();
-    private readonly MediaPlayer _alarmPlayer;
-    private bool _alarmActive;
+    private readonly IAudioPlayer _player;
 
-    // One player per sound being played, so two events that fire at once (for example
-    // "resume" and the Awaken line) do not cut each other off. Kept here so they are not collected.
-    private readonly HashSet<MediaPlayer> _activePlayers = [];
+    // The alarm while it rings; null when it is silent
+    private ISound? _alarm;
 
     private int _blockedSeconds = 0;
 
-    public SoundService(BreaksyStateMachine stateMachine, SettingsService settings)
+    public SoundService(BreaksyStateMachine stateMachine, SettingsService settings,
+        ICountdownTimer blockedTimer, IAudioPlayer player)
     {
         _stateMachine = stateMachine;
         _settings = settings;
-        _alarmPlayer = new MediaPlayer();
-        _alarmPlayer.MediaEnded += OnAlarmEnded;
+        _player = player;
 
         // Secondary timer used only to count the time spent INSIDE blocks
-        _blockedTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _blockedTimer = blockedTimer;
+        _blockedTimer.Interval = TimeSpan.FromSeconds(1);
         _blockedTimer.Tick += OnBlockedTimerTick;
 
         _stateMachine.StateChanged += OnStateChanged;
@@ -150,10 +147,10 @@ public class SoundService : IDisposable
     private void OnSettingsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName is not (nameof(SettingsService.IsSoundMuted) or SettingsService.AudioSettingsProperty)
-            || !_alarmActive) return;
+            || _alarm == null) return;
 
-        if (IsAlarmMuted) _alarmPlayer.Pause();
-        else _alarmPlayer.Play();
+        if (IsAlarmMuted) _alarm.Pause();
+        else _alarm.Resume();
     }
 
     private void StartWakeupAlarm()
@@ -173,27 +170,16 @@ public class SoundService : IDisposable
             if (files.Length == 0) return;
         }
 
-        _alarmActive = true;
         var alarm = files[_random.Next(files.Length)];
         LogService.Log($"[SoundService] ALARM -> {Path.GetFileName(alarm)}");
-        _alarmPlayer.Open(new Uri(alarm));
-        _alarmPlayer.Play();
+        // It repeats until the user restarts the cycle (leaves Waiting)
+        _alarm = _player.Play(alarm, loop: true);
     }
 
     private void StopWakeupAlarm()
     {
-        if (!_alarmActive) return;
-        _alarmActive = false;
-        _alarmPlayer.Stop();
-        _alarmPlayer.Close();
-    }
-
-    // The alarm repeats until the user restarts the cycle (leaves Waiting)
-    private void OnAlarmEnded(object? sender, EventArgs e)
-    {
-        if (!_alarmActive || IsAlarmMuted) return;
-        _alarmPlayer.Position = TimeSpan.Zero;
-        _alarmPlayer.Play();
+        _alarm?.Dispose();
+        _alarm = null;
     }
 
     /// <summary>
@@ -219,7 +205,7 @@ public class SoundService : IDisposable
 
         var targetFile = files.Length == 1 ? files[0] : files[_random.Next(files.Length)];
         LogService.Log($"[SoundService] PLAYING -> {Path.GetFileName(targetFile)}");
-        Play(targetFile);
+        _player.Play(targetFile, loop: false);
     }
 
     // Default sound: only when the developer option is on and the file exists
@@ -238,30 +224,6 @@ public class SoundService : IDisposable
         file.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase) ||
         file.EndsWith(".wav", StringComparison.OrdinalIgnoreCase);
 
-    private void Play(string file)
-    {
-        var player = new MediaPlayer();
-        _activePlayers.Add(player);
-
-        void Release(object? sender, EventArgs e)
-        {
-            player.MediaEnded -= Release;
-            player.MediaFailed -= Failed;
-            player.Close();
-            _activePlayers.Remove(player);
-        }
-        void Failed(object? sender, ExceptionEventArgs e)
-        {
-            LogService.Log($"[SoundService] ERROR playing '{Path.GetFileName(file)}': {e.ErrorException?.Message}");
-            Release(sender, e);
-        }
-
-        player.MediaEnded += Release;
-        player.MediaFailed += Failed;
-        player.Open(new Uri(file));
-        player.Play();
-    }
-
     public void Dispose()
     {
         _stateMachine.StateChanged -= OnStateChanged;
@@ -269,9 +231,7 @@ public class SoundService : IDisposable
         _settings.PropertyChanged -= OnSettingsChanged;
         _blockedTimer.Tick -= OnBlockedTimerTick;
         _blockedTimer.Stop();
-        foreach (var player in _activePlayers) player.Close();
-        _activePlayers.Clear();
-        _alarmPlayer.MediaEnded -= OnAlarmEnded;
-        _alarmPlayer.Close();
+        _alarm = null;
+        _player.Dispose(); // stops whatever is playing
     }
 }

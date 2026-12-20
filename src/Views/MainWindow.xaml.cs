@@ -40,7 +40,7 @@ public partial class MainWindow : Window
         // Before the character is drawn, so it starts with the saved pack
         _packService.ApplySaved(_settingsService);
 
-        _soundService = new SoundService(_stateMachine, _settingsService);
+        _soundService = new SoundService(_stateMachine, _settingsService, new DispatcherCountdownTimer(), new WpfAudioPlayer());
 
         _viewModel = new MainViewModel(_stateMachine, _settingsService, OpenSettingsWindow, Close,
             new DispatcherCountdownTimer(), action => Application.Current?.Dispatcher.BeginInvoke(action), WpfImageSize.Read);
