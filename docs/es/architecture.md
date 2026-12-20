@@ -42,6 +42,7 @@ En `src/Breaksy.csproj` se eliminan los `using` implícitos de `System.Windows.F
 core/                          # Breaksy.Core (net10.0): lógica sin interfaz ni nada de Windows
 ├── Models/                    # Enumeraciones sin lógica
 └── Services/                  # Estados, ajustes, idiomas, recursos, packs y registro
+desktop/                       # Aplicación Avalonia (Windows y Linux), en construcción; comparte core/
 src/                           # La aplicación (WPF)
 ├── Program.cs                 # Punto de entrada: Velopack y arranque de WPF
 ├── App.xaml(.cs)              # Recursos globales y captura de errores no controlados
@@ -71,6 +72,8 @@ Al cerrar `MainWindow` se liberan todos los servicios y se cierran el resto de v
 ### Servicios (`core/Services/` y `src/Services/`)
 
 Los que no dependen de Windows viven en `core/Services/`: `BreaksyStateMachine`, sus argumentos, `SettingsService`, `CharacterImageService`, `AssetPaths`, `PackService`, `LocalizationService` y `LogService`. La aplicación les pasa lo que depende de WPF: el temporizador (`ICountdownTimer`, implementado por `DispatcherCountdownTimer`) y la lectura del tamaño de una imagen (`WpfImageSize`).
+
+`MainViewModel` también está en `core/ViewModels/`, para que lo usen la app WPF y la de Avalonia (`desktop/`). Esta última solo tiene, por ahora, el personaje, su menú, los temas y la bandeja. Se arranca con `dotnet run --project desktop`; con `-- --rapido` el ciclo dura menos de un minuto.
 
 | Clase | Responsabilidad |
 |---|---|

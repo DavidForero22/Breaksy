@@ -42,6 +42,7 @@ There is no dependency injection container or MVVM library: `MainWindow` creates
 core/                          # Breaksy.Core (net10.0): logic with no interface and nothing Windows-only
 ├── Models/                    # Enums without logic
 └── Services/                  # States, settings, languages, assets, packs and log
+desktop/                       # Avalonia application (Windows and Linux), in progress; shares core/
 src/                           # The application (WPF)
 ├── Program.cs                 # Entry point: Velopack and WPF startup
 ├── App.xaml(.cs)              # Global resources and unhandled error capture
@@ -71,6 +72,8 @@ When `MainWindow` closes, all services are disposed and the remaining windows ar
 ### Services (`core/Services/` and `src/Services/`)
 
 Those that do not depend on Windows live in `core/Services/`: `BreaksyStateMachine`, its event arguments, `SettingsService`, `CharacterImageService`, `AssetPaths`, `PackService`, `LocalizationService` and `LogService`. The application hands them what depends on WPF: the timer (`ICountdownTimer`, implemented by `DispatcherCountdownTimer`) and reading the size of an image (`WpfImageSize`).
+
+`MainViewModel` lives in `core/ViewModels/` too, so that both the WPF app and the Avalonia one (`desktop/`) use it. For now the latter only has the character, its menu, the themes and the tray icon. Run it with `dotnet run --project desktop`; with `-- --rapido` a cycle takes less than a minute.
 
 | Class | Responsibility |
 |---|---|
