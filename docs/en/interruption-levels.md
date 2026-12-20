@@ -64,6 +64,20 @@ The window:
 - Doesn't cover the whole screen or prevent using the mouse in other applications; its purpose is to make the block impossible to ignore.
 - Closes on its own when the block ends (when clicking **Rest** or **+5 minutes**).
 
+## The Avalonia app (`desktop/`)
+
+The app being built for Windows and Linux applies the same levels, with two differences:
+
+| Level | Windows | Linux |
+|---|---|---|
+| Light | Card in the corner | Same |
+| Intermediate | Card in the corner and keyboard locked | **Same as Strict** |
+| Strict | The break covers every screen and locks the keyboard | The break covers every screen and grabs the keyboard |
+
+- **Strict** covers the screen instead of showing the centered `TimeUpWindow`, so that it really interrupts.
+- **On Linux, Intermediate is the same as Strict because of a system limitation.** The keyboard can only be grabbed for a window that has the focus. Showing just the card, as on Windows, was tried on Ubuntu (GNOME on Wayland): clicking on another program was enough to keep typing. Covering the screens prevents that click.
+- The Linux lock is soft: it depends on the desktop honouring the X11 grab.
+
 ## What all levels have in common
 
 - The images and audio of each state are the same at every level (see [State machine](state-machine.md#images-and-audio-per-state)).

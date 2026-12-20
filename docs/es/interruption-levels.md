@@ -64,6 +64,20 @@ La ventana:
 - No cubre toda la pantalla ni impide usar el ratón en otras aplicaciones; su función es hacer el bloqueo imposible de ignorar.
 - Se cierra sola al salir del bloqueo (al pulsar **Descansar** o **+5 minutos**).
 
+## La app de Avalonia (`desktop/`)
+
+La app en construcción para Windows y Linux aplica los mismos niveles, con dos diferencias:
+
+| Nivel | Windows | Linux |
+|---|---|---|
+| Ligero | Tarjeta en la esquina | Igual |
+| Intermedio | Tarjeta en la esquina y teclado bloqueado | **Igual que Estricto** |
+| Estricto | El descanso tapa todas las pantallas y bloquea el teclado | El descanso tapa todas las pantallas y captura el teclado |
+
+- **Estricto** tapa la pantalla en lugar de mostrar la ventana centrada de `TimeUpWindow`, para que interrumpa de verdad.
+- **En Linux, Intermedio es igual que Estricto por una limitación del sistema.** El teclado solo se puede capturar para una ventana que tenga el foco. Se probó a dejar solo la tarjeta, como en Windows, en Ubuntu (GNOME sobre Wayland): bastaba con hacer clic en otro programa para seguir escribiendo. Tapar las pantallas impide ese clic.
+- El bloqueo de Linux es suave: depende de que el escritorio respete la captura de X11.
+
 ## Lo que tienen en común todos los niveles
 
 - Las imágenes y los audios de cada estado son los mismos en todos los niveles (ver [Máquina de estados](state-machine.md#imágenes-y-audios-por-estado)).
