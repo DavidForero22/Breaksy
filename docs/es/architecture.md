@@ -73,7 +73,7 @@ Al cerrar `MainWindow` se liberan todos los servicios y se cierran el resto de v
 
 Los que no dependen de Windows viven en `core/Services/`: `BreaksyStateMachine`, sus argumentos, `SettingsService`, `CharacterImageService`, `AssetPaths`, `PackService`, `LocalizationService` y `LogService`. La aplicación les pasa lo que depende de WPF: el temporizador (`ICountdownTimer`, implementado por `DispatcherCountdownTimer`) y la lectura del tamaño de una imagen (`WpfImageSize`).
 
-`MainViewModel` también está en `core/ViewModels/`, para que lo usen la app WPF y la de Avalonia (`desktop/`). Esta última solo tiene, por ahora, el personaje, su menú, los temas y la bandeja. Se arranca con `dotnet run --project desktop`; con `-- --rapido` el ciclo dura menos de un minuto.
+`MainViewModel` también está en `core/ViewModels/`, para que lo usen la app WPF y la de Avalonia (`desktop/`). Esta última tiene, por ahora, el personaje, su menú, los temas, la bandeja, las ventanas de descanso y el bloqueo del teclado; todavía no suena ni tiene configuración. En Windows se comporta como la app WPF; en Linux, a partir del nivel intermedio, el descanso tapa todas las pantallas y captura el teclado con X11 (bloqueo suave: el escritorio puede no respetarlo). `-- --nivel ligero|medio|estricto` prueba un nivel sin cambiar los ajustes. Se arranca con `dotnet run --project desktop`; con `-- --rapido` el ciclo dura menos de un minuto.
 
 | Clase | Responsabilidad |
 |---|---|
