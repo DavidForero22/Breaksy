@@ -25,6 +25,7 @@ public sealed class SettingsWindow : Window
 
     private readonly PreferencesViewModel _viewModel;
     private TabControl? _tabs;
+    private string _builtLanguage = "";
 
     public SettingsWindow(PreferencesViewModel viewModel, int tab = 0)
     {
@@ -44,8 +45,11 @@ public sealed class SettingsWindow : Window
         // The texts are plain strings, so the window is rebuilt when the language changes
         void OnChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(PreferencesViewModel.Themes))
-                Dispatcher.UIThread.Post(() => Build(_tabs!.SelectedIndex));
+            if (e.PropertyName != nameof(PreferencesViewModel.Themes)) return;
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (LocalizationService.Language != _builtLanguage) Build(_tabs!.SelectedIndex);
+            });
         }
         viewModel.PropertyChanged += OnChanged;
         Closed += (_, _) => viewModel.PropertyChanged -= OnChanged;
@@ -53,6 +57,7 @@ public sealed class SettingsWindow : Window
 
     private void Build(int tab)
     {
+        _builtLanguage = LocalizationService.Language;
         Title = Text("settings.title");
         _tabs = new TabControl
         {
@@ -196,7 +201,6 @@ public sealed class SettingsWindow : Window
         {
             Background = Brushes.Transparent,
             Margin = new Thickness(0, 8, 0, 0),
-            SelectionMode = SelectionMode.Single | SelectionMode.AlwaysSelected,
             ItemsPanel = new FuncTemplate<Panel?>(() => new WrapPanel())
         };
         if (named) list.DisplayMemberBinding = new Binding("Name");
