@@ -13,6 +13,7 @@ What Breaksy does when work time is up depending on the chosen level, and how ea
 - [Light](#light)
 - [Intermediate](#intermediate)
 - [Strict](#strict)
+- [The Avalonia app](#the-avalonia-app-desktop)
 - [What all levels have in common](#what-all-levels-have-in-common)
 - [Implementation](#implementation)
 - [Keyboard lock](#keyboard-lock)

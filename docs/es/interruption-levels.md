@@ -13,6 +13,7 @@ Qué hace Breaksy cuando se acaba el tiempo de trabajo según el nivel elegido, 
 - [Ligero](#ligero)
 - [Intermedio](#intermedio)
 - [Estricto](#estricto)
+- [La app de Avalonia](#la-app-de-avalonia-desktop)
 - [Lo que tienen en común todos los niveles](#lo-que-tienen-en-común-todos-los-niveles)
 - [Implementación](#implementación)
 - [Bloqueo de teclado](#bloqueo-de-teclado)
