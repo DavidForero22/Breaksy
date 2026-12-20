@@ -3,9 +3,17 @@
 // Additional term under GPL section 7(b): see NOTICE.
 
 using Avalonia;
-using Breaksy.Desktop;
 using Breaksy.Services;
 
-LogService.EntryAdded += Console.WriteLine;
+namespace Breaksy.Desktop;
 
-return AppBuilder.Configure<DesktopApp>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+internal static class Program
+{
+    // Windows needs a single-threaded apartment on the UI thread (sound, clipboard, drag and drop)
+    [STAThread]
+    public static int Main(string[] args)
+    {
+        LogService.EntryAdded += Console.WriteLine;
+        return AppBuilder.Configure<DesktopApp>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+    }
+}

@@ -11,6 +11,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
+using Breaksy.Desktop.Audio;
 using Breaksy.Desktop.Breaks;
 using Breaksy.Desktop.Keyboard;
 using Breaksy.Models;
@@ -84,6 +85,18 @@ public sealed class DesktopApp : Application
 
         PackService.CreateDefault().ApplySaved(_settings);
 
+        IAudioPlayer? audio = OperatingSystem.IsWindows() ? new WindowsAudioPlayer()
+            : OperatingSystem.IsLinux() ? new LinuxAudioPlayer()
+            : null;
+
+        // --probar-sonido: plays the two sounds that come with the app, to check the system can
+        if (desktop.Args?.Contains("--probar-sonido") == true && audio != null)
+            foreach (var file in AssetPaths.FindFiles(Path.Combine("audio", "system"), "*.*", _ => true))
+                audio.Play(file, loop: false);
+
+        var sounds = audio == null ? null
+            : new SoundService(_states, _settings, new AvaloniaCountdownTimer(), audio);
+
         CharacterWindow? window = null;
         _viewModel = new MainViewModel(_states, _settings,
             openSettingsAction: () => { }, // the settings window is not ported yet
@@ -124,13 +137,14 @@ public sealed class DesktopApp : Application
         desktop.Exit += (_, _) =>
         {
             _viewModel.Dispose();
+            sounds?.Dispose();
             _states.Dispose();
         };
 
         TrayIcon.SetIcons(this, [new CharacterTrayIcon(_viewModel, _states, window.BringBack).Icon]);
 
         // --captura <file.png>: saves what the windows draw and quits, to review them.
-        // --estado aviso|bloqueo|descanso starts in that state.
+        // --estado aviso|bloqueo|descanso|espera starts in that state.
         if (shot != null)
         {
             BreaksyState? start = args.SkipWhile(a => a != "--estado").Skip(1).FirstOrDefault() switch
@@ -138,6 +152,7 @@ public sealed class DesktopApp : Application
                 "aviso" => BreaksyState.Warning,
                 "bloqueo" => BreaksyState.Blocked1,
                 "descanso" => BreaksyState.Sleeping,
+                "espera" => BreaksyState.Waiting,
                 _ => null
             };
             if (start != null) DispatcherTimer.RunOnce(() => _states.ForceState(start.Value), TimeSpan.FromSeconds(1));
