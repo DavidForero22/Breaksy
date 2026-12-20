@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Avalonia application for Windows and Linux. It will replace src/ once it does everything src/ does. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Breaksy.Desktop</RootNamespace>
+    <AssemblyName>Breaksy.Desktop</AssemblyName>
+    <ApplicationIcon>..\assets\icon\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\core\Breaksy.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\assets\**\*.*" Link="assets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\LICENSE" Link="licenses\LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\NOTICE" Link="licenses\NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\src\Fonts\OFL-*.txt" Link="licenses\fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Fonts and colour palettes are shared with the WPF app, so there is only one copy of each -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\src\Fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\src\Themes\Horizonte.Light.xaml" LogicalName="Palette.Light" />
+    <EmbeddedResource Include="..\src\Themes\Horizonte.Dark.xaml" LogicalName="Palette.Dark" />
+  </ItemGroup>
+</Project>
