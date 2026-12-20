@@ -163,10 +163,24 @@ pseudoclases](https://docs.avaloniaui.net/docs/migration/wpf/styling), y para `D
 
 Si el bloqueo suave no te convence para Linux, no merece la pena portar: quedaría un recordatorio más.
 
+## Resultado del prototipo (20 de diciembre de 2026)
+
+Probado con [`prototype/linux`](../prototype/linux/README.md) en una máquina virtual con Ubuntu (GNOME
+sobre Wayland, un solo monitor). El autor confirma que todo funciona; del registro:
+
+- La captura de X11 desde XWayland fue aceptada, sin tocar ningún ajuste de GNOME
+  (`xwayland-allow-grabs` sin activar).
+- Durante el descanso llegaron a Breaksy Alt+Tab, Alt+F4, Ctrl+Alt+flechas y Suprimir, sin perder el
+  foco en ningún momento.
+- El sonido (wav) salió por `pw-play`.
+
+**La pantalla de descanso retiene el teclado en este equipo.** Las tres preguntas salen bien.
+
 ## Sin comprobar
 
-- Todo el comportamiento en Linux y Mac: no se ha ejecutado nada.
-- Que la inhibición de atajos funcione desde XWayland.
+- Mac.
+- La tecla Super: no aparece en el registro.
+- Kubuntu (KDE), sesiones X11, varios monitores, un equipo real y sonidos mp3.
 - La tecla exacta con la que GNOME y KDE permiten salir de la inhibición.
 - Que `loginctl lock-session` bloquee la pantalla en GNOME y KDE.
 - Si macOS frena el temporizador de una app en segundo plano (App Nap).
