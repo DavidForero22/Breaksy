@@ -14,6 +14,7 @@ using Avalonia.Threading;
 using Breaksy.Desktop.Audio;
 using Breaksy.Desktop.Breaks;
 using Breaksy.Desktop.Keyboard;
+using Breaksy.Desktop.Settings;
 using Breaksy.Models;
 using Breaksy.Services;
 using Breaksy.ViewModels;
@@ -31,8 +32,15 @@ public sealed class DesktopApp : Application
 
     public override void Initialize()
     {
-        Styles.Add(new FluentTheme());
-        Resources.MergedDictionaries.Add(Palette.Create());
+        var palette = Palette.Create();
+        var theme = new FluentTheme();
+        foreach (var variant in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+        {
+            var colors = (ResourceDictionary)palette.ThemeDictionaries[variant];
+            theme.Palettes[variant] = new ColorPaletteResources { Accent = ((SolidColorBrush)colors["AccentBrush"]!).Color };
+        }
+        Styles.Add(theme);
+        Resources.MergedDictionaries.Add(palette);
         AddPillStyle("accent-pill", "AccentBrush", "AccentTextBrush", "AccentBrush", "AccentHoverBrush", "AccentHoverBrush");
         AddPillStyle("secondary-pill", "PaperBrush", "TextBrush", "BorderBrush", "PaperBrush", "StrongBorderBrush");
     }
@@ -98,8 +106,25 @@ public sealed class DesktopApp : Application
             : new SoundService(_states, _settings, new AvaloniaCountdownTimer(), audio);
 
         CharacterWindow? window = null;
+        PreferencesViewModel? preferences = null;
+        SettingsWindow? settings = null;
+
+        // A single window: if it is already open it is brought to the front
+        void OpenSettings(int tab)
+        {
+            if (settings != null)
+            {
+                settings.WindowState = WindowState.Normal;
+                settings.Activate();
+                return;
+            }
+            settings = new SettingsWindow(preferences ??= new PreferencesViewModel(_settings, _states), tab);
+            settings.Closed += (_, _) => settings = null;
+            settings.Show();
+        }
+
         _viewModel = new MainViewModel(_states, _settings,
-            openSettingsAction: () => { }, // the settings window is not ported yet
+            openSettingsAction: () => OpenSettings(0),
             closeAction: () => window!.Close(),
             new AvaloniaCountdownTimer(), action => Dispatcher.UIThread.Post(action),
             stream =>
@@ -132,7 +157,18 @@ public sealed class DesktopApp : Application
 
         var breaks = new BreakController(_states, _viewModel, window, () => forced ?? _settings.InterruptionLevel,
             keyboard);
+        breaks.LockFailed += () => _settings.IsKeyboardBlockAvailable = false;
         window.Closing += (_, _) => breaks.Dispose();
+
+        // --ajustes general|app|dev: starts with the settings open
+        var page = args.SkipWhile(a => a != "--ajustes").Skip(1).FirstOrDefault() switch
+        {
+            "general" => 0,
+            "app" => 1,
+            "dev" => 2,
+            _ => -1
+        };
+        if (page >= 0) DispatcherTimer.RunOnce(() => OpenSettings(page), TimeSpan.FromSeconds(1));
 
         desktop.Exit += (_, _) =>
         {
@@ -161,7 +197,7 @@ public sealed class DesktopApp : Application
             {
                 window.SaveScreenshot(shot);
                 var number = 0;
-                foreach (var other in breaks.Windows)
+                foreach (var other in breaks.Windows.Concat(settings == null ? [] : [(Window)settings]))
                     CharacterWindow.SaveScreenshot(other, Path.ChangeExtension(shot, $"{++number}.png"));
                 window.Close();
             }, TimeSpan.FromSeconds(3));

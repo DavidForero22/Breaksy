@@ -130,9 +130,10 @@ public sealed class CharacterWindow : Window
     {
         var pause = new MenuItem { Command = _viewModel.PauseCommand };
         var activation = new MenuItem { Command = _viewModel.ToggleActivationCommand, Icon = Icons.Create(Icons.Power) };
+        var settings = new MenuItem { Command = _viewModel.OpenSettingsCommand, Icon = Icons.Create(Icons.Gear) };
         var close = new MenuItem { Command = _viewModel.CloseCommand, Icon = Icons.Create(Icons.Close, "DangerBrush") };
 
-        var menu = new ContextMenu { ItemsSource = new Control[] { pause, activation, new Separator(), close } };
+        var menu = new ContextMenu { ItemsSource = new Control[] { pause, activation, new Separator(), settings, new Separator(), close } };
         menu.Opening += (_, _) =>
         {
             pause.Header = _viewModel.PauseMenuHeader;
@@ -140,6 +141,7 @@ public sealed class CharacterWindow : Window
             pause.Icon = Icons.Create(_viewModel.State == BreaksyState.Paused ? Icons.Play : Icons.Pause);
             activation.Header = _viewModel.ActivationMenuHeader;
             activation.IsEnabled = _viewModel.CanToggleActivation;
+            settings.Header = LocalizationService.Get("menu.settings");
             close.Header = LocalizationService.Get("menu.close");
         };
         return menu;

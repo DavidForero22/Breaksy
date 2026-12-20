@@ -37,6 +37,9 @@ public sealed class BreakController : IDisposable
     private BlockViewModel? _block;
     private int _attempts;
 
+    /// <summary>Raised when the system never let go of the keyboard.</summary>
+    public event Action? LockFailed;
+
     public BreakController(BreaksyStateMachine states, MainViewModel viewModel, Window character,
         Func<InterruptionLevel> level, IKeyboardLock? keyboard)
     {
@@ -93,8 +96,12 @@ public sealed class BreakController : IDisposable
         // Outside Windows the keyboard is taken through a window, which should have the focus
         if (!OperatingSystem.IsWindows()) target.Activate();
 
-        if (_keyboard?.Lock(target) == true || ++_attempts >= LockAttempts) _lockTimer.Stop();
-        if (_attempts >= LockAttempts) LogService.Log("[BreakController] The keyboard could not be locked");
+        var locked = _keyboard?.Lock(target) == true;
+        if (locked || ++_attempts >= LockAttempts) _lockTimer.Stop();
+        if (locked || _keyboard == null || _attempts < LockAttempts) return;
+
+        LogService.Log("[BreakController] The keyboard could not be locked");
+        LockFailed?.Invoke();
     }
 
     private CardWindow ShowOptions()

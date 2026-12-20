@@ -21,6 +21,7 @@ public sealed class CharacterTrayIcon
         show.Click += (_, _) => showCharacter();
         var toggle = new NativeMenuItem { Command = viewModel.ToggleActivationCommand };
         var pause = new NativeMenuItem { Command = viewModel.PauseCommand };
+        var settings = new NativeMenuItem { Command = viewModel.OpenSettingsCommand };
         var close = new NativeMenuItem();
         close.Click += (_, _) => viewModel.CloseCommand.Execute(null);
 
@@ -30,7 +31,7 @@ public sealed class CharacterTrayIcon
             Command = new RelayCommand(_ => showCharacter()),
             Menu = new NativeMenu
             {
-                show, new NativeMenuItemSeparator(), toggle, pause, new NativeMenuItemSeparator(), close
+                show, new NativeMenuItemSeparator(), toggle, pause, new NativeMenuItemSeparator(), settings, new NativeMenuItemSeparator(), close
             }
         };
 
@@ -41,6 +42,7 @@ public sealed class CharacterTrayIcon
             toggle.IsEnabled = viewModel.CanToggleActivation;
             pause.Header = viewModel.PauseMenuHeader;
             pause.IsEnabled = viewModel.CanPause;
+            settings.Header = LocalizationService.Get("menu.settings");
             close.Header = LocalizationService.Get("menu.close");
             Icon.ToolTipText = $"Breaksy - {viewModel.StateText}";
         }
