@@ -93,11 +93,8 @@ public partial class MainWindow : Window
     private void OnStateChanged(object? sender, BreaksyStateChangedEventArgs e)
     {
         var level = _settingsService.InterruptionLevel;
-        bool isBlocked = e.NewState is BreaksyState.Blocked1 or BreaksyState.Blocked2;
 
-        // Keyboard lock: only at the Intermediate level or higher
-        bool requiresKeyboardBlock = level >= InterruptionLevel.Intermediate
-            && (isBlocked || e.NewState == BreaksyState.Sleeping);
+        bool requiresKeyboardBlock = InterruptionPolicy.LocksKeyboard(level, e.NewState);
         if (requiresKeyboardBlock && _settingsService.IsKeyboardBlockAvailable)
         {
             _keyboardHook.SuppressKeys = true;
@@ -117,9 +114,8 @@ public partial class MainWindow : Window
         }
 
         // Block windows management
-        // Centered warning window: Strict level only.
-        // It is shown before the options window so the latter stays on top.
-        bool requiresTimeUpWindow = level == InterruptionLevel.Strict && isBlocked;
+        // The centered warning is shown before the options window so the latter stays on top.
+        bool requiresTimeUpWindow = InterruptionPolicy.ShowsTimeUp(level, e.NewState);
 
         if (requiresTimeUpWindow && _timeUpWindow == null)
         {
@@ -132,8 +128,7 @@ public partial class MainWindow : Window
             _timeUpWindow = null;
         }
 
-        // The options window also appears during warnings, so the user can rest before the block
-        bool requiresBlockWindow = isBlocked || e.NewState is BreaksyState.Warning or BreaksyState.SeriousWarning;
+        bool requiresBlockWindow = InterruptionPolicy.ShowsOptions(e.NewState);
 
         if (requiresBlockWindow && _blockWindow == null)
         {
