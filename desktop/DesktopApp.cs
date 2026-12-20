@@ -91,7 +91,8 @@ public sealed class DesktopApp : Application
             _states.SleepDuration = TimeSpan.FromSeconds(10);
         }
 
-        PackService.CreateDefault().ApplySaved(_settings);
+        var packs = PackService.CreateDefault();
+        packs.ApplySaved(_settings);
 
         IAudioPlayer? audio = OperatingSystem.IsWindows() ? new WindowsAudioPlayer()
             : OperatingSystem.IsLinux() ? new LinuxAudioPlayer()
@@ -108,6 +109,7 @@ public sealed class DesktopApp : Application
         CharacterWindow? window = null;
         PreferencesViewModel? preferences = null;
         SettingsWindow? settings = null;
+        Customization? customization = null;
 
         // A single window: if it is already open it is brought to the front
         void OpenSettings(int tab)
@@ -118,7 +120,8 @@ public sealed class DesktopApp : Application
                 settings.Activate();
                 return;
             }
-            settings = new SettingsWindow(preferences ??= new PreferencesViewModel(_settings, _states), tab);
+            settings = new SettingsWindow(preferences ??= new PreferencesViewModel(_settings, _states),
+                _ => customization ??= new Customization(_settings, packs, () => settings), tab);
             settings.Closed += (_, _) => settings = null;
             settings.Show();
         }
@@ -165,10 +168,15 @@ public sealed class DesktopApp : Application
         {
             "general" => 0,
             "app" => 1,
-            "dev" => 2,
+            "custom" or "editor" => 2,
+            "dev" => 3,
             _ => -1
         };
-        if (page >= 0) DispatcherTimer.RunOnce(() => OpenSettings(page), TimeSpan.FromSeconds(1));
+        if (page >= 0) DispatcherTimer.RunOnce(() =>
+        {
+            customization = new Customization(_settings, packs, () => settings) { Section = args.Contains("editor") ? 1 : 0 };
+            OpenSettings(page);
+        }, TimeSpan.FromSeconds(1));
 
         desktop.Exit += (_, _) =>
         {

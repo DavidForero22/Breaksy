@@ -16,19 +16,20 @@ using Breaksy.ViewModels;
 namespace Breaksy.Desktop.Settings;
 
 /// <summary>
-/// The settings (src/Views/SettingsWindow.xaml). Autostart, updates, packs and the character editor
-/// are not ported yet.
+/// The settings (src/Views/SettingsWindow.xaml). Autostart and updates are not ported yet.
 /// </summary>
 public sealed class SettingsWindow : Window
 {
     private const string SourceUrl = "https://github.com/DavidForero22/Breaksy";
 
     private readonly PreferencesViewModel _viewModel;
+    private readonly Customization _custom;
     private TabControl? _tabs;
     private string _builtLanguage = "";
 
-    public SettingsWindow(PreferencesViewModel viewModel, int tab = 0)
+    public SettingsWindow(PreferencesViewModel viewModel, Func<SettingsWindow, Customization> customization, int tab = 0)
     {
+        _custom = customization(this);
         _viewModel = viewModel;
         DataContext = viewModel;
         Width = 920;
@@ -63,7 +64,11 @@ public sealed class SettingsWindow : Window
         {
             TabStripPlacement = Dock.Left,
             Padding = new Thickness(28, 16),
-            ItemsSource = new[] { Tab("tab.general", General()), Tab("tab.app", Application()), Tab("tab.dev", Developer()) },
+            ItemsSource = new[]
+            {
+                Tab("tab.general", General()), Tab("tab.app", Application()),
+                Tab("tab.custom", [CustomizationPage.Create(_custom)]), Tab("tab.dev", Developer())
+            },
             SelectedIndex = tab
         };
         Content = _tabs;
