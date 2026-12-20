@@ -1,8 +1,8 @@
 # Máquina de estados
 
-🌐 [English](../en/state-machine.md) | **Español**
+[⬅️ Volver al README](../../README.es.md)
 
-[← Volver al README](../../README.es.md)
+🌐 [English](../en/state-machine.md) | **Español**
 
 Cómo funciona el ciclo de trabajo y descanso de Breaksy: los estados del personaje, qué los hace cambiar, y qué imagen y qué audio corresponden a cada uno.
 
@@ -24,7 +24,7 @@ Cómo funciona el ciclo de trabajo y descanso de Breaksy: los estados del person
 
 ## Visión general
 
-Toda la lógica del ciclo vive en `src/Services/BreaksyStateMachine.cs`. La clase no toca la interfaz: expone el estado actual (`CurrentState`), el tiempo restante (`RemainingTime`) y si ya se ha usado la prórroga (`ExtensionUsed`), y publica dos eventos:
+Toda la lógica del ciclo vive en `core/Services/BreaksyStateMachine.cs`. La clase no toca la interfaz: expone el estado actual (`CurrentState`), el tiempo restante (`RemainingTime`) y si ya se ha usado la prórroga (`ExtensionUsed`), y publica dos eventos:
 
 - `StateChanged` (`BreaksyStateChangedEventArgs` con `OldState` y `NewState`): cada cambio de estado.
 - `Tick` (`TimeSpan`): cada segundo mientras hay una cuenta atrás activa.
@@ -38,7 +38,7 @@ El resto de la aplicación reacciona a esos eventos:
 | `MainWindow` | Activa o desactiva el bloqueo de teclado y abre o cierra las ventanas de bloqueo (ver [Niveles de interrupción](interruption-levels.md)). |
 | `BlockViewModel` | Muestra u oculta el botón **+5 minutos**. |
 
-Los estados están definidos en `src/Models/BreaksyState.cs`.
+Los estados están definidos en `core/Models/BreaksyState.cs`.
 
 ## Estados
 
@@ -123,7 +123,7 @@ Las opciones de menú se habilitan según el estado en `MainViewModel.UpdateVisu
 
 ## Temporizadores y duraciones
 
-La máquina usa un `DispatcherTimer` de 1 segundo que descuenta `RemainingTime` en cada tick. Al llegar a cero llama a `OnCountdownExpired()`, que decide el siguiente estado.
+La máquina usa un temporizador de 1 segundo (`ICountdownTimer`, que en WPF es un `DispatcherTimer`) que descuenta `RemainingTime` en cada tick. Al llegar a cero llama a `OnCountdownExpired()`, que decide el siguiente estado.
 
 | Propiedad | Valor por defecto | Configurable | Ajuste en `settings.json` |
 |---|---|---|---|

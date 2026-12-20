@@ -1,8 +1,8 @@
 # Guía de usuario
 
-🌐 [English](../en/user-guide.md) | **Español**
+[⬅️ Volver al README](../../README.es.md)
 
-[← Volver al README](../../README.es.md)
+🌐 [English](../en/user-guide.md) | **Español**
 
 ¡Bienvenido a **Breaksy**! Tu compañero virtual para cuidar la vista mientras trabajas con el ordenador.
 

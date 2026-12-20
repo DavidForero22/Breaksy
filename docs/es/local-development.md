@@ -1,8 +1,8 @@
 # Desarrollo local
 
-🌐 [English](../en/local-development.md) | **Español**
+[⬅️ Volver al README](../../README.es.md)
 
-[← Volver al README](../../README.es.md)
+🌐 [English](../en/local-development.md) | **Español**
 
 Todo lo necesario para compilar, ejecutar, depurar y publicar Breaksy por tu cuenta.
 
@@ -224,7 +224,7 @@ Los textos están en `assets/lang/en.json` y `assets/lang/es.json`. El XAML los 
 | `README.md` | Inglés | `README.es.md` es la versión en español. |
 | Documentación adicional | `docs/en/` y `docs/es/` | Mismo nombre de archivo en ambas carpetas, en inglés y en *kebab-case*. |
 
-Cada documento empieza con el selector de idioma, un enlace de vuelta al README (salvo el propio README) y un índice.
+Cada documento empieza con un enlace de vuelta al README (salvo el propio README), debajo el selector de idioma y un índice.
 
 ## Resolución de problemas
 

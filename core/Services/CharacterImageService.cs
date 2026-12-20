@@ -5,7 +5,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Windows.Media.Imaging;
 using Breaksy.Models;
 
 namespace Breaksy.Services;
@@ -18,9 +17,13 @@ public class CharacterImageService
     private static readonly string[] SupportedExtensions = [".png", ".jpg", ".jpeg", ".gif"];
     private readonly Random _random;
 
-    public CharacterImageService()
+    private readonly Func<Stream, (int Width, int Height)> _readSize;
+
+    /// <param name="readSize">Reads an image's pixel size; it depends on the interface's graphics library.</param>
+    public CharacterImageService(Func<Stream, (int Width, int Height)> readSize)
     {
         _random = new Random();
+        _readSize = readSize;
     }
 
     private static bool IsSupportedImage(string file) =>
@@ -81,9 +84,9 @@ public class CharacterImageService
             double sizeKb = fileInfo.Length / 1024.0;
 
             using var stream = File.OpenRead(chosenImagePath);
-            var frame = BitmapFrame.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
+            var (width, height) = _readSize(stream);
 
-            LogService.Log($"[CharacterImageService] ACTIVE ASSET: {fileInfo.Name} ({sizeKb:F1} KB, {frame.PixelWidth}x{frame.PixelHeight} px)");
+            LogService.Log($"[CharacterImageService] ACTIVE ASSET: {fileInfo.Name} ({sizeKb:F1} KB, {width}x{height} px)");
         }
         catch (Exception ex)
         {

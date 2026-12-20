@@ -12,7 +12,7 @@ namespace Breaksy.Services;
 
 /// <summary>
 /// Holds the application's global settings and saves them to %AppData%\Breaksy\settings.json.
-/// Start with Windows is not stored here: it lives in the registry (see <see cref="StartupService"/>).
+/// Start with Windows is not stored here: it each system stores it its own way (the registry on Windows).
 /// </summary>
 public class SettingsService : INotifyPropertyChanged
 {
@@ -187,7 +187,7 @@ public class SettingsService : INotifyPropertyChanged
     }
 
     private AppTheme _theme = AppTheme.System;
-    /// <summary>Colour theme; <see cref="ThemeService"/> applies it.</summary>
+    /// <summary>Colour theme; the interface applies it.</summary>
     public AppTheme Theme
     {
         get => _theme;

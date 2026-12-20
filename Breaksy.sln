@@ -4,6 +4,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Breaksy", "src\Breaksy.csproj", "{6F1B0A2E-8C2E-4B9A-9D4E-1A2B3C4D5E6F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Breaksy.Core", "core\Breaksy.Core.csproj", "{12A0A317-5E4F-4E9B-8751-31E39EB8472A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,6 +16,10 @@ Global
 		{6F1B0A2E-8C2E-4B9A-9D4E-1A2B3C4D5E6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F1B0A2E-8C2E-4B9A-9D4E-1A2B3C4D5E6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6F1B0A2E-8C2E-4B9A-9D4E-1A2B3C4D5E6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12A0A317-5E4F-4E9B-8751-31E39EB8472A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12A0A317-5E4F-4E9B-8751-31E39EB8472A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12A0A317-5E4F-4E9B-8751-31E39EB8472A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12A0A317-5E4F-4E9B-8751-31E39EB8472A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

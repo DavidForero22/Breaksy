@@ -1,8 +1,8 @@
 # Customization guide
 
-🌐 **English** | [Español](../es/customization-guide.md)
+[⬅️ Back to README](../../README.md)
 
-[← Back to README](../../README.md)
+🌐 **English** | [Español](../es/customization-guide.md)
 
 You can turn Breaksy into anything you like: your pet, a cartoon character, a meme... This guide explains how to change its **images** and its **sounds** without any programming knowledge.
 

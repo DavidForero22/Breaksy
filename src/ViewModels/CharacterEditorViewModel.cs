@@ -259,7 +259,7 @@ public class AssetListViewModel
 
     public AssetListViewModel(string relativeDir, AssetKind kind)
     {
-        _relativeDir = relativeDir;
+        _relativeDir = AssetPaths.ToLocalPath(relativeDir);
         _kind = kind;
         Refresh();
     }

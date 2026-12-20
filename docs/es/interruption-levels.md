@@ -1,8 +1,8 @@
 # Niveles de interrupción
 
-🌐 [English](../en/interruption-levels.md) | **Español**
+[⬅️ Volver al README](../../README.es.md)
 
-[← Volver al README](../../README.es.md)
+🌐 [English](../en/interruption-levels.md) | **Español**
 
 Qué hace Breaksy cuando se acaba el tiempo de trabajo según el nivel elegido, y cómo está implementado cada mecanismo.
 
@@ -22,7 +22,7 @@ Qué hace Breaksy cuando se acaba el tiempo de trabajo según el nivel elegido, 
 
 ## Resumen
 
-El nivel de interrupción se elige en **Configuración → Aplicación → Nivel de interrupción** y se guarda en `settings.json` (`InterruptionLevel`). Los valores están en `src/Models/InterruptionLevel.cs` y son acumulativos: cada nivel añade un mecanismo al anterior.
+El nivel de interrupción se elige en **Configuración → Aplicación → Nivel de interrupción** y se guarda en `settings.json` (`InterruptionLevel`). Los valores están en `core/Models/InterruptionLevel.cs` y son acumulativos: cada nivel añade un mecanismo al anterior.
 
 | Nivel | Valor | Idea |
 |---|---|---|
@@ -99,7 +99,7 @@ Puntos importantes:
 
 | Archivo | Papel |
 |---|---|
-| `src/Models/InterruptionLevel.cs` | Definición de los niveles. |
+| `core/Models/InterruptionLevel.cs` | Definición de los niveles. |
 | `src/Views/MainWindow.xaml.cs` | Decide qué mecanismos activar en cada estado. |
 | `src/Services/KeyboardHookService.cs` | Instala el hook de teclado y suprime pulsaciones. |
 | `src/Native/KeyboardHookNative.cs` | Declaraciones P/Invoke de `user32.dll` y `kernel32.dll`. |

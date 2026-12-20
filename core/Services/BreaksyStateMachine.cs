@@ -2,14 +2,13 @@
 // Copyright (C) 2026 DavidForero22
 // Additional term under GPL section 7(b): see NOTICE.
 
-using System.Windows.Threading;
 using Breaksy.Models;
 
 namespace Breaksy.Services;
 
 /// <summary>
 /// State machine. It doesn't touch the UI: it exposes the current state, the remaining time, and events for the window to react to.
-/// The timer uses DispatcherTimer for simplicity; all business logic lives here, not in MainWindow.
+/// The timer is supplied by the interface (see <see cref="ICountdownTimer"/>); all business logic lives here, not in MainWindow.
 /// </summary>
 public class BreaksyStateMachine : IDisposable
 {
@@ -17,7 +16,7 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
     public TimeSpan ExtensionDuration { get; set; } = TimeSpan.FromMinutes(5);
     public TimeSpan WarningDuration { get; set; } = TimeSpan.FromMinutes(1);
     public TimeSpan SleepDuration { get; set; } = TimeSpan.FromSeconds(40);
-    private readonly DispatcherTimer _timer;
+    private readonly ICountdownTimer _timer;
     private BreaksyState _stateBeforePause;
 
     public BreaksyState CurrentState { get; private set; } = BreaksyState.Idle;
@@ -27,9 +26,10 @@ public TimeSpan NormalDuration { get; set; } = TimeSpan.FromMinutes(20);
     public event EventHandler<BreaksyStateChangedEventArgs>? StateChanged;
     public event EventHandler<TimeSpan>? Tick;
 
-    public BreaksyStateMachine()
+    public BreaksyStateMachine(ICountdownTimer timer)
     {
-        _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _timer = timer;
+        _timer.Interval = TimeSpan.FromSeconds(1);
         _timer.Tick += OnTimerTick;
     }
 

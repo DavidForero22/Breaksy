@@ -11,7 +11,7 @@ namespace Breaksy.Views;
 
 public partial class MainWindow : Window
 {
-    private readonly BreaksyStateMachine _stateMachine = new();
+    private readonly BreaksyStateMachine _stateMachine = new(new DispatcherCountdownTimer());
     private readonly KeyboardHookService _keyboardHook = new();
     private readonly SettingsService _settingsService = new();
     private readonly SoundService _soundService;

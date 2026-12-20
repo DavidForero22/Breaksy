@@ -38,19 +38,27 @@ public static class AssetPaths
     /// customization folder, so the user can see where each file goes, and the one inside a pack.
     /// </summary>
     public static IReadOnlyList<string> CustomizableFolders { get; } =
-    [
-        @"character\disabled", @"character\idle", @"character\awaken", @"character\paused",
-        @"character\warning", @"character\serious_warning", @"character\blocked_1",
-        @"character\blocked_2", @"character\sleeping", @"character\waiting",
-        @"audio\awaken\from_idle", @"audio\awaken\from_disabled", @"audio\awaken\from_blocked1",
-        @"audio\awaken\from_waiting",
-        @"audio\warning\step_1", @"audio\warning\step_2", @"audio\warning\step_3",
-        @"audio\serious_warning\step_1", @"audio\serious_warning\step_2", @"audio\serious_warning\step_3",
-        @"audio\blocked_1\enter", @"audio\blocked_1\1_min", @"audio\blocked_1\5_min",
-        @"audio\blocked_2\enter", @"audio\blocked_2\1_min", @"audio\blocked_2\5_min",
-        @"audio\paused\pause", @"audio\paused\resume", @"audio\disabled\disable",
-        @"audio\waiting\alarm"
-    ];
+    new[]
+    {
+        "character/disabled", "character/idle", "character/awaken", "character/paused",
+        "character/warning", "character/serious_warning", "character/blocked_1",
+        "character/blocked_2", "character/sleeping", "character/waiting",
+        "audio/awaken/from_idle", "audio/awaken/from_disabled", "audio/awaken/from_blocked1",
+        "audio/awaken/from_waiting",
+        "audio/warning/step_1", "audio/warning/step_2", "audio/warning/step_3",
+        "audio/serious_warning/step_1", "audio/serious_warning/step_2", "audio/serious_warning/step_3",
+        "audio/blocked_1/enter", "audio/blocked_1/1_min", "audio/blocked_1/5_min",
+        "audio/blocked_2/enter", "audio/blocked_2/1_min", "audio/blocked_2/5_min",
+        "audio/paused/pause", "audio/paused/resume", "audio/disabled/disable",
+        "audio/waiting/alarm"
+    }.Select(ToLocalPath).ToArray();
+
+    /// <summary>
+    /// Writes a folder with this system's separator. Folders and event keys are written with "\" or "/"
+    /// (the mute keys in settings.json use "\"), and only Windows accepts both in a path.
+    /// </summary>
+    public static string ToLocalPath(string path) =>
+        path.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
 
     /// <summary>
     /// Returns the files in <paramref name="relativeDir"/> that match the filter: those of the active

@@ -1,8 +1,8 @@
 # Arquitectura
 
-🌐 [English](../en/architecture.md) | **Español**
+[⬅️ Volver al README](../../README.es.md)
 
-[← Volver al README](../../README.es.md)
+🌐 [English](../en/architecture.md) | **Español**
 
 Visión general del código de Breaksy: qué piezas lo forman, cómo se comunican y dónde guarda sus datos. Pensado para orientarse rápido antes de hacer un cambio.
 
@@ -39,20 +39,20 @@ En `src/Breaksy.csproj` se eliminan los `using` implícitos de `System.Windows.F
 ## Estructura de carpetas
 
 ```
-src/
+core/                          # Breaksy.Core (net10.0): lógica sin interfaz ni nada de Windows
+├── Models/                    # Enumeraciones sin lógica
+└── Services/                  # Estados, ajustes, idiomas, recursos, packs y registro
+src/                           # La aplicación (WPF)
 ├── Program.cs                 # Punto de entrada: Velopack y arranque de WPF
 ├── App.xaml(.cs)              # Recursos globales y captura de errores no controlados
 ├── app.manifest               # asInvoker: se ejecuta sin elevar
-├── Models/                    # Enumeraciones sin lógica
-│   ├── BreaksyState.cs
-│   └── InterruptionLevel.cs
 ├── Native/                    # P/Invoke
 │   ├── KeyboardHookNative.cs      # SetWindowsHookEx y compañía
 │   └── WindowAnimationHelper.cs   # Recupera las animaciones de minimizar en ventanas sin bordes
-├── Services/                  # Lógica sin interfaz
+├── Services/                  # Sonido, teclado, bandeja, tema, arranque y actualizaciones
 ├── ViewModels/                # Estado y comandos de cada vista
 ├── Views/                     # XAML y code-behind
-└── Themes/                   # Cuaderno.Light/Dark.xaml (colores, ThemeService cambia entre ellos) y Controls.xaml (estilos)
+└── Themes/                   # Horizonte.Light/Dark.xaml (colores, ThemeService cambia entre ellos) y Controls.xaml (estilos)
 ```
 
 ## Arranque de la aplicación
@@ -68,7 +68,9 @@ Al cerrar `MainWindow` se liberan todos los servicios y se cierran el resto de v
 
 ## Componentes
 
-### Servicios (`src/Services/`)
+### Servicios (`core/Services/` y `src/Services/`)
+
+Los que no dependen de Windows viven en `core/Services/`: `BreaksyStateMachine`, sus argumentos, `SettingsService`, `CharacterImageService`, `AssetPaths`, `PackService`, `LocalizationService` y `LogService`. La aplicación les pasa lo que depende de WPF: el temporizador (`ICountdownTimer`, implementado por `DispatcherCountdownTimer`) y la lectura del tamaño de una imagen (`WpfImageSize`).
 
 | Clase | Responsabilidad |
 |---|---|
@@ -117,7 +119,7 @@ flowchart LR
 
 - La máquina de estados es la **única fuente de verdad** del ciclo. Nadie más cambia el estado: los ViewModels llaman a sus métodos públicos y reaccionan a sus eventos.
 - `SettingsService` es la fuente de verdad de las preferencias. Los cambios hechos en la configuración se propagan por `PropertyChanged` y se guardan en disco automáticamente.
-- Todo ocurre en el hilo de la interfaz (los temporizadores son `DispatcherTimer`). Las excepciones son el `FileSystemWatcher` de `MainViewModel` y `LogService.EntryAdded`, que pueden llegar desde otros hilos y se pasan al `Dispatcher`.
+- Todo ocurre en el hilo de la interfaz (los temporizadores son `DispatcherTimer`; el de la máquina de estados le llega a través de `ICountdownTimer`). Las excepciones son el `FileSystemWatcher` de `MainViewModel` y `LogService.EntryAdded`, que pueden llegar desde otros hilos y se pasan al `Dispatcher`.
 
 ## Ventanas
 

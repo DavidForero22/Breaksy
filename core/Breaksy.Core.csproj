@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Logic without interface: it must not depend on Windows, so it has no "-windows" target -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Breaksy</RootNamespace>
+    <AssemblyName>Breaksy.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

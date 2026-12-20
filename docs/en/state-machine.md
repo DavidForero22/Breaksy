@@ -1,8 +1,8 @@
 # State machine
 
-🌐 **English** | [Español](../es/state-machine.md)
+[⬅️ Back to README](../../README.md)
 
-[← Back to README](../../README.md)
+🌐 **English** | [Español](../es/state-machine.md)
 
 How Breaksy's work and break cycle works: the character's states, what makes them change, and which image and audio belong to each one.
 
@@ -24,7 +24,7 @@ How Breaksy's work and break cycle works: the character's states, what makes the
 
 ## Overview
 
-All the cycle logic lives in `src/Services/BreaksyStateMachine.cs`. The class doesn't touch the UI: it exposes the current state (`CurrentState`), the remaining time (`RemainingTime`) and whether the extension has already been used (`ExtensionUsed`), and it publishes two events:
+All the cycle logic lives in `core/Services/BreaksyStateMachine.cs`. The class doesn't touch the UI: it exposes the current state (`CurrentState`), the remaining time (`RemainingTime`) and whether the extension has already been used (`ExtensionUsed`), and it publishes two events:
 
 - `StateChanged` (`BreaksyStateChangedEventArgs` with `OldState` and `NewState`): every state change.
 - `Tick` (`TimeSpan`): every second while a countdown is active.
@@ -38,7 +38,7 @@ The rest of the application reacts to those events:
 | `MainWindow` | Turns the keyboard lock on or off and opens or closes the block windows (see [Interruption levels](interruption-levels.md)). |
 | `BlockViewModel` | Shows or hides the **+5 minutes** button. |
 
-The states are defined in `src/Models/BreaksyState.cs`.
+The states are defined in `core/Models/BreaksyState.cs`.
 
 ## States
 
@@ -123,7 +123,7 @@ Menu options are enabled according to the state in `MainViewModel.UpdateVisuals`
 
 ## Timers and durations
 
-The machine uses a 1-second `DispatcherTimer` that decrements `RemainingTime` on each tick. When it reaches zero it calls `OnCountdownExpired()`, which decides the next state.
+The machine uses a 1-second timer (`ICountdownTimer`, a `DispatcherTimer` in WPF) that decrements `RemainingTime` on each tick. When it reaches zero it calls `OnCountdownExpired()`, which decides the next state.
 
 | Property | Default | Configurable | `settings.json` field |
 |---|---|---|---|

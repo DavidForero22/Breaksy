@@ -81,7 +81,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 
         _settings.PropertyChanged += OnSettingsChanged;
 
-        _imageService = new CharacterImageService();
+        _imageService = new CharacterImageService(WpfImageSize.Read);
 
         StartCommand = new RelayCommand(_ => { if (CanStart) _stateMachine.Start(); });
         // Clicking the character: starts from Idle or Waiting, pauses during the countdown, resumes from Paused

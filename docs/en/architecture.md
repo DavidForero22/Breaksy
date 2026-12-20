@@ -1,8 +1,8 @@
 # Architecture
 
-🌐 **English** | [Español](../es/architecture.md)
+[⬅️ Back to README](../../README.md)
 
-[← Back to README](../../README.md)
+🌐 **English** | [Español](../es/architecture.md)
 
 An overview of Breaksy's code: which pieces it is made of, how they communicate and where it stores its data. Meant to help you get your bearings quickly before making a change.
 
@@ -39,20 +39,20 @@ There is no dependency injection container or MVVM library: `MainWindow` creates
 ## Folder structure
 
 ```
-src/
+core/                          # Breaksy.Core (net10.0): logic with no interface and nothing Windows-only
+├── Models/                    # Enums without logic
+└── Services/                  # States, settings, languages, assets, packs and log
+src/                           # The application (WPF)
 ├── Program.cs                 # Entry point: Velopack and WPF startup
 ├── App.xaml(.cs)              # Global resources and unhandled error capture
 ├── app.manifest               # asInvoker: runs non-elevated
-├── Models/                    # Enums without logic
-│   ├── BreaksyState.cs
-│   └── InterruptionLevel.cs
 ├── Native/                    # P/Invoke
 │   ├── KeyboardHookNative.cs      # SetWindowsHookEx and friends
 │   └── WindowAnimationHelper.cs   # Restores minimize animations on borderless windows
-├── Services/                  # Logic without UI
+├── Services/                  # Sound, keyboard, tray, theme, autostart and updates
 ├── ViewModels/                # State and commands for each view
 ├── Views/                     # XAML and code-behind
-└── Themes/                   # Cuaderno.Light/Dark.xaml (colours, swapped by ThemeService) and Controls.xaml (styles)
+└── Themes/                   # Horizonte.Light/Dark.xaml (colours, swapped by ThemeService) and Controls.xaml (styles)
 ```
 
 ## Application startup
@@ -68,7 +68,9 @@ When `MainWindow` closes, all services are disposed and the remaining windows ar
 
 ## Components
 
-### Services (`src/Services/`)
+### Services (`core/Services/` and `src/Services/`)
+
+Those that do not depend on Windows live in `core/Services/`: `BreaksyStateMachine`, its event arguments, `SettingsService`, `CharacterImageService`, `AssetPaths`, `PackService`, `LocalizationService` and `LogService`. The application hands them what depends on WPF: the timer (`ICountdownTimer`, implemented by `DispatcherCountdownTimer`) and reading the size of an image (`WpfImageSize`).
 
 | Class | Responsibility |
 |---|---|
@@ -117,7 +119,7 @@ flowchart LR
 
 - The state machine is the **single source of truth** for the cycle. Nothing else changes the state: the ViewModels call its public methods and react to its events.
 - `SettingsService` is the source of truth for preferences. Changes made in the settings propagate through `PropertyChanged` and are saved to disk automatically.
-- Everything happens on the UI thread (the timers are `DispatcherTimer`). The exceptions are `MainViewModel`'s `FileSystemWatcher` and `LogService.EntryAdded`, which can arrive from other threads and are marshalled to the `Dispatcher`.
+- Everything happens on the UI thread (the timers are `DispatcherTimer`; the state machine gets its own through `ICountdownTimer`). The exceptions are `MainViewModel`'s `FileSystemWatcher` and `LogService.EntryAdded`, which can arrive from other threads and are marshalled to the `Dispatcher`.
 
 ## Windows
 

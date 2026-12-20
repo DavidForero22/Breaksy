@@ -100,10 +100,12 @@ Breaksy/
 ├── scripts/
 │   ├── release.ps1             # Genera el instalador y publica versiones
 │   └── release-notes.md        # Plantilla de notas de cada release
-├── src/                        # Código fuente (Breaksy.csproj)
+├── core/                       # Lógica sin interfaz (Breaksy.Core)
 │   ├── Models/                 # Enumeraciones: estados, niveles
+│   └── Services/               # Máquina de estados, ajustes, packs, idiomas...
+├── src/                        # Aplicación de Windows (WPF, Breaksy.csproj)
 │   ├── Native/                 # Interop con la API de Windows
-│   ├── Services/               # Máquina de estados, audio, teclado, ajustes...
+│   ├── Services/               # Audio, teclado, bandeja, actualizaciones...
 │   ├── Themes/                 # Estilos de la interfaz
 │   ├── ViewModels/             # Lógica de presentación (MVVM)
 │   └── Views/                  # Ventanas y controles XAML

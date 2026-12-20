@@ -1,8 +1,8 @@
 # Local development
 
-🌐 **English** | [Español](../es/local-development.md)
+[⬅️ Back to README](../../README.md)
 
-[← Back to README](../../README.md)
+🌐 **English** | [Español](../es/local-development.md)
 
 Everything you need to build, run, debug and publish Breaksy on your own.
 
@@ -224,7 +224,7 @@ Texts live in `assets/lang/en.json` and `assets/lang/es.json`. XAML uses them wi
 | `README.md` | English | `README.es.md` is the Spanish version. |
 | Additional documentation | `docs/en/` and `docs/es/` | Same file name in both folders, in English and *kebab-case*. |
 
-Every document starts with the language selector, a link back to the README (except the README itself) and a table of contents.
+Every document starts with a link back to the README (except the README itself), the language selector below it and a table of contents.
 
 ## Troubleshooting
 

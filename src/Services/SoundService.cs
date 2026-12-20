@@ -161,7 +161,7 @@ public class SoundService : IDisposable
         if (IsAlarmMuted) return;
 
         // A custom alarm first; otherwise the original one
-        var files = AssetPaths.FindFiles(Path.Combine("audio", AlarmEvent), "*.*", IsSupportedAudio);
+        var files = AssetPaths.FindFiles(Path.Combine("audio", AssetPaths.ToLocalPath(AlarmEvent)), "*.*", IsSupportedAudio);
         if (files.Length == 0)
             files = AssetPaths.FindFiles(SystemDir, "*.*",
                 f => Path.GetFileName(f).Equals(AlarmFileName, StringComparison.OrdinalIgnoreCase));
@@ -204,7 +204,7 @@ public class SoundService : IDisposable
     {
         if (_settings.IsSoundMuted || _settings.IsAudioMuted(key)) return;
 
-        var files = AssetPaths.FindFiles(Path.Combine("audio", key), "*.*", IsSupportedAudio);
+        var files = AssetPaths.FindFiles(Path.Combine("audio", AssetPaths.ToLocalPath(key)), "*.*", IsSupportedAudio);
 
         if (files.Length == 0)
         {

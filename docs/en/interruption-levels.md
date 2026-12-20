@@ -1,8 +1,8 @@
 # Interruption levels
 
-🌐 **English** | [Español](../es/interruption-levels.md)
+[⬅️ Back to README](../../README.md)
 
-[← Back to README](../../README.md)
+🌐 **English** | [Español](../es/interruption-levels.md)
 
 What Breaksy does when work time is up depending on the chosen level, and how each mechanism is implemented.
 
@@ -22,7 +22,7 @@ What Breaksy does when work time is up depending on the chosen level, and how ea
 
 ## Summary
 
-The interruption level is chosen in **Settings → Application → Interruption level** and saved in `settings.json` (`InterruptionLevel`). The values are in `src/Models/InterruptionLevel.cs` and are cumulative: each level adds one mechanism to the previous one.
+The interruption level is chosen in **Settings → Application → Interruption level** and saved in `settings.json` (`InterruptionLevel`). The values are in `core/Models/InterruptionLevel.cs` and are cumulative: each level adds one mechanism to the previous one.
 
 | Level | Value | Idea |
 |---|---|---|
@@ -99,7 +99,7 @@ Key points:
 
 | File | Role |
 |---|---|
-| `src/Models/InterruptionLevel.cs` | Level definitions. |
+| `core/Models/InterruptionLevel.cs` | Level definitions. |
 | `src/Views/MainWindow.xaml.cs` | Decides which mechanisms to activate in each state. |
 | `src/Services/KeyboardHookService.cs` | Installs the keyboard hook and suppresses keystrokes. |
 | `src/Native/KeyboardHookNative.cs` | P/Invoke declarations for `user32.dll` and `kernel32.dll`. |
