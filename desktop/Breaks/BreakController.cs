@@ -19,6 +19,8 @@ namespace Breaksy.Desktop.Breaks;
 /// <summary>
 /// Shows the break windows and locks the keyboard as the state asks for. Up to the Intermediate level
 /// it behaves like the WPF app, with a card in the corner; at the Strict level the break covers every screen.
+/// On Linux the Intermediate level covers them too: without that the keyboard can be used again by
+/// clicking on another program.
 /// </summary>
 public sealed class BreakController : IDisposable
 {
@@ -57,7 +59,7 @@ public sealed class BreakController : IDisposable
     {
         var level = _level();
         var locks = InterruptionPolicy.LocksKeyboard(level, state);
-        var cover = locks && level == InterruptionLevel.Strict;
+        var cover = locks && (level == InterruptionLevel.Strict || OperatingSystem.IsLinux());
 
         CloseCards();
         if (InterruptionPolicy.ShowsOptions(state) || cover) _block ??= new BlockViewModel(_states);
