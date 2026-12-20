@@ -136,7 +136,7 @@ Las duraciones se leen de `SettingsService` al crear `MainWindow` y se actualiza
 
 **Por qué 40 segundos de descanso.** La aplicación se basa en la regla 20-20-20 (cada 20 minutos, mirar a 6 metros durante 20 segundos), pero dobla el descanso: los primeros segundos se pierden en apartar la vista y enfocar un punto lejano, y así se garantiza que la vista descansa al menos los 20 segundos recomendados.
 
-`SoundService` tiene un segundo `DispatcherTimer` que solo corre durante `Blocked1` y `Blocked2` para contar los segundos que el usuario lleva bloqueado (los bloqueos no tienen cuenta atrás).
+`SoundService` tiene un segundo temporizador que solo corre durante `Blocked1` y `Blocked2` para contar los segundos que el usuario lleva bloqueado (los bloqueos no tienen cuenta atrás).
 
 ## La prórroga
 
@@ -199,7 +199,7 @@ Las claves de evento (por ejemplo `warning\step_1`) son las mismas en `SoundServ
 2. Se busca en `audio/<evento>/` (usuario, luego serie).
 3. Si no hay archivos: si **Habilitar sonido por defecto** está activada, suena `audio/system/fallback.mp3`; si no, no suena nada.
 
-Cada sonido usa su propio `MediaPlayer`, que se libera al terminar, así que dos eventos que coinciden (por ejemplo el sonido de reanudar y el `step_1` de un aviso) suenan a la vez en lugar de cortarse.
+Cada sonido usa su propio reproductor (en la app WPF, un `MediaPlayer`), que se libera al terminar, así que dos eventos que coinciden (por ejemplo el sonido de reanudar y el `step_1` de un aviso) suenan a la vez en lugar de cortarse.
 
 La imagen se recalcula en cada cambio de estado. Además, `MainViewModel` vigila `%AppData%\Breaksy\assets\character` con un `FileSystemWatcher` y vuelve a elegir imagen (con 400 ms de espera para agrupar eventos) si cambian los archivos del estado actual.
 

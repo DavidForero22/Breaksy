@@ -73,14 +73,14 @@ Al cerrar `MainWindow` se liberan todos los servicios y se cierran el resto de v
 
 Los que no dependen de Windows viven en `core/Services/`: `BreaksyStateMachine`, sus argumentos, `SettingsService`, `CharacterImageService`, `AssetPaths`, `PackService`, `LocalizationService` y `LogService`. La aplicación les pasa lo que depende de WPF: el temporizador (`ICountdownTimer`, implementado por `DispatcherCountdownTimer`) y la lectura del tamaño de una imagen (`WpfImageSize`).
 
-`MainViewModel` también está en `core/ViewModels/`, para que lo usen la app WPF y la de Avalonia (`desktop/`). Esta última tiene, por ahora, el personaje, su menú, los temas, la bandeja, las ventanas de descanso y el bloqueo del teclado; todavía no suena ni tiene configuración. Los niveles cambian respecto a la app WPF; ver [Niveles de interrupción](interruption-levels.md#la-app-de-avalonia-desktop). En Linux el teclado se captura con X11 (bloqueo suave: el escritorio puede no respetarlo). `-- --nivel ligero|medio|estricto` prueba un nivel sin cambiar los ajustes. Se arranca con `dotnet run --project desktop`; con `-- --rapido` el ciclo dura menos de un minuto.
+`MainViewModel` también está en `core/ViewModels/`, para que lo usen la app WPF y la de Avalonia (`desktop/`). Esta última tiene, por ahora, el personaje, su menú, los temas, la bandeja, las ventanas de descanso y el bloqueo del teclado; todavía no tiene configuración. El sonido lo decide `SoundService` (en `core/`) y cada app lo reproduce con su `IAudioPlayer`: `MediaPlayer` en WPF; en Avalonia, MCI en Windows y en Linux el reproductor del sistema (`pw-play`, `paplay`, `ffplay` o `aplay`), que al reanudar la alarma la empieza de nuevo. `-- --probar-sonido` reproduce los dos sonidos incluidos. Los niveles cambian respecto a la app WPF; ver [Niveles de interrupción](interruption-levels.md#la-app-de-avalonia-desktop). En Linux el teclado se captura con X11 (bloqueo suave: el escritorio puede no respetarlo). `-- --nivel ligero|medio|estricto` prueba un nivel sin cambiar los ajustes. Se arranca con `dotnet run --project desktop`; con `-- --rapido` el ciclo dura menos de un minuto.
 
 | Clase | Responsabilidad |
 |---|---|
 | `BreaksyStateMachine` | Estados, transiciones y temporizador. Ver [Máquina de estados](state-machine.md). |
 | `BreaksyStateChangedEventArgs` | Argumentos del evento `StateChanged` (`OldState`, `NewState`). |
 | `SettingsService` | Preferencias del usuario y su persistencia en `settings.json`. Notifica cambios con `INotifyPropertyChanged` y guarda en cada cambio. |
-| `SoundService` | Reproduce los sonidos de cada evento y la alarma según el estado y el tiempo. |
+| `SoundService` | Reproduce los sonidos de cada evento y la alarma según el estado y el tiempo (en `core/`). |
 | `CharacterImageService` | Elige la imagen del estado actual. |
 | `AssetPaths` | Resuelve archivos entre la carpeta del usuario y la de serie. |
 | `KeyboardHookService` | Instala, retira y usa el hook de teclado. Ver [Niveles de interrupción](interruption-levels.md#bloqueo-de-teclado). |

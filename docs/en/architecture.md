@@ -73,14 +73,14 @@ When `MainWindow` closes, all services are disposed and the remaining windows ar
 
 Those that do not depend on Windows live in `core/Services/`: `BreaksyStateMachine`, its event arguments, `SettingsService`, `CharacterImageService`, `AssetPaths`, `PackService`, `LocalizationService` and `LogService`. The application hands them what depends on WPF: the timer (`ICountdownTimer`, implemented by `DispatcherCountdownTimer`) and reading the size of an image (`WpfImageSize`).
 
-`MainViewModel` lives in `core/ViewModels/` too, so that both the WPF app and the Avalonia one (`desktop/`) use it. For now the latter has the character, its menu, the themes, the tray icon, the break windows and the keyboard lock; it has no sound or settings yet. The levels differ from the WPF app; see [Interruption levels](interruption-levels.md#the-avalonia-app-desktop). On Linux the keyboard is grabbed through X11 (a soft lock: the desktop may not honour it). `-- --nivel ligero|medio|estricto` tries a level without changing the settings. Run it with `dotnet run --project desktop`; with `-- --rapido` a cycle takes less than a minute.
+`MainViewModel` lives in `core/ViewModels/` too, so that both the WPF app and the Avalonia one (`desktop/`) use it. For now the latter has the character, its menu, the themes, the tray icon, the break windows and the keyboard lock; it has no settings yet. `SoundService` (in `core/`) decides what plays and each app plays it through its `IAudioPlayer`: `MediaPlayer` in WPF; in Avalonia, MCI on Windows and on Linux the system player (`pw-play`, `paplay`, `ffplay` or `aplay`), which starts the alarm over when it is resumed. `-- --probar-sonido` plays the two bundled sounds. The levels differ from the WPF app; see [Interruption levels](interruption-levels.md#the-avalonia-app-desktop). On Linux the keyboard is grabbed through X11 (a soft lock: the desktop may not honour it). `-- --nivel ligero|medio|estricto` tries a level without changing the settings. Run it with `dotnet run --project desktop`; with `-- --rapido` a cycle takes less than a minute.
 
 | Class | Responsibility |
 |---|---|
 | `BreaksyStateMachine` | States, transitions and timer. See [State machine](state-machine.md). |
 | `BreaksyStateChangedEventArgs` | Arguments of the `StateChanged` event (`OldState`, `NewState`). |
 | `SettingsService` | User preferences and their persistence in `settings.json`. Notifies changes through `INotifyPropertyChanged` and saves on every change. |
-| `SoundService` | Plays each event's sounds and the alarm based on the state and the time. |
+| `SoundService` | Plays each event's sounds and the alarm based on the state and the time (in `core/`). |
 | `CharacterImageService` | Picks the image for the current state. |
 | `AssetPaths` | Resolves files between the user folder and the built-in one. |
 | `KeyboardHookService` | Installs, removes and uses the keyboard hook. See [Interruption levels](interruption-levels.md#keyboard-lock). |

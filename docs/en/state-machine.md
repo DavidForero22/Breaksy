@@ -136,7 +136,7 @@ Durations are read from `SettingsService` when `MainWindow` is created and updat
 
 **Why a 40-second break.** The application is based on the 20-20-20 rule (every 20 minutes, look 20 feet away for 20 seconds), but doubles the break: the first seconds are spent looking away and focusing on a distant point, and this guarantees that the eyes rest for at least the recommended 20 seconds.
 
-`SoundService` has a second `DispatcherTimer` that only runs during `Blocked1` and `Blocked2` to count how many seconds the user has been blocked (blocks have no countdown).
+`SoundService` has a second timer that only runs during `Blocked1` and `Blocked2` to count how many seconds the user has been blocked (blocks have no countdown).
 
 ## The extension
 
@@ -199,7 +199,7 @@ Event keys (for example `warning\step_1`) are the same in `SoundService`, `Asset
 2. It looks in `audio/<event>/` (user, then built-in).
 3. If there are no files: if **Enable default sound** is on, `audio/system/fallback.mp3` plays; otherwise nothing plays.
 
-Each sound gets its own `MediaPlayer`, released when it ends, so two events that fire at the same time (for example the resume sound and the `step_1` of a warning) play together instead of cutting each other off.
+Each sound gets its own player (a `MediaPlayer` in the WPF app), released when it ends, so two events that fire at the same time (for example the resume sound and the `step_1` of a warning) play together instead of cutting each other off.
 
 The image is recomputed on every state change. In addition, `MainViewModel` watches `%AppData%\Breaksy\assets\character` with a `FileSystemWatcher` and picks a new image (with a 400 ms delay to group events) if the files of the current state change.
 
