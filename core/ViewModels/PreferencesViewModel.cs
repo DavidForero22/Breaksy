@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 DavidForero22
+// Additional term under GPL section 7(b): see NOTICE.
+
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using Breaksy.Models;
+using Breaksy.Services;
+
+namespace Breaksy.ViewModels;
+
+public record InterruptionLevelOption(InterruptionLevel Level, string Name, string Description);
+public record ThemeOption(AppTheme Theme, string Name);
+
+/// <summary>The preferences every interface offers.</summary>
+public class PreferencesViewModel : INotifyPropertyChanged
+{
+    private readonly SettingsService _settings;
+
+    // Rebuilt when the language changes so names and descriptions are translated
+    public IReadOnlyList<InterruptionLevelOption> InterruptionLevels { get; private set; } = BuildInterruptionLevels();
+
+    private static InterruptionLevelOption[] BuildInterruptionLevels() =>
+    [
+        new(InterruptionLevel.Light, LocalizationService.Get("level.light"), LocalizationService.Get("level.light_desc")),
+        new(InterruptionLevel.Intermediate, LocalizationService.Get("level.intermediate"), LocalizationService.Get("level.intermediate_desc")),
+        new(InterruptionLevel.Strict, LocalizationService.Get("level.strict"), LocalizationService.Get("level.strict_desc"))
+    ];
+
+    public IReadOnlyList<ThemeOption> Themes { get; private set; } = BuildThemes();
+
+    private static ThemeOption[] BuildThemes() =>
+    [
+        new(AppTheme.System, LocalizationService.Get("theme.system")),
+        new(AppTheme.Light, LocalizationService.Get("theme.light")),
+        new(AppTheme.Dark, LocalizationService.Get("theme.dark"))
+    ];
+
+    public ThemeOption SelectedTheme
+    {
+        get => Themes.First(o => o.Theme == _settings.Theme);
+        // null while the list is rebuilt on a language change
+        set { if (value != null) _settings.Theme = value.Theme; }
+    }
+
+    public IReadOnlyList<LanguageInfo> Languages => LocalizationService.Languages;
+
+    public LanguageInfo SelectedLanguage
+    {
+        get => Languages.First(l => l.Code == _settings.Language);
+        set { if (value != null) _settings.Language = value.Code; }
+    }
+
+    private void RefreshLanguageTexts()
+    {
+        InterruptionLevels = BuildInterruptionLevels();
+        OnPropertyChanged(nameof(InterruptionLevels));
+        OnPropertyChanged(nameof(SelectedInterruptionLevel));
+        Themes = BuildThemes();
+        OnPropertyChanged(nameof(Themes));
+        OnPropertyChanged(nameof(SelectedTheme));
+    }
+
+    public InterruptionLevelOption SelectedInterruptionLevel
+    {
+        get => InterruptionLevels.First(o => o.Level == _settings.InterruptionLevel);
+        // The ListBox clears its selection (null) while the list is rebuilt on a language change
+        set { if (value != null) _settings.InterruptionLevel = value.Level; }
+    }
+
+    // The UI says "play"; SettingsService stores the opposite (muted)
+    public bool PlaySounds
+    {
+        get => !_settings.IsSoundMuted;
+        set => _settings.IsSoundMuted = !value;
+    }
+
+    public bool IsKeyboardBlockUnavailable => !_settings.IsKeyboardBlockAvailable;
+
+    public bool ShowState
+    {
+        get => _settings.ShowState;
+        set => _settings.ShowState = value;
+    }
+
+    public bool ShowTimer
+    {
+        get => _settings.ShowTimer;
+        set => _settings.ShowTimer = value;
+    }
+
+    public bool IsFallbackSoundEnabled
+    {
+        get => _settings.IsFallbackSoundEnabled;
+        set => _settings.IsFallbackSoundEnabled = value;
+    }
+
+    public TestMenuViewModel TestMenu { get; }
+
+    public PreferencesViewModel(SettingsService settings, BreaksyStateMachine stateMachine)
+    {
+        _settings = settings;
+        TestMenu = new TestMenuViewModel(stateMachine, _settings);
+
+        // Level names and descriptions are plain strings, so they must be rebuilt when the language changes
+        LocalizationService.Subscribe(this, vm => vm.RefreshLanguageTexts());
+
+        _settings.PropertyChanged += (s, e) =>
+        {
+            if (e.PropertyName == nameof(SettingsService.IsSoundMuted))
+                OnPropertyChanged(nameof(PlaySounds));
+
+            if (e.PropertyName == nameof(SettingsService.IsKeyboardBlockAvailable))
+                OnPropertyChanged(nameof(IsKeyboardBlockUnavailable));
+
+            if (e.PropertyName == nameof(SettingsService.ShowState))
+                OnPropertyChanged(nameof(ShowState));
+
+            if (e.PropertyName == nameof(SettingsService.ShowTimer))
+                OnPropertyChanged(nameof(ShowTimer));
+
+            if (e.PropertyName == nameof(SettingsService.IsFallbackSoundEnabled))
+                OnPropertyChanged(nameof(IsFallbackSoundEnabled));
+
+            if (e.PropertyName == nameof(SettingsService.Theme))
+                OnPropertyChanged(nameof(SelectedTheme));
+
+            if (e.PropertyName == nameof(SettingsService.InterruptionLevel))
+                OnPropertyChanged(nameof(SelectedInterruptionLevel));
+        };
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+}
