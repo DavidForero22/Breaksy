@@ -59,12 +59,14 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         OnPropertyChanged(nameof(CurrentVersion));
     }
 
-    /// <param name="folder">A folder with releases to use instead of GitHub, to try an update locally.</param>
+    /// <param name="folder">A folder or web address with releases to use instead of GitHub, to try an update.</param>
     public UpdateService(string? folder = null)
     {
         _manager = new UpdateManager(folder == null
             ? new GithubSource(RepositoryUrl, null, false)
-            : new SimpleFileSource(new DirectoryInfo(folder)));
+            : folder.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                ? new SimpleWebSource(folder)
+                : new SimpleFileSource(new DirectoryInfo(folder)));
 
         SetStatus(IsInstalled ? "update.press_check" : "update.only_installed");
         LocalizationService.Subscribe(this, u => u.RefreshLanguage());
@@ -134,7 +136,10 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         IsBusy = true;
         try
         {
-            await _manager.DownloadUpdatesAsync(_pendingUpdate, progress => SetStatus("update.downloading", progress));
+            // Velopack reports the progress from its own thread; Progress brings it back to this one,
+            // where the listeners (menus, windows) must be updated
+            IProgress<int> progress = new Progress<int>(percent => SetStatus("update.downloading", percent));
+            await _manager.DownloadUpdatesAsync(_pendingUpdate, progress.Report);
             SetStatus("update.installing");
             LogService.Log($"[UpdateService] Applying update {AvailableVersion} and restarting.");
             _manager.ApplyUpdatesAndRestart(_pendingUpdate, restartArgs);
