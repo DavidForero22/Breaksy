@@ -44,6 +44,7 @@ public sealed class SettingsWindow : Window
         this[!BackgroundProperty] = this.GetResourceObservable("ContentBrush").ToBinding();
         this[!ForegroundProperty] = this.GetResourceObservable("TextBrush").ToBinding();
 
+        Ui.Dress(this);
         Build(tab);
 
         // The texts are plain strings, so the window is rebuilt when the language changes
@@ -65,44 +66,53 @@ public sealed class SettingsWindow : Window
         Title = Text("settings.title");
         _tabs = new TabControl
         {
-            TabStripPlacement = Dock.Left,
-            Padding = new Thickness(28, 16),
             ItemsSource = new[]
             {
-                Tab("tab.general", General()), Tab("tab.app", Application()),
-                Tab("tab.custom", [CustomizationPage.Create(_custom)]), Tab("tab.dev", Developer())
+                Tab("tab.general", "general.subtitle", General()), Tab("tab.app", "app.subtitle", Application()),
+                Tab("tab.custom", "custom.subtitle", CustomizationPage.Create(_custom)),
+                Tab("tab.dev", "dev.subtitle", Developer())
             },
             SelectedIndex = tab
         };
         Content = _tabs;
     }
 
-    private static TabItem Tab(string key, Control[] content)
+    private static TabItem Tab(string key, string subtitle, params Control[] content)
     {
-        var page = new StackPanel { MaxWidth = 620, HorizontalAlignment = HorizontalAlignment.Left };
-        page.Children.Add(new TextBlock { Text = Text(key), FontSize = 28, FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 0, 0, 16) });
+        var page = new StackPanel
+        {
+            MaxWidth = 760,
+            Margin = new Thickness(40, 36, 40, 36),
+            HorizontalAlignment = HorizontalAlignment.Left
+        };
+        var title = new TextBlock { Text = Text(key) };
+        title.Classes.Add("title");
+        var description = new TextBlock { Text = Text(subtitle) };
+        description.Classes.Add("subtitle");
+        page.Children.Add(title);
+        page.Children.Add(description);
         page.Children.AddRange(content);
-        return new TabItem { Header = Text(key), FontSize = 16, Content = new ScrollViewer { Content = page } };
+        return new TabItem { Header = Text(key), Content = new ScrollViewer { Content = page } };
     }
 
     private Control[] General() =>
     [
+        AutoStartToggle(),
+        Divider(),
         Title2("general.language"), Description("general.language_desc"),
         Choices(nameof(PreferencesViewModel.Languages), nameof(PreferencesViewModel.SelectedLanguage)),
         Divider(),
         Title2("general.theme"), Description("general.theme_desc"),
         Choices(nameof(PreferencesViewModel.Themes), nameof(PreferencesViewModel.SelectedTheme)),
         Divider(),
-        AutoStartToggle(),
-        Divider(),
         _updates.Create(),
         Divider(),
-        Title2("about.title"), Description("about.notice"), Description("about.assets"),
+        Ui.Section(Text("about.title")), Description("about.notice"), Description("about.assets"),
         new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Spacing = 8,
-            Margin = new Thickness(0, 8, 0, 0),
+            Margin = new Thickness(0, 12, 0, 0),
             Children =
             {
                 // The licence next to the program, as the GPL asks
@@ -114,7 +124,8 @@ public sealed class SettingsWindow : Window
 
     private Control[] Application()
     {
-        var level = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 13, Opacity = 0.75, Margin = new Thickness(0, 8, 0, 0) };
+        var level = Ui.Note("");
+        level.Margin = new Thickness(0, 8, 0, 0);
         void Describe()
         {
             var selected = _viewModel.SelectedInterruptionLevel;
@@ -129,7 +140,16 @@ public sealed class SettingsWindow : Window
         level.AttachedToVisualTree += (_, _) => { _viewModel.PropertyChanged += OnChanged; Describe(); };
         level.DetachedFromVisualTree += (_, _) => _viewModel.PropertyChanged -= OnChanged;
 
-        var warning = Description("app.keyboard_warning");
+        var warning = new Border
+        {
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(14),
+            Padding = new Thickness(14, 10),
+            Margin = new Thickness(0, 12, 0, 0),
+            Child = Description("app.keyboard_warning")
+        };
+        warning[!Border.BackgroundProperty] = warning.GetResourceObservable("DangerSoftBrush").ToBinding();
+        warning[!Border.BorderBrushProperty] = warning.GetResourceObservable("DangerBrush").ToBinding();
         warning.Bind(IsVisibleProperty, new Binding(nameof(PreferencesViewModel.IsKeyboardBlockUnavailable)));
 
         return
@@ -144,12 +164,11 @@ public sealed class SettingsWindow : Window
             Choices(nameof(PreferencesViewModel.InterruptionLevels), nameof(PreferencesViewModel.SelectedInterruptionLevel)),
             level, warning,
             Divider(),
-            Title2("app.durations"),
+            Ui.Section(Text("app.durations")),
             new StackPanel
             {
                 Orientation = Orientation.Horizontal,
                 Spacing = 16,
-                Margin = new Thickness(0, 8, 0, 0),
                 Children =
                 {
                     Duration("app.work", nameof(TestMenuViewModel.AwakenMinutes)),
@@ -168,10 +187,11 @@ public sealed class SettingsWindow : Window
         [
             Toggle("dev.fallback_sound", "dev.fallback_sound_desc", nameof(PreferencesViewModel.IsFallbackSoundEnabled)),
             Divider(),
-            Title2("dev.force_state"),
+            Ui.Section(Text("dev.force_state")),
             states,
             new Button
             {
+                Classes = { "accent" },
                 Content = Text("dev.apply_state"),
                 Command = _viewModel.TestMenu.ForceStateCommand,
                 Margin = new Thickness(0, 12, 0, 0)
@@ -181,23 +201,16 @@ public sealed class SettingsWindow : Window
 
     private static string Text(string key) => LocalizationService.Get(key);
 
-    private static TextBlock Title2(string key) =>
-        new() { Text = Text(key), FontSize = 15, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
+    private static TextBlock Title2(string key) => Ui.Heading(Text(key));
 
-    private static TextBlock Description(string key) =>
-        new() { Text = Text(key), FontSize = 13, Opacity = 0.75, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) };
+    private static TextBlock Description(string key) => Ui.Note(Text(key));
 
-    private static Border Divider()
-    {
-        var line = new Border { Height = 1, Margin = new Thickness(0, 16) };
-        line[!Border.BackgroundProperty] = line.GetResourceObservable("BorderBrush").ToBinding();
-        return line;
-    }
+    private static Border Divider() => Ui.Divider();
 
     private static Grid Toggle(string titleKey, string descriptionKey, string? property)
     {
-        var toggle = new ToggleSwitch { OnContent = null, OffContent = null, Margin = new Thickness(16, 0, 0, 0) };
-        if (property != null) toggle.Bind(ToggleSwitch.IsCheckedProperty, new Binding(property) { Mode = BindingMode.TwoWay });
+        var toggle = new CheckBox { Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        if (property != null) toggle.Bind(CheckBox.IsCheckedProperty, new Binding(property) { Mode = BindingMode.TwoWay });
         Grid.SetColumn(toggle, 1);
         return new Grid
         {
@@ -210,7 +223,7 @@ public sealed class SettingsWindow : Window
     private static Grid AutoStartToggle()
     {
         var row = Toggle("general.autostart_login", "general.autostart_desc", null);
-        var toggle = row.Children.OfType<ToggleSwitch>().Single();
+        var toggle = row.Children.OfType<CheckBox>().Single();
         toggle.IsChecked = AutoStart.IsEnabled;
         toggle.IsEnabled = AutoStart.IsSupported;
         toggle.IsCheckedChanged += (_, _) =>
@@ -221,15 +234,10 @@ public sealed class SettingsWindow : Window
         return row;
     }
 
-    // A row of options of which one is selected
+    // A segmented selector bound to the view model
     private static ListBox Choices(string items, string selected, bool named = true)
     {
-        var list = new ListBox
-        {
-            Background = Brushes.Transparent,
-            Margin = new Thickness(0, 8, 0, 0),
-            ItemsPanel = new FuncTemplate<Panel?>(() => new WrapPanel())
-        };
+        var list = new ListBox { Margin = new Thickness(0, 10, 0, 0) };
         if (named) list.DisplayMemberBinding = new Binding("Name");
         list.Bind(ItemsControl.ItemsSourceProperty, new Binding(items));
         list.Bind(ListBox.SelectedItemProperty, new Binding(selected) { Mode = BindingMode.TwoWay });
@@ -238,7 +246,7 @@ public sealed class SettingsWindow : Window
 
     private StackPanel Duration(string key, string property)
     {
-        var box = new TextBox { Width = 90, HorizontalAlignment = HorizontalAlignment.Left };
+        var box = new TextBox { Classes = { "number" } };
         box.Bind(TextBox.TextProperty, new Binding(property) { Mode = BindingMode.TwoWay, Source = _viewModel.TestMenu });
         return new StackPanel { Spacing = 6, Children = { Description(key), box } };
     }

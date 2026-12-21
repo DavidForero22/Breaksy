@@ -1,0 +1,289 @@
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+    Copyright (C) 2026 DavidForero22
+    Additional term under GPL section 7(b): see NOTICE.
+-->
+
+<!--
+    The look of the settings and their dialogs, the same as src/Themes/Controls.xaml: pills, hairline
+    borders, one amber accent and ink for the selected state. Added to each of those windows, so the
+    break windows and the character are not affected. Colours come from the shared palettes.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+
+        <!-- Button: an outlined pill; classes change its role -->
+        <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="100"/>
+            <Setter Property="Padding" Value="18,9"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Background="{TemplateBinding Background}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                </ControlTemplate>
+            </Setter>
+
+            <Style Selector="^:pointerover">
+                <Setter Property="BorderBrush" Value="{DynamicResource StrongBorderBrush}"/>
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="RenderTransform" Value="scale(0.97)"/>
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.5"/>
+            </Style>
+
+            <Style Selector="^.accent">
+                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+            </Style>
+            <Style Selector="^.accent:pointerover">
+                <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}"/>
+            </Style>
+            <Style Selector="^.mode">
+                <Setter Property="Padding" Value="12,4"/>
+                <Setter Property="FontSize" Value="12"/>
+            </Style>
+            <Style Selector="^.danger">
+                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+            </Style>
+
+            <!-- An entry of the pack list -->
+            <Style Selector="^.entry">
+                <Setter Property="CornerRadius" Value="14"/>
+                <Setter Property="Padding" Value="6"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            </Style>
+            <Style Selector="^.entry:pointerover">
+                <Setter Property="Background" Value="{DynamicResource HoverBrush}"/>
+            </Style>
+            <Style Selector="^.entry.selected">
+                <Setter Property="Background" Value="{DynamicResource SelectedBrush}"/>
+            </Style>
+
+            <!-- The small X of a file slot -->
+            <Style Selector="^.bare">
+                <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="Padding" Value="6,3"/>
+                <Setter Property="FontSize" Value="10"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Switch -->
+        <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Track" Width="40" Height="22" CornerRadius="11"
+                            Background="{DynamicResource ToggleOffBrush}">
+                        <Ellipse Name="Thumb" Width="16" Height="16" Margin="3,0" HorizontalAlignment="Left"
+                                 Fill="{DynamicResource ToggleThumbBrush}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ Border#Track">
+                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            </Style>
+            <Style Selector="^:checked /template/ Ellipse#Thumb">
+                <Setter Property="Fill" Value="{DynamicResource AccentTextBrush}"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.45"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Segmented selector: every list of the settings is one -->
+        <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Background="{TemplateBinding Background}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      Padding="{TemplateBinding Padding}"
+                                      CornerRadius="100"
+                                      HorizontalContentAlignment="Center"/>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{DynamicResource InkButtonBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource InkButtonTextBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type ListBox}" TargetType="ListBox">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="21" Padding="3">
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <!-- Side navigation with the logo -->
+        <ControlTheme x:Key="{x:Type TabItem}" TargetType="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Bg" Background="{TemplateBinding Background}" CornerRadius="100"
+                            Padding="14,9" Margin="0,1" Cursor="Hand">
+                        <Grid ColumnDefinitions="14,*">
+                            <!-- The node of the site's timeline: empty, filled when selected -->
+                            <Ellipse Name="Node" Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                     Stroke="{DynamicResource BorderBrush}" StrokeThickness="1.5" Fill="Transparent"/>
+                            <ContentPresenter Grid.Column="1" Content="{TemplateBinding Header}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource HoverBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{DynamicResource SelectedBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+            <Style Selector="^:selected /template/ Ellipse#Node">
+                <Setter Property="Fill" Value="{DynamicResource AccentBrush}"/>
+                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type TabControl}" TargetType="TabControl">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <StackPanel/>
+                </ItemsPanelTemplate>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ColumnDefinitions="208,*">
+                        <Border Background="{DynamicResource SidebarBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+                            <StackPanel Margin="14,18,14,12">
+                                <!-- The blue cup of the app icon (assets/icon/icon.svg), with its fixed colours -->
+                                <StackPanel Orientation="Horizontal" Margin="12,0,0,22">
+                                    <Viewbox Width="29" Height="25" Margin="0,0,10,0" VerticalAlignment="Center">
+                                        <Canvas Width="43.5" Height="37.5">
+                                            <Path Canvas.Left="-2.5" Canvas.Top="-5.5" Data="M34,18 h2 a7.5,7.5 0 0 1 0,15 h-4"
+                                                  Stroke="#2F6FDB" StrokeThickness="5" StrokeLineCap="Round"/>
+                                            <Path Canvas.Left="-2.5" Canvas.Top="-5.5"
+                                                  Data="M2.5,12 v19 c0,7.5 7,12 16,12 s16,-4.5 16,-12 V12 z" Fill="#2F6FDB"/>
+                                            <Ellipse Canvas.Left="0" Canvas.Top="0" Width="32" Height="13" Fill="#A9C6F5"/>
+                                            <Ellipse Canvas.Left="2" Canvas.Top="1.9" Width="28" Height="9.8" Fill="#102A63"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                    <TextBlock Text="Breaksy" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"
+                                               FontFamily="avares://Breaksy.Desktop/Fonts#Bricolage Grotesque"
+                                               Foreground="{DynamicResource TextBrush}"/>
+                                </StackPanel>
+                                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                            </StackPanel>
+                        </Border>
+                        <ContentPresenter Grid.Column="1" Name="PART_SelectedContentHost"
+                                          Content="{TemplateBinding SelectedContent}"
+                                          ContentTemplate="{TemplateBinding SelectedContentTemplate}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </Styles.Resources>
+
+    <!-- Typography -->
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontFamily" Value="avares://Breaksy.Desktop/Fonts#Bricolage Grotesque"/>
+        <Setter Property="FontSize" Value="30"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+    <Style Selector="TextBlock.subtitle">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,0,0,24"/>
+    </Style>
+    <Style Selector="TextBlock.section">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentLinkBrush}"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <Style Selector="TextBlock.option">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.desc">
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="LineHeight" Value="18"/>
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,3,0,0"/>
+    </Style>
+
+    <Style Selector="Border.divider">
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Margin" Value="0,16"/>
+        <Setter Property="Background" Value="{DynamicResource BorderBrush}"/>
+    </Style>
+
+    <Style Selector="TextBox">
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="TextBox.number">
+        <Setter Property="CornerRadius" Value="100"/>
+        <Setter Property="Width" Value="70"/>
+        <Setter Property="MinWidth" Value="70"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+</Styles>

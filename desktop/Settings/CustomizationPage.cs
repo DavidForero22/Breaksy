@@ -34,16 +34,14 @@ public static class CustomizationPage
     {
         var page = new StackPanel();
         var content = new StackPanel();
-        var sections = new WrapPanel();
+        var sections = new Border { HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left };
         var packsPage = PacksPage.Create(custom.Packs);
         var editorPage = EditorPage.Create(custom.Editor, custom.Dialogs);
 
         void Show(int section)
         {
             custom.Section = section;
-            sections.Children.Clear();
-            sections.Children.Add(Ui.Option(Ui.Text("custom.packs"), section == 0, () => Show(0)));
-            sections.Children.Add(Ui.Option(Ui.Text("custom.editor"), section == 1, () => Show(1)));
+            sections.Child = Ui.Segmented([Ui.Text("custom.packs"), Ui.Text("custom.editor")], section, Show);
 
             content.Children.Clear();
             if (section == 0)
@@ -60,8 +58,10 @@ public static class CustomizationPage
                     Ui.Button(Ui.Text("pack.copy_here"), () => custom.Packs.CopyActiveCommand.Execute(null)),
                     Ui.Button(Ui.Text("pack.use_mine"), () => { custom.Packs.UseMineCommand.Execute(null); Show(1); })));
             }
+            content.Children.Add(Ui.Section(Ui.Text("custom.editor")));
             content.Children.Add(editorPage);
             content.Children.Add(Ui.Divider());
+            content.Children.Add(Ui.Section(Ui.Text("custom.manual")));
             content.Children.Add(Ui.Heading(Ui.Text("custom.guide")));
             content.Children.Add(Ui.Note(Ui.Text("custom.guide_desc")));
             content.Children.Add(Ui.Row(Ui.Button(Ui.Text("custom.open_guide"),
@@ -77,9 +77,8 @@ public static class CustomizationPage
         }
 
         Show(custom.Section);
-        page.Children.Add(Ui.Note(Ui.Text("custom.subtitle")));
         page.Children.Add(sections);
-        page.Children.Add(new Border { Height = 12 });
+        page.Children.Add(new Border { Height = 18 });
         page.Children.Add(content);
         return page;
     }

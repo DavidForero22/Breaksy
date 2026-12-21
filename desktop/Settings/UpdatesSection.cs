@@ -31,13 +31,16 @@ public sealed class UpdatesSection(UpdateService updates, string[] restartArgs)
         }
         void OnChanged(object? sender, PropertyChangedEventArgs e) => Avalonia.Threading.Dispatcher.UIThread.Post(Refresh);
 
+        var history = Ui.Button(Ui.Text("general.history"), () => Ui.Open(UpdateService.ReleasesUrl));
+        ToolTip.SetTip(history, Ui.Text("general.history_tip"));
+
         var section = new StackPanel
         {
             Children =
             {
-                Ui.Heading(Ui.Text("general.updates")), version, status,
-                Ui.Row(check, install,
-                    Ui.Button(Ui.Text("general.history"), () => Ui.Open(UpdateService.ReleasesUrl)))
+                Ui.Section(Ui.Text("general.version")), version, Ui.Row(history),
+                Ui.Divider(),
+                Ui.Section(Ui.Text("general.updates")), status, Ui.Row(check, install)
             }
         };
         section.AttachedToVisualTree += (_, _) => { updates.PropertyChanged += OnChanged; Refresh(); };

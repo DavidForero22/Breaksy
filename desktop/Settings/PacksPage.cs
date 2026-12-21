@@ -5,6 +5,7 @@
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -39,24 +40,36 @@ public static class PacksPage
 
     private static Control Draw(PacksViewModel packs)
     {
-        var list = new StackPanel { Width = 200, Spacing = 4, Margin = new Thickness(0, 0, 20, 16) };
+        var list = new StackPanel { Width = 200, Margin = new Thickness(0, 0, 20, 16) };
         foreach (var item in packs.PageItems)
         {
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto") };
+            var picture = Ui.Picture(item.Thumbnail, 34);
+            picture.Width = 32;
             var name = new TextBlock
             {
-                Text = item.IsActive ? item.Name + "  ●" : item.Name,
+                Text = item.Name,
+                FontSize = 13,
+                Margin = new Thickness(10, 0, 6, 0),
                 VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis
             };
-            var entry = Ui.Option("", item.IsSelected, () => packs.SelectCommand.Execute(item));
-            entry.Content = new StackPanel
+            Grid.SetColumn(name, 1);
+            var dot = new Ellipse { Width = 8, Height = 8, Margin = new Thickness(0, 0, 6, 0), IsVisible = item.IsActive };
+            dot[!Shape.FillProperty] = dot.GetResourceObservable("AccentBrush").ToBinding();
+            ToolTip.SetTip(dot, Ui.Text("pack.in_use"));
+            Grid.SetColumn(dot, 2);
+            row.Children.AddRange([picture, name, dot]);
+
+            var entry = new Button
             {
-                Orientation = Orientation.Horizontal,
-                Spacing = 10,
-                Children = { Ui.Picture(item.Thumbnail, 34), name }
+                Classes = { "entry" },
+                Content = row,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Margin = new Thickness(0, 0, 0, 4)
             };
-            entry.HorizontalAlignment = HorizontalAlignment.Stretch;
-            entry.Margin = default;
+            if (item.IsSelected) entry.Classes.Add("selected");
+            entry.Click += (_, _) => packs.SelectCommand.Execute(item);
             list.Children.Add(entry);
         }
 
@@ -70,14 +83,23 @@ public static class PacksPage
             list.Children.Add(pager);
         }
 
-        list.Children.Add(Ui.Button(Ui.Text("pack.load"), () => packs.LoadCommand.Execute(null)));
-        list.Children.Add(Ui.Button(Ui.Text("pack.generate"), () =>
+        var load = Ui.Button("", () => packs.LoadCommand.Execute(null));
+        load.Content = Ui.Labelled(Icons.Plus, Ui.Text("pack.load"));
+        var generate = Ui.Button("", () =>
         {
             if (TopLevel.GetTopLevel(list) is Window owner)
                 _ = new GeneratePackWindow(packs.Service, packs.MineContents()).ShowDialog(owner);
-        }));
-        foreach (var button in list.Children.OfType<Button>()) button.HorizontalAlignment = HorizontalAlignment.Stretch;
-        list.Children.Add(Ui.Note(Ui.Text("pack.drop_hint")));
+        });
+        generate.Content = Ui.Labelled(Icons.Download, Ui.Text("pack.generate"));
+        foreach (var button in new[] { load, generate })
+        {
+            button.HorizontalAlignment = HorizontalAlignment.Stretch;
+            button.Margin = new Thickness(0, 4, 0, 4);
+            list.Children.Add(button);
+        }
+        var hint = Ui.Note(Ui.Text("pack.drop_hint"));
+        hint.TextAlignment = TextAlignment.Center;
+        list.Children.Add(hint);
 
         var cells = new WrapPanel { Margin = new Thickness(0, 14, 0, 8) };
         foreach (var cell in packs.Cells)
@@ -94,7 +116,7 @@ public static class PacksPage
                     Children =
                     {
                         Ui.Picture(cell.Image, 58),
-                        new TextBlock { Text = cell.Name, FontSize = 10.5, TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis }
+                        new TextBlock { Text = cell.Name, FontSize = 10.5, Opacity = 0.7, TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis }
                     }
                 }
             };
@@ -105,15 +127,26 @@ public static class PacksPage
         var use = Ui.Button(packs.UseText, () => packs.UseCommand.Execute(null), packs.CanUse);
         use.Classes.Add("accent");
         var actions = Ui.Row(use);
-        if (packs.CanCopy) actions.Children.Add(Ui.Button(Ui.Text("pack.copy"), () => packs.CopyCommand.Execute(null)));
-        if (packs.CanDelete) actions.Children.Add(Ui.Button(Ui.Text("pack.delete"), () => packs.DeleteCommand.Execute(null)));
+        if (packs.CanCopy)
+        {
+            var copy = Ui.Button("", () => packs.CopyCommand.Execute(null));
+            copy.Content = Ui.Labelled(Icons.Copy, Ui.Text("pack.copy"));
+            actions.Children.Add(copy);
+        }
+        if (packs.CanDelete)
+        {
+            var delete = Ui.Button("", () => packs.DeleteCommand.Execute(null));
+            delete.Classes.Add("danger");
+            delete.Content = Ui.Labelled(Icons.Trash, Ui.Text("pack.delete"), "DangerBrush");
+            actions.Children.Add(delete);
+        }
 
         var details = new StackPanel
         {
             Width = 390,
             Children =
             {
-                new TextBlock { Text = packs.SelectedName, FontSize = 21, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                new TextBlock { Text = packs.SelectedName, FontFamily = new FontFamily("avares://Breaksy.Desktop/Fonts#Bricolage Grotesque"), FontSize = 21, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
                 Ui.Note(packs.SelectedDescription),
                 Ui.Note(packs.SelectedMeta),
                 cells,

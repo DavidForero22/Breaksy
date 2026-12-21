@@ -48,6 +48,8 @@ public sealed class AvaloniaDialogs(Func<Window?> owner) : IDialogs
             };
         dialog[!Window.BackgroundProperty] = dialog.GetResourceObservable("ContentBrush").ToBinding();
 
+        Ui.Dress(dialog);
+
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
         foreach (var (key, answer) in buttons)
         {

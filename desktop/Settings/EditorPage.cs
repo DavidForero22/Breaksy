@@ -59,11 +59,15 @@ public static class EditorPage
         var page = new StackPanel();
 
         page.Children.Add(Ui.Note(Ui.Text("custom.editor_desc")));
-        page.Children.Add(Ui.Row([.. editor.States.Select(s =>
-            Ui.Option(s.Name, s == state, () => editor.SelectedState = s))]));
-        page.Children.Add(Ui.Row(
-            Ui.Option(Ui.Text("editor.image"), state.IsImageMode, () => state.ToggleImageCommand.Execute(null)),
-            Ui.Option(Ui.Text("editor.sound"), state.IsSoundMode, () => state.ToggleSoundCommand.Execute(null), state.HasSounds)));
+        page.Children.Add(Ui.Segmented([.. editor.States.Select(s => s.Name)], editor.States.ToList().IndexOf(state),
+            index => editor.SelectedState = editor.States[index]));
+        var image = Ui.Option(Ui.Text("editor.image"), state.IsImageMode, () => state.ToggleImageCommand.Execute(null));
+        var audio = Ui.Option(Ui.Text("editor.sound"), state.IsSoundMode, () => state.ToggleSoundCommand.Execute(null), state.HasSounds);
+        image.Classes.Add("mode");
+        audio.Classes.Add("mode");
+        var modes = Ui.Row(image, audio);
+        modes.Margin = new Thickness(0, 14, 0, 0);
+        page.Children.Add(modes);
 
         if (state.IsImageMode)
         {
@@ -73,14 +77,14 @@ public static class EditorPage
         else if (state.SelectedSoundEvent is { } sound)
         {
             if (state.HasMultipleSoundEvents)
-                page.Children.Add(Ui.Row([.. state.SoundEvents.Select(e =>
-                    Ui.Option(e.Label, e == sound, () => state.SelectedSoundEvent = e))]));
+                page.Children.Add(Ui.Segmented([.. state.SoundEvents.Select(e => e.Label)], state.SoundEvents.ToList().IndexOf(sound),
+                    index => state.SelectedSoundEvent = state.SoundEvents[index]));
             if (sound.HasDescription) page.Children.Add(Ui.Note(sound.Description));
 
-            var mute = new ToggleSwitch { OnContent = null, OffContent = null, IsChecked = sound.IsMuted, IsEnabled = sound.CanMute };
+            var mute = new CheckBox { IsChecked = sound.IsMuted, IsEnabled = sound.CanMute };
             mute.IsCheckedChanged += (_, _) => sound.IsMuted = mute.IsChecked == true;
             var muteLabel = Ui.Note(Ui.Text("editor.mute"));
-            muteLabel.Margin = new Thickness(0, 7, 10, 0);
+            muteLabel.Margin = new Thickness(0, 2, 10, 0);
             page.Children.Add(Ui.Row(muteLabel, mute));
 
             page.Children.Add(Ui.Note(Ui.Text("editor.formats") + sound.Assets.FormatsText));
@@ -88,7 +92,7 @@ public static class EditorPage
         }
 
         page.Children.Add(Ui.Divider());
-        page.Children.Add(Ui.Heading(Ui.Text("editor.defaults")));
+        page.Children.Add(Ui.Section(Ui.Text("editor.defaults")));
         Reset("editor.reset_images", editor.ResetImagesCommand);
         Reset("editor.reset_audio", editor.ResetAudioCommand);
         Reset("editor.reset_mutes", editor.ResetAudioMutesCommand);
@@ -96,8 +100,11 @@ public static class EditorPage
 
         void Reset(string key, System.Windows.Input.ICommand command)
         {
+            page.Children.Add(Ui.Heading(Ui.Text(key)));
             page.Children.Add(Ui.Note(Ui.Text(key + "_desc")));
-            page.Children.Add(Ui.Row(Ui.Button(Ui.Text(key + "_btn"), () => command.Execute(null))));
+            var row = Ui.Row(Ui.Button(Ui.Text(key + "_btn"), () => command.Execute(null)));
+            row.Margin = new Thickness(0, 10, 0, 8);
+            page.Children.Add(row);
         }
     }
 
@@ -109,13 +116,13 @@ public static class EditorPage
         {
             var tile = new Border
             {
-                Width = 96,
-                Height = 96,
+                Width = 88,
+                Height = 88,
                 Margin = new Thickness(0, 0, 8, 8),
                 CornerRadius = new CornerRadius(16),
                 BorderThickness = new Thickness(1),
-                Background = Brushes.Transparent
             };
+            tile[!Border.BackgroundProperty] = tile.GetResourceObservable("SidebarBrush").ToBinding();
             tile[!Border.BorderBrushProperty] = tile.GetResourceObservable("BorderBrush").ToBinding();
 
             if (slot.IsEmpty)
@@ -130,7 +137,7 @@ public static class EditorPage
             }
             else
             {
-                Control shown = slot.IsImage ? Ui.Picture(slot.Thumbnail, 70) : new TextBlock
+                Control shown = slot.IsImage ? Ui.Picture(slot.Thumbnail, 66) : new TextBlock
                 {
                     Text = slot.FileName,
                     FontSize = 11,
@@ -142,9 +149,7 @@ public static class EditorPage
                 var remove = new Button
                 {
                     Content = "✕",
-                    FontSize = 10,
-                    Padding = new Thickness(5, 2),
-                    Background = Brushes.Transparent,
+                    Classes = { "bare" },
                     HorizontalAlignment = HorizontalAlignment.Right,
                     VerticalAlignment = VerticalAlignment.Top,
                     Command = slot.RemoveCommand

@@ -35,6 +35,8 @@ public sealed class GeneratePackWindow : Window
         FontFamily = DesktopApp.UiFont;
         this[!BackgroundProperty] = this.GetResourceObservable("ContentBrush").ToBinding();
 
+        Ui.Dress(this);
+
         _name.PlaceholderText = Ui.Text("pack.placeholder_name");
         _author.PlaceholderText = Ui.Text("pack.placeholder_author");
         _save = Ui.Button(Ui.Text("pack.save"), Save, enabled: false);

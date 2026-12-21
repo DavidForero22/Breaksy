@@ -5,6 +5,8 @@
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
@@ -17,18 +19,52 @@ public static class Ui
 {
     public static string Text(string key) => LocalizationService.Get(key);
 
-    public static TextBlock Heading(string text) =>
-        new() { Text = text, FontSize = 15, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
+    public static TextBlock Heading(string text) => Label(text, "option");
 
-    public static TextBlock Note(string? text) =>
-        new() { Text = text, FontSize = 13, Opacity = 0.75, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) };
+    /// <summary>Small heading over a group of options.</summary>
+    public static TextBlock Section(string text) => Label(text, "section");
+
+    public static TextBlock Note(string? text) => Label(text, "desc");
+
+    private static TextBlock Label(string? text, string style)
+    {
+        var label = new TextBlock { Text = text };
+        label.Classes.Add(style);
+        return label;
+    }
 
     public static Border Divider()
     {
-        var line = new Border { Height = 1, Margin = new Thickness(0, 16) };
-        line[!Border.BackgroundProperty] = line.GetResourceObservable("BorderBrush").ToBinding();
+        var line = new Border();
+        line.Classes.Add("divider");
         return line;
     }
+
+    /// <summary>Gives a window the look of the settings (Theme.axaml).</summary>
+    public static void Dress(Window window) =>
+        window.Styles.Add(new StyleInclude(new Uri("avares://Breaksy.Desktop/"))
+        {
+            Source = new Uri("avares://Breaksy.Desktop/Settings/Theme.axaml")
+        });
+
+    /// <summary>A segmented selector with one option chosen.</summary>
+    public static ListBox Segmented(IReadOnlyList<string> options, int selected, Action<int> choose)
+    {
+        var list = new ListBox { ItemsSource = options, SelectedIndex = selected, Margin = new Thickness(0, 8, 0, 0) };
+        list.SelectionChanged += (_, _) =>
+        {
+            if (list.SelectedIndex >= 0 && list.SelectedIndex != selected) choose(list.SelectedIndex);
+        };
+        return list;
+    }
+
+    /// <summary>A line icon followed by a text, for the content of a button.</summary>
+    public static StackPanel Labelled(string icon, string text, string brushKey = "TextBrush") => new()
+    {
+        Orientation = Orientation.Horizontal,
+        Spacing = 8,
+        Children = { Icons.Create(icon, brushKey), new TextBlock { Text = text } }
+    };
 
     public static Button Button(string text, Action click, bool enabled = true)
     {
