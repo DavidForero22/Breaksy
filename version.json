@@ -1,5 +1,17 @@
 [
     {
+        "version": "1.1.1",
+        "date": "12/21/2026",
+        "changes": {
+            "en": [
+                "Fixed: the Linux version could not download updates. If you have 1.1.0 on Linux, download the new AppImage by hand"
+            ],
+            "es": [
+                "Corregido: la versión de Linux no podía descargar las actualizaciones. Si tienes la 1.1.0 en Linux, descarga el nuevo AppImage a mano"
+            ]
+        }
+    },
+    {
         "version": 1.1,
         "date": "12/21/2026",
         "changes": {
