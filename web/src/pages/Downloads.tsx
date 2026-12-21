@@ -16,7 +16,7 @@ export function Downloads() {
       <section className="page-hero" aria-labelledby="de-title">
         <div className="wrap">
           <h1 id="de-title">{t("Descargas.", "Downloads.")}</h1>
-          <p className="lead">{t("Breaksy funciona en Windows 10 y 11, y en Linux en pruebas. No hace falta instalar nada más.", "Breaksy runs on Windows 10 and 11, and on Linux in testing. Nothing else to install.")}</p>
+          <p className="lead">{t("Breaksy funciona en Windows 10 y 11 y en Linux. No hace falta instalar nada más.", "Breaksy runs on Windows 10 and 11 and on Linux. Nothing else to install.")}</p>
         </div>
       </section>
 

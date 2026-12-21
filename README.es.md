@@ -2,7 +2,7 @@
 
 🌐 [English](README.md) | **Español**
 
-Aplicación de escritorio para Windows (y para Linux, en pruebas) que te obliga a hacer descansos visuales periódicos mientras trabajas frente al ordenador. Un personaje vive en una esquina de la pantalla, cuenta el tiempo de trabajo y, cuando toca descansar, te avisa, se impacienta y, si lo ignoras, bloquea el teclado hasta que descansas.
+Aplicación de escritorio para Windows y Linux que te obliga a hacer descansos visuales periódicos mientras trabajas frente al ordenador. Un personaje vive en una esquina de la pantalla, cuenta el tiempo de trabajo y, cuando toca descansar, te avisa, se impacienta y, si lo ignoras, bloquea el teclado hasta que descansas.
 
 ## Índice
 
@@ -58,7 +58,7 @@ Descomprime el `.zip` y ejecuta `Breaksy-win-Setup.exe`. La aplicación se actua
 
 > Windows puede mostrar *"Windows protegió su PC"* porque el instalador no está firmado: pulsa **Más información → Ejecutar de todas formas**.
 
-### Linux (en pruebas)
+### Linux
 
 **[⬇ Descargar el AppImage](https://github.com/DavidForero22/Breaksy/releases/latest/download/Breaksy.AppImage)** (x86-64)
 
@@ -71,7 +71,7 @@ chmod +x Breaksy.AppImage
 
 Si aparece un error sobre `libfuse.so.2`, instala FUSE 2 (en Ubuntu 24.04 o posterior, `sudo apt install libfuse2t64`).
 
-La versión de Linux está probada solo en una máquina virtual de Ubuntu con GNOME, y se diferencia de la de Windows en esto:
+La versión de Linux se diferencia de la de Windows en esto:
 
 - El nivel *Intermedio* funciona como el *Estricto*: el descanso tapa la pantalla.
 - En *Estricto*, el descanso tapa toda la pantalla en lugar de mostrar una ventana en el centro.
@@ -104,7 +104,7 @@ La guía de [Desarrollo local](docs/es/local-development.md) explica todos los c
 - **Audio**: `MediaPlayer` de WPF (archivos `.mp3` y `.wav`).
 - **Instalador y actualizaciones**: [Velopack](https://velopack.io), publicado en GitHub Releases.
 - **Linux**: la app de `desktop/`, hecha con [Avalonia](https://avaloniaui.net), comparte la lógica (`core/`) con la de Windows.
-- **Plataforma**: Windows 10 y 11; Linux x86-64 en pruebas.
+- **Plataforma**: Windows 10 y 11; Linux x86-64.
 
 ## Estructura del proyecto
 

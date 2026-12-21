@@ -8,7 +8,6 @@ import { Horizon, HorizonRule } from "../components/Horizon";
 import { Icon } from "../components/Icon";
 import { Levels } from "../components/Levels";
 import { WindowFrame } from "../components/WindowFrame";
-import { links } from "../lib/links";
 import { useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { latestVersion } from "../lib/versions";
@@ -58,10 +57,10 @@ export function Home() {
               {t("Breaksy es un recordatorio automático y personalizable para tomar descansos y evitar fatigas visuales y dolores musculares.", "Breaksy is an automatic, customizable reminder to take breaks and avoid eye strain and muscle pain.")}
             </p>
             <div className="hero-actions">
-              <a className="btn btn-p btn-lg" href={links.installer} target="_blank" rel="noreferrer"><Icon name="download" />{t("Descargar para Windows", "Download for Windows")}</a>
+              <Link className="btn btn-p btn-lg" to="/descargas"><Icon name="download" />{t("Descargar", "Download")}</Link>
               <Link className="btn btn-s btn-lg" to="/investigacion">{t("¿Por qué descansar?", "Why take breaks?")}</Link>
             </div>
-            <p className="hero-meta num">{t("Gratis · Windows 10 y 11", "Free · Windows 10 and 11")} · v{v.version} · <Link to="/descargas">{t("Linux en pruebas", "Linux in testing")}</Link></p>
+            <p className="hero-meta num">{t("Gratis · Windows 10 y 11 · Linux", "Free · Windows 10 and 11 · Linux")} · v{v.version}</p>
           </div>
         </div>
       </section>

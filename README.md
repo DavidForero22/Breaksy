@@ -2,7 +2,7 @@
 
 🌐 **English** | [Español](README.es.md)
 
-A desktop application for Windows (and for Linux, in testing) that makes you take regular eye breaks while you work at the computer. A character lives in a corner of the screen, counts your work time and, when it's time for a break, warns you, gets impatient and, if you ignore it, locks the keyboard until you rest.
+A desktop application for Windows and Linux that makes you take regular eye breaks while you work at the computer. A character lives in a corner of the screen, counts your work time and, when it's time for a break, warns you, gets impatient and, if you ignore it, locks the keyboard until you rest.
 
 ## Table of contents
 
@@ -58,7 +58,7 @@ Rather not install anything? Download the [portable version](https://github.com/
 
 > Windows may show *"Windows protected your PC"* because the installer is not signed: click **More info → Run anyway**.
 
-### Linux (in testing)
+### Linux
 
 **[⬇ Download the AppImage](https://github.com/DavidForero22/Breaksy/releases/latest/download/Breaksy.AppImage)** (x86-64)
 
@@ -71,7 +71,7 @@ chmod +x Breaksy.AppImage
 
 If you get an error about `libfuse.so.2`, install FUSE 2 (on Ubuntu 24.04 or later, `sudo apt install libfuse2t64`).
 
-The Linux version has only been tested in an Ubuntu virtual machine with GNOME, and differs from the Windows one as follows:
+The Linux version differs from the Windows one as follows:
 
 - The *Intermediate* level works like *Strict*: the break covers the screen.
 - In *Strict*, the break covers the whole screen instead of showing a window in the middle.
@@ -104,7 +104,7 @@ The [Local development](docs/en/local-development.md) guide explains every comma
 - **Audio**: WPF `MediaPlayer` (`.mp3` and `.wav` files).
 - **Installer and updates**: [Velopack](https://velopack.io), published on GitHub Releases.
 - **Linux**: the app in `desktop/`, built with [Avalonia](https://avaloniaui.net), shares its logic (`core/`) with the Windows one.
-- **Platform**: Windows 10 and 11; Linux x86-64 in testing.
+- **Platform**: Windows 10 and 11; Linux x86-64.
 
 ## Project structure
 

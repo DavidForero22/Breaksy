@@ -16,11 +16,11 @@
         "date": "12/21/2026",
         "changes": {
             "en": [
-                "Linux version (in testing), as an AppImage that updates itself",
+                "Linux version, as an AppImage that updates itself",
                 "Code shared between the Windows and Linux applications reorganized"
             ],
             "es": [
-                "Versión para Linux (en pruebas), en un AppImage que se actualiza solo",
+                "Versión para Linux, en un AppImage que se actualiza solo",
                 "Código compartido entre las aplicaciones de Windows y Linux reorganizado"
             ]
         }
