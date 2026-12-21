@@ -155,6 +155,7 @@ The script:
 3. Downloads the latest GitHub release to generate *delta* updates (if there is none, it continues without deltas).
 4. Packages with `vpk pack` into `Releases/`.
 5. Zips the installer into `Breaksy-win-Setup.zip`.
+6. Builds the Linux AppImage into `Releases/linux/` with `scripts/package-linux.ps1` (Velopack cross-compiles it from Windows).
 
 Output in `Releases/` (ignored by Git):
 
@@ -162,7 +163,8 @@ Output in `Releases/` (ignored by Git):
 |---|---|
 | `Breaksy-win-Setup.exe` / `Breaksy-win-Setup.zip` | Installer (creates desktop and Start menu shortcuts). |
 | `Breaksy-win-Portable.zip` | Portable version, no installation. |
-| `*.nupkg`, `releases.win.json`, `RELEASES` | Packages and metadata for the update system. |
+| `linux/Breaksy.AppImage` | Linux version (x86-64). |
+| `*.nupkg`, `releases.*.json`, `RELEASES*` | Packages and metadata for the update system. |
 
 ## Publishing a release
 
@@ -184,6 +186,7 @@ Output in `Releases/` (ignored by Git):
 With `-Upload`, in addition to the above, the script:
 
 - Creates the `vX.Y.Z` release on GitHub with the Velopack packages (`vpk upload github`).
+- Adds the AppImage and its updates to the same release (`linux` channel). The Linux download links point to the latest release, so every release must carry it.
 - Uploads `Breaksy-win-Setup.zip` and removes the loose `.exe` from the release.
 - Adds the contents of `scripts/release-notes.md` as release notes, replacing `{{VERSION}}`.
 

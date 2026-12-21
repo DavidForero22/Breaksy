@@ -2,7 +2,7 @@
 
 🌐 [English](README.md) | **Español**
 
-Aplicación de escritorio para Windows que te obliga a hacer descansos visuales periódicos mientras trabajas frente al ordenador. Un personaje vive en una esquina de la pantalla, cuenta el tiempo de trabajo y, cuando toca descansar, te avisa, se impacienta y, si lo ignoras, bloquea el teclado hasta que descansas.
+Aplicación de escritorio para Windows (y para Linux, en pruebas) que te obliga a hacer descansos visuales periódicos mientras trabajas frente al ordenador. Un personaje vive en una esquina de la pantalla, cuenta el tiempo de trabajo y, cuando toca descansar, te avisa, se impacienta y, si lo ignoras, bloquea el teclado hasta que descansas.
 
 ## Índice
 
@@ -58,6 +58,27 @@ Descomprime el `.zip` y ejecuta `Breaksy-win-Setup.exe`. La aplicación se actua
 
 > Windows puede mostrar *"Windows protegió su PC"* porque el instalador no está firmado: pulsa **Más información → Ejecutar de todas formas**.
 
+### Linux (en pruebas)
+
+**[⬇ Descargar el AppImage](https://github.com/DavidForero22/Breaksy/releases/latest/download/Breaksy.AppImage)** (x86-64)
+
+No se instala: dale permiso de ejecución y ábrelo. Deja el archivo en una carpeta fija, porque el arranque automático y las actualizaciones usan ese archivo.
+
+```bash
+chmod +x Breaksy.AppImage
+./Breaksy.AppImage
+```
+
+Si aparece un error sobre `libfuse.so.2`, instala FUSE 2 (en Ubuntu 24.04 o posterior, `sudo apt install libfuse2t64`).
+
+La versión de Linux está probada solo en una máquina virtual de Ubuntu con GNOME, y se diferencia de la de Windows en esto:
+
+- El nivel *Intermedio* funciona como el *Estricto*: el descanso tapa la pantalla.
+- En *Estricto*, el descanso tapa toda la pantalla en lugar de mostrar una ventana en el centro.
+- El bloqueo del teclado depende del escritorio, que puede no respetarlo.
+
+Si algo falla, [abre una incidencia](https://github.com/DavidForero22/Breaksy/issues) indicando tu distribución y tu escritorio.
+
 ## Primeros pasos
 
 1. Abre Breaksy: el personaje aparece en la esquina inferior derecha.
@@ -82,7 +103,8 @@ La guía de [Desarrollo local](docs/es/local-development.md) explica todos los c
 - **Bloqueo de teclado**: hook global de bajo nivel de Windows (`WH_KEYBOARD_LL`) mediante P/Invoke; no requiere permisos de administrador.
 - **Audio**: `MediaPlayer` de WPF (archivos `.mp3` y `.wav`).
 - **Instalador y actualizaciones**: [Velopack](https://velopack.io), publicado en GitHub Releases.
-- **Plataforma**: solo Windows.
+- **Linux**: la app de `desktop/`, hecha con [Avalonia](https://avaloniaui.net), comparte la lógica (`core/`) con la de Windows.
+- **Plataforma**: Windows 10 y 11; Linux x86-64 en pruebas.
 
 ## Estructura del proyecto
 
@@ -98,7 +120,8 @@ Breaksy/
 │   ├── es/                     # Documentación en español
 │   └── en/                     # Documentación en inglés
 ├── scripts/
-│   ├── release.ps1             # Genera el instalador y publica versiones
+│   ├── release.ps1             # Genera el instalador y el AppImage, y publica versiones
+│   ├── package-linux.ps1       # Genera el AppImage de Linux
 │   └── release-notes.md        # Plantilla de notas de cada release
 ├── core/                       # Lógica sin interfaz (Breaksy.Core)
 │   ├── Models/                 # Enumeraciones: estados, niveles
@@ -109,6 +132,7 @@ Breaksy/
 │   ├── Themes/                 # Estilos de la interfaz
 │   ├── ViewModels/             # Lógica de presentación (MVVM)
 │   └── Views/                  # Ventanas y controles XAML
+├── desktop/                    # Aplicación de Avalonia, la que se usa en Linux
 ├── Breaksy.sln
 ├── version.json                # Historial de versiones para la web pública
 └── web/                        # Web pública (React + Vite, Bun, Vercel)

@@ -4,11 +4,12 @@
 
 <#
 .SYNOPSIS
-    Builds the Breaksy installer with Velopack and, optionally, publishes it on GitHub Releases.
+    Builds the Windows installer and the Linux AppImage with Velopack and, optionally, publishes both
+    in the same GitHub release.
 
 .EXAMPLE
     ./scripts/release.ps1
-    Builds the installer with the version defined in src/Breaksy.csproj (local only).
+    Builds both with the version defined in src/Breaksy.csproj (local only).
 
 .EXAMPLE
     ./scripts/release.ps1 -Version 0.2.0 -Upload
@@ -27,6 +28,8 @@ $root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $root 'src/Breaksy.csproj'
 $publishDir = Join-Path $root 'publish'
 $releasesDir = Join-Path $root 'Releases'
+# Each system keeps its own files; the names don't collide inside a release
+$linuxDir = Join-Path $releasesDir 'linux'
 $icon = Join-Path $root 'assets/icon/icon.ico'
 $repoUrl = 'https://github.com/DavidForero22/Breaksy'
 
@@ -84,6 +87,13 @@ try {
     Write-Host "==> Comprimiendo instalador en Breaksy-win-Setup.zip" -ForegroundColor Cyan
     Compress-Archive -Path $setupExe -DestinationPath $setupZip -Force
 
+    # The Linux download links point to the latest release, so every release carries the AppImage
+    Write-Host "==> Descargando la última release de Linux (para deltas)" -ForegroundColor Cyan
+    dotnet vpk download github --repoUrl $repoUrl --channel linux -o $linuxDir
+    if ($LASTEXITCODE) { Write-Warning 'No hay release anterior de Linux; se generará sin deltas.' }
+
+    & (Join-Path $PSScriptRoot 'package-linux.ps1') -Version $Version -OutputDir $linuxDir
+
     if ($Upload) {
         Write-Host "==> Publicando v$Version en GitHub Releases" -ForegroundColor Cyan
         dotnet vpk upload github `
@@ -94,6 +104,18 @@ try {
             --tag "v$Version" `
             --outputDir $releasesDir
         if ($LASTEXITCODE) { throw 'vpk upload falló.' }
+
+        Write-Host "==> Añadiendo el AppImage de Linux a la release" -ForegroundColor Cyan
+        dotnet vpk upload github `
+            --repoUrl $repoUrl `
+            --token $token `
+            --channel linux `
+            --merge `
+            --publish `
+            --releaseName "Breaksy $Version" `
+            --tag "v$Version" `
+            --outputDir $linuxDir
+        if ($LASTEXITCODE) { throw 'vpk upload de Linux falló.' }
 
         # vpk only uploads its own files; the installer .zip is added with GitHub CLI
         Write-Host "==> Añadiendo Breaksy-win-Setup.zip a la release" -ForegroundColor Cyan
@@ -116,7 +138,7 @@ try {
     }
 
     Write-Host ""
-    Write-Host "Listo. Instalador: $setupZip | Portable: $(Join-Path $releasesDir 'Breaksy-win-Portable.zip')" -ForegroundColor Green
+    Write-Host "Listo. Instalador: $setupZip | Portable: $(Join-Path $releasesDir 'Breaksy-win-Portable.zip') | Linux: $(Join-Path $linuxDir 'Breaksy.AppImage')" -ForegroundColor Green
 }
 finally {
     Pop-Location

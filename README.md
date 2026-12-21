@@ -2,7 +2,7 @@
 
 🌐 **English** | [Español](README.es.md)
 
-A Windows desktop application that makes you take regular eye breaks while you work at the computer. A character lives in a corner of the screen, counts your work time and, when it's time for a break, warns you, gets impatient and, if you ignore it, locks the keyboard until you rest.
+A desktop application for Windows (and for Linux, in testing) that makes you take regular eye breaks while you work at the computer. A character lives in a corner of the screen, counts your work time and, when it's time for a break, warns you, gets impatient and, if you ignore it, locks the keyboard until you rest.
 
 ## Table of contents
 
@@ -58,6 +58,27 @@ Rather not install anything? Download the [portable version](https://github.com/
 
 > Windows may show *"Windows protected your PC"* because the installer is not signed: click **More info → Run anyway**.
 
+### Linux (in testing)
+
+**[⬇ Download the AppImage](https://github.com/DavidForero22/Breaksy/releases/latest/download/Breaksy.AppImage)** (x86-64)
+
+There is nothing to install: make it executable and open it. Keep the file in a fixed folder, because autostart and updates use that file.
+
+```bash
+chmod +x Breaksy.AppImage
+./Breaksy.AppImage
+```
+
+If you get an error about `libfuse.so.2`, install FUSE 2 (on Ubuntu 24.04 or later, `sudo apt install libfuse2t64`).
+
+The Linux version has only been tested in an Ubuntu virtual machine with GNOME, and differs from the Windows one as follows:
+
+- The *Intermediate* level works like *Strict*: the break covers the screen.
+- In *Strict*, the break covers the whole screen instead of showing a window in the middle.
+- The keyboard lock depends on the desktop, which may not honour it.
+
+If something fails, [open an issue](https://github.com/DavidForero22/Breaksy/issues) with your distribution and desktop.
+
 ## Getting started
 
 1. Open Breaksy: the character appears in the bottom-right corner.
@@ -82,7 +103,8 @@ The [Local development](docs/en/local-development.md) guide explains every comma
 - **Keyboard lock**: Windows low-level global hook (`WH_KEYBOARD_LL`) via P/Invoke; no administrator rights required.
 - **Audio**: WPF `MediaPlayer` (`.mp3` and `.wav` files).
 - **Installer and updates**: [Velopack](https://velopack.io), published on GitHub Releases.
-- **Platform**: Windows only.
+- **Linux**: the app in `desktop/`, built with [Avalonia](https://avaloniaui.net), shares its logic (`core/`) with the Windows one.
+- **Platform**: Windows 10 and 11; Linux x86-64 in testing.
 
 ## Project structure
 
@@ -98,7 +120,8 @@ Breaksy/
 │   ├── en/                     # English documentation
 │   └── es/                     # Spanish documentation
 ├── scripts/
-│   ├── release.ps1             # Builds the installer and publishes releases
+│   ├── release.ps1             # Builds the installer and the AppImage, and publishes versions
+│   ├── package-linux.ps1       # Builds the Linux AppImage
 │   └── release-notes.md        # Release notes template
 ├── core/                       # Logic without interface (Breaksy.Core)
 │   ├── Models/                 # Enums: states, levels
@@ -109,6 +132,7 @@ Breaksy/
 │   ├── Themes/                 # Interface styles
 │   ├── ViewModels/             # Presentation logic (MVVM)
 │   └── Views/                  # XAML windows and controls
+├── desktop/                    # Avalonia application, the one used on Linux
 ├── Breaksy.sln
 ├── version.json                # Release history for the public website
 └── web/                        # Public website (React + Vite, Bun, Vercel)

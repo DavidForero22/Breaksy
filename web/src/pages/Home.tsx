@@ -61,7 +61,7 @@ export function Home() {
               <a className="btn btn-p btn-lg" href={links.installer} target="_blank" rel="noreferrer"><Icon name="download" />{t("Descargar para Windows", "Download for Windows")}</a>
               <Link className="btn btn-s btn-lg" to="/investigacion">{t("¿Por qué descansar?", "Why take breaks?")}</Link>
             </div>
-            <p className="hero-meta num">{t("Gratis · Windows 10 y 11", "Free · Windows 10 and 11")} · v{v.version}</p>
+            <p className="hero-meta num">{t("Gratis · Windows 10 y 11", "Free · Windows 10 and 11")} · v{v.version} · <Link to="/descargas">{t("Linux en pruebas", "Linux in testing")}</Link></p>
           </div>
         </div>
       </section>
