@@ -16,7 +16,7 @@ using Breaksy.ViewModels;
 namespace Breaksy.Desktop.Settings;
 
 /// <summary>
-/// The settings (src/Views/SettingsWindow.xaml). Autostart and updates are not ported yet.
+/// The settings (src/Views/SettingsWindow.xaml). Updates are not ported yet.
 /// </summary>
 public sealed class SettingsWindow : Window
 {
@@ -89,6 +89,8 @@ public sealed class SettingsWindow : Window
         Divider(),
         Title2("general.theme"), Description("general.theme_desc"),
         Choices(nameof(PreferencesViewModel.Themes), nameof(PreferencesViewModel.SelectedTheme)),
+        Divider(),
+        AutoStartToggle(),
         Divider(),
         Title2("about.title"), Description("about.notice"), Description("about.assets"),
         new StackPanel
@@ -187,16 +189,31 @@ public sealed class SettingsWindow : Window
         return line;
     }
 
-    private static Grid Toggle(string titleKey, string descriptionKey, string property)
+    private static Grid Toggle(string titleKey, string descriptionKey, string? property)
     {
         var toggle = new ToggleSwitch { OnContent = null, OffContent = null, Margin = new Thickness(16, 0, 0, 0) };
-        toggle.Bind(ToggleSwitch.IsCheckedProperty, new Binding(property) { Mode = BindingMode.TwoWay });
+        if (property != null) toggle.Bind(ToggleSwitch.IsCheckedProperty, new Binding(property) { Mode = BindingMode.TwoWay });
         Grid.SetColumn(toggle, 1);
         return new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("*,Auto"),
             Children = { new StackPanel { Children = { Title2(titleKey), Description(descriptionKey) } }, toggle }
         };
+    }
+
+    // Not a preference of the settings file: it is read from and written to the system
+    private static Grid AutoStartToggle()
+    {
+        var row = Toggle("general.autostart_login", "general.autostart_desc", null);
+        var toggle = row.Children.OfType<ToggleSwitch>().Single();
+        toggle.IsChecked = AutoStart.IsEnabled;
+        toggle.IsEnabled = AutoStart.IsSupported;
+        toggle.IsCheckedChanged += (_, _) =>
+        {
+            var wanted = toggle.IsChecked == true;
+            if (wanted != AutoStart.IsEnabled && !AutoStart.SetEnabled(wanted)) toggle.IsChecked = !wanted;
+        };
+        return row;
     }
 
     // A row of options of which one is selected

@@ -93,6 +93,7 @@
   "tab.dev": "Developer",
   "general.subtitle": "Application information and updates.",
   "general.autostart": "Start with Windows",
+  "general.autostart_login": "Start when you sign in",
   "general.autostart_desc": "Opens Breaksy automatically when you sign in.",
   "general.language": "Language",
   "general.language_desc": "Language of the Breaksy interface.",
