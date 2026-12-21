@@ -8,4 +8,8 @@
     <RootNamespace>Breaksy</RootNamespace>
     <AssemblyName>Breaksy.Core</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.158" />
+  </ItemGroup>
+
 </Project>

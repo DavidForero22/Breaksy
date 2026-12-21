@@ -107,6 +107,10 @@ public sealed class DesktopApp : Application
             : new SoundService(_states, _settings, new AvaloniaCountdownTimer(), audio);
 
         CharacterWindow? window = null;
+
+        // --actualizaciones <folder>: looks for new versions there instead of on GitHub
+        var updates = new UpdateService(desktop.Args?.SkipWhile(a => a != "--actualizaciones").Skip(1).FirstOrDefault());
+        var updatesSection = new UpdatesSection(updates, desktop.Args ?? []);
         PreferencesViewModel? preferences = null;
         SettingsWindow? settings = null;
         Customization? customization = null;
@@ -121,7 +125,7 @@ public sealed class DesktopApp : Application
                 return;
             }
             settings = new SettingsWindow(preferences ??= new PreferencesViewModel(_settings, _states),
-                _ => customization ??= new Customization(_settings, packs, () => settings), tab);
+                _ => customization ??= new Customization(_settings, packs, () => settings), updatesSection, tab);
             settings.Closed += (_, _) => settings = null;
             settings.Show();
         }
@@ -180,12 +184,16 @@ public sealed class DesktopApp : Application
 
         desktop.Exit += (_, _) =>
         {
+            updates.Dispose();
             _viewModel.Dispose();
             sounds?.Dispose();
             _states.Dispose();
         };
 
-        TrayIcon.SetIcons(this, [new CharacterTrayIcon(_viewModel, _states, window.BringBack).Icon]);
+        TrayIcon.SetIcons(this, [new CharacterTrayIcon(_viewModel, _states, window.BringBack, updates, () => OpenSettings(0)).Icon]);
+
+        updates.UpdateFound += Notify;
+        if (shot == null) updates.StartPeriodicChecks();
 
         // --captura <file.png>: saves what the windows draw and quits, to review them.
         // --estado aviso|bloqueo|descanso|espera starts in that state.
@@ -220,4 +228,19 @@ public sealed class DesktopApp : Application
         AppTheme.Dark => ThemeVariant.Dark,
         _ => ThemeVariant.Default // follows the system
     };
+
+    // The tray icon cannot show balloons here; Linux desktops have notify-send for that
+    private static void Notify(string version)
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        try
+        {
+            System.Diagnostics.Process.Start("notify-send",
+                [LocalizationService.Get("tray.update_title"), LocalizationService.Format("update.available", version)]);
+        }
+        catch (Exception ex)
+        {
+            LogService.Log($"[Updates] Could not notify: {ex.Message}");
+        }
+    }
 }

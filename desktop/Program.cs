@@ -4,6 +4,7 @@
 
 using Avalonia;
 using Breaksy.Services;
+using Velopack;
 
 namespace Breaksy.Desktop;
 
@@ -13,6 +14,9 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        // Velopack must run first: it handles the update hooks and may end the process
+        VelopackApp.Build().SetArgs(args).Run();
+
         LogService.EntryAdded += Console.WriteLine;
         return AppBuilder.Configure<DesktopApp>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
     }

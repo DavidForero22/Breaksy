@@ -15,8 +15,12 @@ public sealed class CharacterTrayIcon
 {
     public TrayIcon Icon { get; }
 
-    public CharacterTrayIcon(MainViewModel viewModel, BreaksyStateMachine states, Action showCharacter)
+    public CharacterTrayIcon(MainViewModel viewModel, BreaksyStateMachine states, Action showCharacter,
+        UpdateService updates, Action openSettings)
     {
+        // Shown only when there is a new version; it opens the settings, where the button is
+        var update = new NativeMenuItem { IsVisible = false };
+        update.Click += (_, _) => openSettings();
         var show = new NativeMenuItem();
         show.Click += (_, _) => showCharacter();
         var toggle = new NativeMenuItem { Command = viewModel.ToggleActivationCommand };
@@ -31,12 +35,14 @@ public sealed class CharacterTrayIcon
             Command = new RelayCommand(_ => showCharacter()),
             Menu = new NativeMenu
             {
-                show, new NativeMenuItemSeparator(), toggle, pause, new NativeMenuItemSeparator(), settings, new NativeMenuItemSeparator(), close
+                show, update, new NativeMenuItemSeparator(), toggle, pause, new NativeMenuItemSeparator(), settings, new NativeMenuItemSeparator(), close
             }
         };
 
         void Refresh()
         {
+            update.IsVisible = updates.IsUpdateAvailable;
+            update.Header = LocalizationService.Format("menu.update_to", updates.AvailableVersion ?? string.Empty);
             show.Header = LocalizationService.Get("menu.show_character");
             toggle.Header = viewModel.ActivationMenuHeader;
             toggle.IsEnabled = viewModel.CanToggleActivation;
@@ -51,6 +57,7 @@ public sealed class CharacterTrayIcon
         {
             if (e.PropertyName != nameof(MainViewModel.TimeText)) Refresh();
         };
+        updates.PropertyChanged += (_, _) => Refresh();
         Refresh();
     }
 }

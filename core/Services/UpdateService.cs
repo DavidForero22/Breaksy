@@ -11,7 +11,8 @@ namespace Breaksy.Services;
 
 /// <summary>
 /// Checks, downloads and installs updates published on GitHub Releases through Velopack.
-/// Only works when the app was installed with the installer (not when running from Visual Studio).
+/// Only works in an installed app: the Windows installer or the Linux AppImage (not when running from the IDE).
+/// Create it on the UI thread, which is where the periodic checks and the notifications happen.
 /// </summary>
 public class UpdateService : INotifyPropertyChanged, IDisposable
 {
@@ -20,7 +21,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(6);
 
     private readonly UpdateManager _manager;
-    private readonly System.Windows.Threading.DispatcherTimer _timer;
+    private readonly CancellationTokenSource _stop = new();
     private UpdateInfo? _pendingUpdate;
 
     /// <summary>Raised (once per version) when a new update is found.</summary>
@@ -58,23 +59,32 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         OnPropertyChanged(nameof(CurrentVersion));
     }
 
-    public UpdateService()
+    /// <param name="folder">A folder with releases to use instead of GitHub, to try an update locally.</param>
+    public UpdateService(string? folder = null)
     {
-        _manager = new UpdateManager(new GithubSource(RepositoryUrl, null, false));
+        _manager = new UpdateManager(folder == null
+            ? new GithubSource(RepositoryUrl, null, false)
+            : new SimpleFileSource(new DirectoryInfo(folder)));
 
         SetStatus(IsInstalled ? "update.press_check" : "update.only_installed");
         LocalizationService.Subscribe(this, u => u.RefreshLanguage());
-
-        _timer = new System.Windows.Threading.DispatcherTimer { Interval = CheckInterval };
-        _timer.Tick += async (_, _) => await CheckAsync();
     }
 
     /// <summary>Checks now and then periodically.</summary>
     public async void StartPeriodicChecks()
     {
         if (!IsInstalled) return;
-        _timer.Start();
         await CheckAsync();
+
+        try
+        {
+            using var timer = new PeriodicTimer(CheckInterval);
+            while (await timer.WaitForNextTickAsync(_stop.Token)) await CheckAsync();
+        }
+        catch (OperationCanceledException)
+        {
+            // The app is closing
+        }
     }
 
     public async Task CheckAsync()
@@ -117,7 +127,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
     }
 
     /// <summary>Downloads the pending update, applies it and restarts the application.</summary>
-    public async Task DownloadAndRestartAsync()
+    public async Task DownloadAndRestartAsync(string[]? restartArgs = null)
     {
         if (_pendingUpdate == null || IsBusy) return;
 
@@ -127,7 +137,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
             await _manager.DownloadUpdatesAsync(_pendingUpdate, progress => SetStatus("update.downloading", progress));
             SetStatus("update.installing");
             LogService.Log($"[UpdateService] Applying update {AvailableVersion} and restarting.");
-            _manager.ApplyUpdatesAndRestart(_pendingUpdate);
+            _manager.ApplyUpdatesAndRestart(_pendingUpdate, restartArgs);
         }
         catch (Exception ex)
         {
@@ -137,7 +147,7 @@ public class UpdateService : INotifyPropertyChanged, IDisposable
         }
     }
 
-    public void Dispose() => _timer.Stop();
+    public void Dispose() => _stop.Cancel();
 
     public event PropertyChangedEventHandler? PropertyChanged;
     protected void OnPropertyChanged([CallerMemberName] string propertyName = "")

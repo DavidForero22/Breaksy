@@ -16,7 +16,7 @@ using Breaksy.ViewModels;
 namespace Breaksy.Desktop.Settings;
 
 /// <summary>
-/// The settings (src/Views/SettingsWindow.xaml). Updates are not ported yet.
+/// The settings (src/Views/SettingsWindow.xaml).
 /// </summary>
 public sealed class SettingsWindow : Window
 {
@@ -24,11 +24,14 @@ public sealed class SettingsWindow : Window
 
     private readonly PreferencesViewModel _viewModel;
     private readonly Customization _custom;
+    private readonly UpdatesSection _updates;
     private TabControl? _tabs;
     private string _builtLanguage = "";
 
-    public SettingsWindow(PreferencesViewModel viewModel, Func<SettingsWindow, Customization> customization, int tab = 0)
+    public SettingsWindow(PreferencesViewModel viewModel, Func<SettingsWindow, Customization> customization,
+        UpdatesSection updates, int tab = 0)
     {
+        _updates = updates;
         _custom = customization(this);
         _viewModel = viewModel;
         DataContext = viewModel;
@@ -91,6 +94,8 @@ public sealed class SettingsWindow : Window
         Choices(nameof(PreferencesViewModel.Themes), nameof(PreferencesViewModel.SelectedTheme)),
         Divider(),
         AutoStartToggle(),
+        Divider(),
+        _updates.Create(),
         Divider(),
         Title2("about.title"), Description("about.notice"), Description("about.assets"),
         new StackPanel
