@@ -1,5 +1,19 @@
 [
     {
+        "version": 1.1,
+        "date": "12/21/2026",
+        "changes": {
+            "en": [
+                "Linux version (in testing), as an AppImage that updates itself",
+                "Code shared between the Windows and Linux applications reorganized"
+            ],
+            "es": [
+                "Versión para Linux (en pruebas), en un AppImage que se actualiza solo",
+                "Código compartido entre las aplicaciones de Windows y Linux reorganizado"
+            ]
+        }
+    },
+    {
         "version": 1.0,
         "date": "12/15/2026",
         "changes": {

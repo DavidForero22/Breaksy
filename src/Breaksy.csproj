@@ -12,7 +12,7 @@
     <AssemblyName>Breaksy</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <StartupObject>Breaksy.Program</StartupObject>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationIcon>..\assets\icon\icon.ico</ApplicationIcon>
   </PropertyGroup>
 

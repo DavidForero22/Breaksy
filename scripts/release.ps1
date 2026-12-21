@@ -51,6 +51,8 @@ if ($Upload -and -not $token) {
 
 Push-Location $root
 try {
+    # The tag points to the code that is built, whatever the default branch has. It must be pushed.
+    $commit = git rev-parse HEAD
     Write-Host "==> Restaurando herramientas (vpk)" -ForegroundColor Cyan
     dotnet tool restore
     if ($LASTEXITCODE) { throw 'dotnet tool restore falló.' }
@@ -102,6 +104,7 @@ try {
             --publish `
             --releaseName "Breaksy $Version" `
             --tag "v$Version" `
+            --targetCommitish $commit `
             --outputDir $releasesDir
         if ($LASTEXITCODE) { throw 'vpk upload falló.' }
 
@@ -114,6 +117,7 @@ try {
             --publish `
             --releaseName "Breaksy $Version" `
             --tag "v$Version" `
+            --targetCommitish $commit `
             --outputDir $linuxDir
         if ($LASTEXITCODE) { throw 'vpk upload de Linux falló.' }
 
